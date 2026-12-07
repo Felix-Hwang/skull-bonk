@@ -48,7 +48,7 @@ export function createEnemyRender(vats, scene, max) {
       if (E.freeze[k] > 0) c = ICE;
       if (E.dying[k]) c = DEATH;
       else if (E.flash[k] > 0) f = settings.calm ? 1.3 : 2.2;
-      else if ((T.behavior === 'phase' || T.behavior === 'haunt')) f = 0.75 + 0.35 * Math.sin(time * 9 + E.phase[k] * 5);
+      else if (T.behavior === 'haunt') f = 0.75 + 0.35 * Math.sin(time * 9 + E.phase[k] * 5);
       const o = i * 3;
       g.ic[o] = c[0] * f; g.ic[o + 1] = c[1] * f; g.ic[o + 2] = c[2] * f;
       const attacking = E.atk[k] >= 0 && E.freeze[k] <= 0;

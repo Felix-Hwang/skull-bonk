@@ -7,7 +7,7 @@ import { t } from './i18n/index.js';
 const FIRST = 195, EVERY = 50, EVERY_ENDLESS = 35, WARN = 1.2, RADIUS = 14, HP_SCALE = 0.6;
 const BASE_COUNT = 24, MAX_COUNT = 40, DANGER = [1, 0.25, 0.2];
 
-// Scheduled enemy set pieces. Today: a closed ring that spawns around the player after a short warning.
+// Scheduled enemy set pieces: a closed ring that spawns around the player after a short warning.
 export function createWaves(enemies) {
   let next = FIRST, fireAt = 0;
 

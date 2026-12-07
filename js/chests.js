@@ -5,7 +5,7 @@ import { elasticOut, wobble } from './fx/ease.js';
 import { addShake } from './fx/shake.js';
 import { hitstop, slowmo } from './fx/time.js';
 import { InstancedModel } from './instancing.js';
-import { kickFov } from './scene.js';
+import { kickFov } from './fx/punch.js';
 
 const MAX = 12, MAP_MAX = 3, FALL_H = 26, FALL_TIME = 0.9, PICK_R = 1.5;
 const FOV_KICK = [4, 5, 6.5, 8];

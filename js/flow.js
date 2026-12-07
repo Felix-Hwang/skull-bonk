@@ -23,7 +23,7 @@ import { showLevelUp } from './upgrades.js';
 import { eachInRadius } from './weapons/targeting.js';
 import { WEAPON_BY_ID } from './weapons/index.js';
 
-const MEAT_CHANCE = 0.004, MAGNET_CHANCE = 0.003, CHEST_CHANCE = 0.002, LEVEL_DELAY = 0.4, FINAL_AT = 600, CHEST_UI_DELAY = 0.8;
+const MEAT_CHANCE = 0.004, MAGNET_CHANCE = 0.003, CHEST_CHANCE = 0.002, LEVEL_DELAY = 0.4, FINAL_AT = 600, CHEST_UI_DELAY = 0.8, WIN_DELAY = 3;
 const COMBO_STEP = 25;
 const MILESTONES = [100, 250, 500, 1000, 2000, 3500, 5000];
 
@@ -34,7 +34,7 @@ export function createFlow(w, onRunEnd) {
   const groundAt = map.groundAt;
 
   function hurtPlayer(dmg, inv, sx, sz, k = -1, src = 'unknown') {
-    if (S.inv > 0 || S.god || S.dead) return;
+    if (S.inv > 0 || S.god || S.dead || S.winIn > 0) return;
     if (S.shield > 0) {
       S.shield = 0; S.inv = 0.5;
       shieldBreak(S.x, S.y, S.z);
@@ -112,18 +112,23 @@ export function createFlow(w, onRunEnd) {
     deathBurst(enemies.x[k], enemies.y[k], enemies.z[k], T.debris, enemies.scale[k], 'smoke', T.glow);
   }
 
+  function bossName() {
+    if (boss.final) return t('boss.final');
+    return boss.n > 1 ? t('boss.nameN', { n: boss.n }) : t('boss.name');
+  }
+
   function updateBoss(dt) {
     if (!S.finalBoss && S.t >= FINAL_AT && boss.state === 'gone') {
       S.finalBoss = true;
       boss.spawn(S, map.meta.playableBounds - 8, true);
       logMark('boss', S.t);
-      showBossBar(t('boss.final'));
+      showBossBar(bossName());
       showBanner(t('banner.bossFinal'), true);
     } else if (S.t >= S.nextBoss && boss.state === 'gone' && (S.t < FINAL_AT - 30 || S.endless)) {
       boss.spawn(S, map.meta.playableBounds - 8);
       logMark('boss', S.t);
       S.nextBoss += S.endless ? 90 : 120;
-      showBossBar(boss.n > 1 ? t('boss.nameN', { n: boss.n }) : t('boss.name'));
+      showBossBar(bossName());
       showBanner(t('banner.boss'), true);
     }
     boss.update(dt, S, groundAt, bossHurt);
@@ -143,7 +148,17 @@ export function createFlow(w, onRunEnd) {
     for (let i = 0; i < 3; i++) pickups.dropMeat(boss.x + (Math.random() - 0.5) * 3, boss.z + (Math.random() - 0.5) * 3, groundAt);
     chests.drop(boss.x + 1.5, boss.z); chests.drop(boss.x - 1.5, boss.z);
     showBanner(t(final ? 'banner.bossFinalDown' : 'banner.bossDown'), true);
-    if (final && !S.endless) after(3, () => { S.won = true; onRunEnd(true); });
+    if (final && !S.endless && !S.dead) startVictory();
+  }
+
+  // The run is decided here, so nothing may kill the player while the celebration plays out.
+  function startVictory() {
+    S.winIn = WIN_DELAY;
+    S.hp = Math.max(1, S.hp);
+  }
+
+  function tickVictory(dt) {
+    if (S.winIn > 0 && (S.winIn -= dt) <= 0) { S.won = true; onRunEnd(true); }
   }
 
   // Level up: burst + shove nearby enemies + brief slow-mo, then the card screen.
@@ -191,7 +206,7 @@ export function createFlow(w, onRunEnd) {
     const reward = chestReward();
     chestBurst(c.x, c.y, c.z, reward.rarity, RARITY[reward.rarity].fx, c.landed);
     after(CHEST_UI_DELAY, () => {
-      if (S.dead) return;
+      if (S.dead || S.ended) return;
       S.paused = true;
       showChestReward(reward, () => {
         reward.apply();
@@ -216,13 +231,15 @@ export function createFlow(w, onRunEnd) {
   }
 
   function update(dt) {
-    if (U.regen) S.hp = Math.min(S.maxHp, S.hp + U.regen * dt);
+    if (U.regen && !S.dead) S.hp = Math.min(S.maxHp, S.hp + U.regen * dt);
+    tickVictory(dt);
     updateBoss(dt);
     checkDeath();
     const low = S.hp / S.maxHp < 0.25 && !S.dead ? 1 - S.hp / (S.maxHp * 0.25) * 0.6 : 0;
     if (fx.post) fx.post.lowHp += (low - fx.post.lowHp) * Math.min(1, dt * 4);
   }
 
+  addEventListener('langchange', () => { if (boss.on) showBossBar(bossName()); });
   pickups.onGem = () => flashXp(0.016);
   pickups.onHeal = amount => { dmgNum(S.x, S.y + 2.4, S.z, amount, 'heal', true); healBurst(S.x, S.y, S.z); healHud(); };
   pickups.onMagnet = () => { showBanner(t('banner.vortex')); magnetVortex(S.x, S.y, S.z); fx.post?.punch(0.03); kickFov(4); addShake(0.2); };

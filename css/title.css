@@ -22,7 +22,7 @@
 .record { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 6px 18px; }
 .record .t { font: 15px/20px var(--ff); color: var(--text-2); }
 .title-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; font: 13px/18px var(--ff-sm); color: var(--text-3); }
-.title-foot .ver { margin-left: auto; }
+.title-foot .ver { margin-left: auto; white-space: nowrap; }
 body.touch .title-keys { display: none; }
 
 body.ready #title:not(.hidden) .title-brand { animation: riseIn .5s var(--ease) backwards; }

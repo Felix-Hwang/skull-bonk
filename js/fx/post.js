@@ -59,7 +59,6 @@ export function createPost(renderer, scene, camera, useBloom, samples) {
   const pulses = { chroma: 0, flash: 0, tint: 0, dark: 0, darkTarget: 0, zoom: 0 };
 
   return {
-    composer,
     setSize(w, h) { composer.setSize(w, h); },
     setBloom(on) { bloom.enabled = on; },
     get bloomOn() { return bloom.enabled; },

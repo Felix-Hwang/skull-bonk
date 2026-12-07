@@ -5,7 +5,6 @@
     preview.sheet(["Skeleton_Low"], r"C:/tmp/out.png")
     preview.restore()
 """
-import math
 
 import bpy
 from mathutils import Vector

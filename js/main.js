@@ -141,7 +141,10 @@ function endRun(outcome) {
   phase = 'over';
   countdown.cancel();
   S.paused = true;
-  const souls = soulsFor(S);
+  S.ended = true;
+  // Endless continues the same run, so only pay what this run has earned since the last results screen.
+  const souls = soulsFor(S) - S.soulsPaid;
+  S.soulsPaid += souls;
   bankSouls(souls);
   refreshSouls();
   transit('shatter', () => showResults(S, outcome, souls), { tone: outcome });
@@ -251,7 +254,7 @@ function startRun() {
 function continueEndless() {
   closeScreen('over', true);
   S.endless = true;
-  S.won = false;
+  S.ended = false;
   begin();
 }
 

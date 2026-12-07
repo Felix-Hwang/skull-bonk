@@ -56,7 +56,6 @@ class Pool {
     const p = it.t / it.life, e = easeOut(p);
     const s = it.s0 + (it.s1 - it.s0) * e, h = it.h0 + (it.h1 - it.h0) * e;
     const fade = it.hold ? Math.min(1, (1 - p) * 3) : 1 - p;
-    if (it.follow) { it.x = it.follow.x; it.z = it.follow.z; it.y = (it.follow.y ?? it.y - it.dy) + it.dy; }
     it.y += it.rise * dt;
     this.write(it.x, it.y, it.z, it.yaw + it.spin * it.t, it.tilt, s, h, it.color, it.alpha * fade);
   }
@@ -85,10 +84,10 @@ export class MeshFx {
 
   // A one-shot shape growing from s0 to s1 (height h0 to h1, in the shape's own units) while it fades.
   spawn(name, x, y, z, color, { s0 = 1, s1 = s0, h0 = s0, h1 = s1, life = 0.4, yaw = 0, tilt = 0, spin = 0,
-    rise = 0, alpha = 0.9, hold = false, delay = 0, follow = null, dy = 0 } = {}) {
+    rise = 0, alpha = 0.9, hold = false, delay = 0 } = {}) {
     const pool = this.pools[name];
     if (pool.items.length >= TIMED) pool.items.shift();
-    pool.items.push({ x, y, z, color, s0, s1, h0, h1, life, yaw, tilt, spin, rise, alpha, hold, follow, dy, t: -delay });
+    pool.items.push({ x, y, z, color, s0, s1, h0, h1, life, yaw, tilt, spin, rise, alpha, hold, t: -delay });
   }
 
   // Draws a shape for this frame only; call every frame for things that ride along (blades, sigils, halos).

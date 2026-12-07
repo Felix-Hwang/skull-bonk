@@ -7,7 +7,7 @@ import random
 
 import bmesh
 import bpy
-from mathutils import Euler, Matrix, Vector
+from mathutils import Vector
 
 import builders
 import lib

@@ -40,7 +40,7 @@ export class SpriteLayer {
     Object.assign(this, {
       px: f(1), py: f(1), pz: f(1), vx: f(1), vy: f(1), vz: f(1),
       life: f(1), maxLife: f(1), s0: f(1), s1: f(1), r: f(1), g: f(1), b: f(1),
-      a0: f(1), drag: f(1), grav: f(1), flags: new Uint8Array(max), aux: f(1),
+      a0: f(1), drag: f(1), grav: f(1), flags: new Uint8Array(max),
     });
     this.onBurst = null;
     const geo = new THREE.BufferGeometry();
@@ -73,14 +73,13 @@ export class SpriteLayer {
     this.drag[k] = opts.drag ?? 0;
     this.grav[k] = opts.grav ?? 0;
     this.flags[k] = opts.flags ?? 0;
-    this.aux[k] = opts.aux ?? 0;
     return k;
   }
 
   remove(k) {
     const L = --this.count;
     for (const a of [this.px, this.py, this.pz, this.vx, this.vy, this.vz, this.life, this.maxLife, this.s0, this.s1,
-      this.r, this.g, this.b, this.a0, this.drag, this.grav, this.flags, this.aux]) a[k] = a[L];
+      this.r, this.g, this.b, this.a0, this.drag, this.grav, this.flags]) a[k] = a[L];
   }
 
   update(dt, groundAt) {

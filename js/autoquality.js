@@ -23,7 +23,6 @@ export function createAutoQuality(view, isTouch) {
   };
 
   return {
-    get level() { return level; },
     // Applies the configured quality (called on boot and when the setting changes).
     configure() {
       level = LADDER_AT[startQuality(isTouch)];

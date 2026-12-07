@@ -34,7 +34,6 @@ export function createConfetti(canvas) {
   }
 
   return {
-    get active() { return count > 0; },
     resize(w, h) { canvas.width = w; canvas.height = h; },
     burst(cx, cy, n, colors) {
       for (let i = 0; i < n; i++) add(SQUARE, cx, cy, (Math.random() - 0.5) * 180, -50 - Math.random() * 90, 1.6 + Math.random(), 1 + Math.floor(Math.random() * 2), colors);

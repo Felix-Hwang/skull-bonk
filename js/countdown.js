@@ -19,7 +19,6 @@ export function createCountdown(el, onDone) {
   };
 
   return {
-    get active() { return left > 0; },
     start() {
       left = STEP * FROM;
       shown = 0;

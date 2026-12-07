@@ -3,7 +3,6 @@ import json
 import os
 from collections import Counter
 
-import bpy
 import numpy as np
 from mathutils import Matrix
 

@@ -30,7 +30,7 @@ function topSources() {
     <span>${sourceName(src)}</span><b>${Math.round(r.dmg / sum * 100)}%</b></div>`).join('');
 }
 
-export function causeCard(S) {
+function causeCard() {
   const k = runlog.killer;
   if (!k) return '';
   const where = k.region ? t('results.causeIn', { region: t(`region.${k.region}`) }) : '';
@@ -40,7 +40,7 @@ export function causeCard(S) {
     <div class="cause-src">${topSources()}</div>`;
 }
 
-function closeCallText(S) {
+function closeCallText() {
   const c = runlog.closest;
   if (!c.src) return t('results.noDamage');
   return t('results.closeCallLine', { pct: Math.max(1, Math.round(c.f * 100)), time: fmt(c.t), src: sourceName(c.src) });
@@ -72,9 +72,9 @@ function hintText(outcome) {
 export function renderDetail(S, outcome, els) {
   const lose = outcome === 'lose' && runlog.killer;
   els.cause.classList.toggle('hidden', !lose);
-  els.cause.innerHTML = lose ? causeCard(S) : '';
+  els.cause.innerHTML = lose ? causeCard() : '';
   els.chart.innerHTML = dangerChart(S, outcome);
-  els.callText.textContent = closeCallText(S);
+  els.callText.textContent = closeCallText();
   els.highlights.innerHTML = highlightTiles(S);
   const hint = hintText(outcome);
   els.hint.classList.toggle('hidden', !hint);

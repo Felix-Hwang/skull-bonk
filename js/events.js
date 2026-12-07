@@ -32,12 +32,7 @@ function shrineMesh(scene, color) {
 
 // Map events: a fleeing treasure goblin every 90 s and one-shot shrines spread over the four regions.
 export function createEvents(scene, map, enemies, hooks) {
-  const h = map.meta.half * 0.55;
-  const spots = map.meta.shrines ?? [
-    { x: -h, z: -h, kind: 'bless' }, { x: h, z: -h, kind: 'challenge' }, { x: -h, z: h, kind: 'challenge' }, { x: h, z: h, kind: 'bless' },
-    { x: -h * 0.5, z: 0, kind: 'spring' }, { x: h * 0.5, z: 0, kind: 'spring' },
-  ];
-  const shrines = spots.map(s => {
+  const shrines = map.meta.shrines.map(s => {
     const p = map.pushOut({ x: s.x, z: s.z }, 2);
     return { ...s, x: p.x, z: p.z, y: map.groundAt(p.x, p.z), used: false, charge: 0, left: 0, ...shrineMesh(scene, KINDS[s.kind].color) };
   });

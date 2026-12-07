@@ -18,13 +18,25 @@ for (const a of ALTAR) {
   a.desc = lv => t(`altar.${a.id}.desc`, { v: a.val(lv) });
 }
 
-const meta = Object.assign({ souls: 0, up: {}, codex: { m: [], i: [], w: [], e: [] }, startWeapon: 'bone' },
-  JSON.parse(localStorage.getItem(KEY) || '{}'));
+const freshMeta = () => ({ souls: 0, up: {}, codex: { m: [], i: [], w: [], e: [] }, startWeapon: 'bone' });
+
+// Saves from older versions can lack codex lists, so merge those one level down.
+function loadMeta() {
+  const fresh = freshMeta();
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return { ...fresh, ...saved, codex: { ...fresh.codex, ...saved.codex } };
+  } catch { return fresh; }
+}
+
+const meta = loadMeta();
 
 export const getMeta = () => meta;
 export const altarLevel = id => meta.up[id] || 0;
 
-export function saveMeta() { localStorage.setItem(KEY, JSON.stringify(meta)); }
+export function saveMeta() {
+  try { localStorage.setItem(KEY, JSON.stringify(meta)); } catch { /* private mode: progress lasts for this visit */ }
+}
 
 export function buyAltar(id) {
   const a = ALTAR.find(x => x.id === id), lv = altarLevel(id), price = a.cost * (lv + 1);
@@ -52,7 +64,7 @@ export function bankSouls(n) { meta.souls += n; saveMeta(); }
 export const canAfford = () => ALTAR.some(a => altarLevel(a.id) < a.max && meta.souls >= altarPrice(a));
 
 export function resetMeta() {
-  Object.assign(meta, { souls: 0, up: {}, codex: { m: [], i: [], w: [], e: [] }, startWeapon: 'bone' });
+  Object.assign(meta, freshMeta());
   saveMeta();
 }
 

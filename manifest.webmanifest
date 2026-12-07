@@ -1,7 +1,7 @@
 {
   "name": "SKULL BONK",
   "short_name": "SKULL BONK",
-  "description": "A 3D survivor game. Hold out against waves of monsters for 10 minutes.",
+  "description": "A 3D survivor game. Survive 10 minutes of monster waves, then beat the final boss.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

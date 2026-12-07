@@ -11,7 +11,7 @@ import { F_SMOKE_TRAIL, F_TRAIL, SpriteLayer } from './sprites.js';
 import { fxTexture } from './textures.js';
 
 // Shared effect systems. Call initFx once, then fx.update every frame with the effect clock.
-export const fx = { q: 1, ready: false };
+export const fx = { q: 1 };
 
 const timers = [];
 const CHIPS = ['bone', 'rock', 'blob', 'gem'];
@@ -33,7 +33,6 @@ export function initFx(scene, camera, groundAt, quality, assets) {
     rings: new Rings(scene),
     decals: new Decals(scene),
     lights: new FlashLights(scene),
-    ready: true,
   });
   glow.onTrail = (layer, k, dt) => {
     if (Math.random() > dt * 60) return;
@@ -74,7 +73,7 @@ export function updateFx(dt, camera, viewHeight) {
   fx.flip.update(dt);
   fx.chest.update(dt);
   fx.ribbons.update(dt, camera);
-  fx.rings.update(dt, fx.groundAt);
+  fx.rings.update(dt);
   fx.decals.update(dt);
   fx.lights.update(dt);
   updateGlowGain(dt);
