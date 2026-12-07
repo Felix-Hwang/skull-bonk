@@ -128,12 +128,21 @@ export function flashXp(dt) {
   el('xpbar').animate(XP_FLASH, 200);
 }
 
-let comboShown = false, comboOpacity = 1;
+let comboShown = false, comboOpacity = 1, comboStale = false;
+
+function drawCombo(box, combo) {
+  box.innerHTML = `<span class="n">×${digits(combo)}</span> ${t('hud.combo')}`;
+  box.className = combo >= 25 ? 'tier3' : combo >= 10 ? 'tier2' : '';
+  pop(box, 180, combo >= 25 ? 1.14 : combo >= 10 ? 1.11 : 1.08);
+}
+
 export function updateCombo(S, dt) {
   const box = el('combo');
   if (S.comboT > 0 && (S.comboT -= dt) <= 0) S.combo = 0;
   const visible = S.combo >= 5;
   if (visible !== comboShown) { comboShown = visible; box.style.display = visible ? 'block' : 'none'; }
+  if (visible && comboStale) drawCombo(box, S.combo);
+  comboStale = false;
   if (!visible) return;
   const opacity = Math.round(Math.min(1, S.comboT * 1.5) * 20) / 20;
   if (opacity !== comboOpacity) { comboOpacity = opacity; box.style.opacity = opacity; }
@@ -143,9 +152,5 @@ export function bumpCombo(S) {
   S.combo++;
   S.comboT = 2;
   S.bestCombo = Math.max(S.bestCombo, S.combo);
-  if (S.combo < 5) return;
-  const box = el('combo');
-  box.innerHTML = `<span class="n">×${digits(S.combo)}</span> ${t('hud.combo')}`;
-  box.className = S.combo >= 25 ? 'tier3' : S.combo >= 10 ? 'tier2' : '';
-  pop(box, 180, S.combo >= 25 ? 1.14 : S.combo >= 10 ? 1.11 : 1.08);
+  comboStale = true;
 }

@@ -3,6 +3,7 @@ import { createVatInstances, createVatMaterial } from '../vat.js';
 import { elasticOut } from '../fx/ease.js';
 import { toonMaterial } from '../fx/toon.js';
 import { uploadFirst, writeTRS } from '../instancing.js';
+import { aimCull, inView } from '../viewcull.js';
 import { createShadows } from './shadows.js';
 import { ELITE, TYPES } from './types.js';
 import { settings } from '../settings.js';
@@ -30,14 +31,17 @@ export function createEnemyRender(vats, scene, max) {
   const shadows = createShadows(scene, max);
   const attackTime = groupOf.map(({ g }) => g.ATTACK.frames / g.ATTACK.fps);
 
-  function sync(E, time, S) {
+  function sync(E, time, S, camera) {
+    aimCull(camera);
     for (const g of Object.values(groups)) g.n = 0;
     for (let k = 0; k < E.count; k++) {
-      const T = TYPES[E.type[k]], { g, placeholder } = groupOf[E.type[k]], i = g.n++;
+      const T = TYPES[E.type[k]], { g, placeholder } = groupOf[E.type[k]];
       let s = E.scale[k], sy = s;
       if (E.dying[k]) { const p = 1 - E.dieT[k] / 0.12; s *= 1 + p * 0.5; sy *= 1 + p * 0.3; }
       else if (E.flash[k] > 0) { s *= 1.14; sy *= 0.82; }
       if (E.rise[k] > 0) { const e = elasticOut(1 - E.rise[k]); sy *= e; s *= 0.55 + 0.45 * e; }
+      if (!inView(E.x[k], E.y[k], E.z[k], g.reach * Math.max(s, sy))) continue;
+      const i = g.n++;
       writeTRS(g.im, i, E.x[k], E.y[k], E.z[k], Math.atan2(S.x - E.x[k], S.z - E.z[k]), s, sy);
       let c = placeholder ? T.tint : WHITE, f = 1;
       if (E.elite[k]) c = ELITE.tint;
@@ -65,6 +69,15 @@ export function createEnemyRender(vats, scene, max) {
   return { sync, attackTime };
 }
 
+// Farthest any baked vertex gets from the feet, padded for the stretch and lift in BREATHE.
+function reachOf(positions) {
+  let far = 0;
+  for (let i = 0; i < positions.length; i += 4) {
+    far = Math.max(far, positions[i] ** 2 + positions[i + 1] ** 2 + positions[i + 2] ** 2);
+  }
+  return Math.sqrt(far) * 1.05 + 0.05;
+}
+
 function makeGroup(vat, scene, max) {
   const material = createVatMaterial(vat.texture, 24, {
     normals: vat.normals, emit: !!vat.geometry.attributes._emit, material: toonMaterial({ vertexColors: true }), extend: breathe, key: 'enemy',
@@ -75,7 +88,7 @@ function makeGroup(vat, scene, max) {
   mesh.count = 0;
   scene.add(mesh);
   return {
-    mesh, material, n: 0,
+    mesh, material, n: 0, reach: reachOf(vat.texture.image.data),
     im: mesh.instanceMatrix.array, ic: mesh.instanceColor.array, an: mesh.geometry.attributes.vatAnim.array,
     RUN: vat.meta.clips.Run, ATTACK: vat.meta.clips.Attack,
   };

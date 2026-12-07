@@ -218,7 +218,7 @@ export function createEnemies(vats, scene, map) {
     }
   };
 
-  E.sync = (time, S) => render.sync(E, time, S);
+  E.sync = (time, S, camera) => render.sync(E, time, S, camera);
 
   return E;
 }
