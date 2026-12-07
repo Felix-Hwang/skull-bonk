@@ -10,28 +10,29 @@ export function fmt(t) {
   return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
 }
 
-const POP = [{ scale: 1.25 }, { scale: 1 }];
-export function pop(node, ms = 240, scale = 1.25) {
-  node.animate(scale === 1.25 ? POP : [{ scale }, { scale: 1 }], { duration: ms, easing: 'steps(3, end)' });
+const EASE_OUT = 'cubic-bezier(.2, .8, .2, 1)';
+export function pop(node, ms = 240, scale = 1.2) {
+  node.animate([{ scale }, { scale: 1 }], { duration: ms, easing: EASE_OUT });
 }
+
+const digits = text => String(text).replace(/\d/g, '<i class="digit">$&</i>');
 
 const HP_SHAKE = [{ translate: '0 0' }, { translate: '-7px 2px' }, { translate: '6px -3px' }, { translate: '-4px 2px' }, { translate: '0 0' }];
 const bright = amount => [{ filter: `brightness(${amount})` }, { filter: 'none' }];
-const STEPPED = 'steps(3, end)';
 
 export function hurtHud() {
   cache.hpbar ??= document.querySelector('.hpbar');
-  cache.hpbar.animate(HP_SHAKE, { duration: 320, easing: 'steps(4, end)' });
-  el('hpfill').animate(bright(3), { duration: 240, easing: STEPPED });
+  cache.hpbar.animate(HP_SHAKE, { duration: 320 });
+  el('hpfill').animate(bright(3), { duration: 240, easing: EASE_OUT });
 }
 
 export function healHud() {
-  el('hpfill').animate(bright(1.9), { duration: 300, easing: STEPPED });
-  pop(el('hpnum'), 240, 1.3);
+  el('hpfill').animate(bright(1.9), { duration: 300, easing: EASE_OUT });
+  pop(el('hpnum'), 240, 1.15);
 }
 
 export function levelHud() {
-  el('xpbar').animate([{ scale: '1 2.2', transformOrigin: 'top', filter: 'brightness(2.4)' }, { scale: '1 1', transformOrigin: 'top', filter: 'none' }], { duration: 420, easing: 'steps(4, end)' });
+  el('xpbar').animate([{ scale: '1 2.2', transformOrigin: 'top', filter: 'brightness(2.4)' }, { scale: '1 1', transformOrigin: 'top', filter: 'none' }], { duration: 420, easing: EASE_OUT });
 }
 
 let killPopAt = 0;
@@ -39,7 +40,7 @@ function popKills() {
   const now = performance.now();
   if (now - killPopAt < 90) return;
   killPopAt = now;
-  pop(el('killCount'), 160, 1.4);
+  pop(el('killCount'), 160, 1.18);
 }
 
 function fill(id, frac) {
@@ -63,15 +64,15 @@ export function updateHud(S) {
   }
   const hp = Math.max(0, Math.ceil(S.hp)), hpFrac = Math.round(S.hp / S.maxHp * 200);
   if (changed('hpFrac', hpFrac)) fill('hpfill', hpFrac / 200);
-  if (changed('hpText', hp + ' / ' + S.maxHp)) el('hpnum').textContent = shown.hpText;
+  if (changed('hpText', hp + ' / ' + S.maxHp)) el('hpnum').innerHTML = digits(shown.hpText);
   if (changed('shield', S.shield > 0)) el('hptext').classList.toggle('shield', shown.shield);
   const sec = Math.floor(S.t);
   if (changed('sec', sec)) {
-    el('timer').textContent = fmt(sec);
+    el('timer').innerHTML = digits(fmt(sec));
     el('timer').classList.toggle('final', sec >= 570 && sec < 600);
   }
   if (changed('kills', S.kills)) {
-    el('killCount').textContent = S.kills;
+    el('killCount').innerHTML = digits(S.kills);
     if (shown.killSeen) popKills();
     shown.killSeen = true;
   }
@@ -82,6 +83,7 @@ export function refreshHudText(S) {
   updateHud(S);
 }
 
+const BANNER_FADE = 0.25;
 let bannerT = 0, bannerBig = false;
 export const bigBannerShowing = () => bannerT > 0 && bannerBig;
 export function showBanner(text, big = false) {
@@ -89,12 +91,16 @@ export function showBanner(text, big = false) {
   b.textContent = text;
   b.classList.toggle('big', big);
   b.style.display = 'block';
-  b.animate([{ scale: 2, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 280, easing: 'steps(4, end)' });
+  b.style.opacity = 1;
+  b.animate([{ scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 260, easing: EASE_OUT });
   bannerT = big ? 2.4 : 2;
   bannerBig = big;
 }
 export function tickBanner(dt) {
-  if (bannerT > 0 && (bannerT -= dt) <= 0) el('banner').style.display = 'none';
+  if (bannerT <= 0) return;
+  bannerT -= dt;
+  if (bannerT <= 0) el('banner').style.display = 'none';
+  else if (bannerT < BANNER_FADE) el('banner').style.opacity = bannerT / BANNER_FADE;
 }
 
 export function showBossBar(name) { el('bossname').textContent = name; el('boss').style.display = 'block'; document.body.classList.add('boss-on'); }
@@ -105,7 +111,7 @@ export function setBossHp(frac) {
   const now = performance.now();
   if (frac < bossHpShown - 0.0005 && now - bossFlashAt > 90) {
     bossFlashAt = now;
-    el('bossfill').animate(bright(2.4), { duration: 140, easing: 'steps(2, end)' });
+    el('bossfill').animate(bright(2.4), { duration: 140, easing: EASE_OUT });
   }
   bossHpShown = frac;
 }
@@ -135,7 +141,7 @@ export function bumpCombo(S) {
   S.bestCombo = Math.max(S.bestCombo, S.combo);
   if (S.combo < 5) return;
   const box = el('combo');
-  box.innerHTML = `<span class="n">×${S.combo}</span> ${t('hud.combo')}`;
+  box.innerHTML = `<span class="n">×${digits(S.combo)}</span> ${t('hud.combo')}`;
   box.className = S.combo >= 25 ? 'tier3' : S.combo >= 10 ? 'tier2' : '';
-  pop(box, 200, S.combo >= 25 ? 1.8 : S.combo >= 10 ? 1.5 : 1.25);
+  pop(box, 180, S.combo >= 25 ? 1.14 : S.combo >= 10 ? 1.11 : 1.08);
 }

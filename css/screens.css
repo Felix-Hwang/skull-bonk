@@ -1,5 +1,5 @@
 /* Level up */
-#levelup .burst { font: 34px/40px var(--ff); color: var(--gold); text-shadow: 0 4px 0 var(--gold-dk), 0 8px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink); text-align: center; }
+#levelup .burst { font: 34px/40px var(--ff); color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
 .hintline { --cut: 8px; --lift: 3px; --c: var(--coral); --hi: var(--coral-hi); --lo: #E8503C; --fg: var(--ink); margin: 0 0 4px; padding: 4px 18px; font: 15px/22px var(--ff); text-align: center; }
 #cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; width: 100%; }
 #cards .card { flex: 1 1 212px; max-width: 240px; min-height: 230px; animation: cardIn .3s var(--ease) both; }
@@ -23,7 +23,7 @@
 
 /* Results */
 .over-head { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 16px 12px; position: relative; z-index: 1; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); border-bottom: 3px solid var(--ink); background: linear-gradient(158deg, var(--indigo-hi) 0 26%, transparent 26%), var(--indigo); }
-#overTitle { font: 38px/44px var(--ff); color: var(--coral-hi); text-shadow: 0 4px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink); text-align: center; }
+#overTitle { font: 38px/44px var(--ff); color: var(--coral-hi); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
 #overTitle.win { color: var(--gold); }
 #overTitle.abandon { color: var(--text-2); }
 .ribbon { padding: 0 20px; margin-bottom: 4px; background: var(--gold); color: var(--ink); font: 15px/26px var(--ff); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); animation: pulse 1.2s ease-in-out infinite; }

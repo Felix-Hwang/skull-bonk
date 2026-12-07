@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { uploadFirst } from '../instancing.js';
 
 const MAXR = 192, PTS = 12, MIN_SEG = 0.18;
 
@@ -87,7 +88,8 @@ export class Ribbons {
       this.writeRibbon(r, n, slot++, cam, p, pos, col);
     }
     this.mesh.geometry.setDrawRange(0, slot * (PTS - 1) * 6);
-    this.posAttr.needsUpdate = this.colAttr.needsUpdate = true;
+    uploadFirst(this.posAttr, slot * PTS * 2);
+    uploadFirst(this.colAttr, slot * PTS * 2);
   }
 
   writeRibbon(r, n, slot, cam, p, pos, col) {

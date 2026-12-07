@@ -9,6 +9,14 @@ export function writeTRS(arr, i, x, y, z, ry, s, sy = s) {
   arr[o + 12] = x; arr[o + 13] = y; arr[o + 14] = z; arr[o + 15] = 1;
 }
 
+// Sends only the first `count` items to the GPU; the buffers are sized for the worst case.
+export function uploadFirst(attr, count) {
+  if (!count) return;
+  attr.clearUpdateRanges();
+  attr.addUpdateRange(0, count * attr.itemSize);
+  attr.needsUpdate = true;
+}
+
 // One InstancedMesh per primitive of a glTF node (a node can carry several materials).
 export class InstancedModel {
   constructor(node, max, scene) {
@@ -29,6 +37,6 @@ export class InstancedModel {
   }
 
   commit(count) {
-    for (const p of this.parts) { p.count = count; p.instanceMatrix.needsUpdate = true; }
+    for (const p of this.parts) { p.count = count; uploadFirst(p.instanceMatrix, count); }
   }
 }

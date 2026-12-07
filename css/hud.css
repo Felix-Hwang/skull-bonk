@@ -8,15 +8,17 @@
 .lvbadge { --cut: 8px; --lift: 4px; --c: var(--indigo); display: grid; place-items: center; min-width: 68px; height: 36px; padding: 0 10px; margin: var(--edge); color: var(--gold); font: 18px/24px var(--ff-num); white-space: nowrap; }
 .hpbar { position: relative; display: flex; align-items: center; margin: 4px; }
 .hpbar .meter { width: 190px; height: 28px; }
-#hptext { position: absolute; left: 22px; right: 10px; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 16px/20px var(--ff-num); color: var(--text); text-shadow: 0 2px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink); }
+#hptext { position: absolute; left: 22px; right: 10px; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 16px/20px var(--ff-num); color: var(--text); }
 #hpIcon { position: absolute; left: -12px; top: 4px; z-index: 1; }
 #shieldIc { display: none; }
+#hptext, #timer, .kills, #mmName, #bossname, #combo { paint-order: stroke fill; -webkit-text-stroke: var(--stroke, 4px) var(--ink); text-shadow: 0 2px 0 var(--ink); }
 #hptext.shield #shieldIc { display: inline-block; }
 
 .hud-tc { left: 50%; top: calc(26px + var(--safe-t)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
-#timer { font: 28px/30px var(--ff-num); color: var(--text); text-shadow: 0 3px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); letter-spacing: 1px; }
+#timer { --stroke: 5px; font: 28px/30px var(--ff-num); color: var(--text); letter-spacing: 1px; }
 #timer.final { color: var(--coral); animation: pulse 1s ease-in-out infinite; }
-.kills { display: inline-flex; align-items: center; gap: 6px; font: 16px/20px var(--ff-num); color: var(--text-2); text-shadow: 0 2px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink); }
+.kills { display: inline-flex; align-items: center; gap: 6px; font: 16px/20px var(--ff-num); color: var(--text-2); }
+.kills b { font-weight: 400; }
 
 #pauseBtn { pointer-events: auto; right: calc(14px + var(--safe-r)); top: calc(22px + var(--safe-t)); }
 
@@ -25,17 +27,17 @@
 #minimap::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--indigo); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
 #minimap { isolation: isolate; }
 #mm { width: 124px; height: 124px; display: block; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-#mmName { position: absolute; left: -8px; right: -8px; bottom: -34px; font: 14px/18px var(--ff); text-align: center; color: var(--text); text-shadow: 0 2px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink); }
+#mmName { position: absolute; left: -8px; right: -8px; bottom: -34px; font: 14px/18px var(--ff); text-align: center; color: var(--text); }
 
 #boss { left: 50%; top: calc(76px + var(--safe-t)); transform: translateX(-50%); width: min(60%, 520px); display: none; text-align: center; }
-#bossname { font: 20px/26px var(--ff); color: var(--gold); text-shadow: 0 3px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink); margin-bottom: 8px; }
+#bossname { --stroke: 5px; font: 20px/26px var(--ff); color: var(--gold); margin-bottom: 8px; }
 .meter-wrap.boss { margin: 0 6px; --back: var(--gold); filter: drop-shadow(3px 0 0 var(--gold-dk)) drop-shadow(-3px 0 0 var(--gold-dk)) drop-shadow(0 3px 0 var(--gold-dk)) drop-shadow(0 -3px 0 var(--gold-dk)) drop-shadow(0 6px 0 var(--ink)); }
 #bossbar { height: 26px; --mc: var(--coral); --mh: var(--coral-hi); }
 
-#combo { left: calc(18px + var(--safe-l)); top: calc(98px + var(--safe-t)); display: none; text-align: left; font: 20px/24px var(--ff); color: var(--text); text-shadow: 0 3px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink); }
+#combo { left: calc(18px + var(--safe-l)); top: calc(98px + var(--safe-t)); display: none; --stroke: 5px; transform-origin: left center; white-space: nowrap; font: 20px/44px var(--ff); color: var(--text); }
 #combo .n { color: var(--gold); font-family: var(--ff-num); font-size: 26px; }
-#combo.tier2 .n { font-size: 34px; }
-#combo.tier3 .n { font-size: 44px; color: var(--coral); }
+#combo.tier2 .n { font-size: 32px; }
+#combo.tier3 .n { font-size: 38px; color: var(--coral); }
 #arrows, #dmgs { inset: 0; overflow: hidden; }
 .arrow { position: absolute; left: 0; top: 0; display: none; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: linear-gradient(120deg, var(--gold-hi) 0 50%, var(--gold) 50%); clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); animation: arrowPulse .7s ease-in-out infinite alternate; }
 

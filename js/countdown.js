@@ -1,5 +1,11 @@
 const STEP = 0.6, FROM = 3;
-const POP = [{ scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1 }];
+// Each number eases in, holds, then fades out just before the next one.
+const POP = [
+  { scale: 1.3, opacity: 0, easing: 'cubic-bezier(.2, .8, .2, 1)' },
+  { scale: 1, opacity: 1, offset: 0.3 },
+  { scale: 1, opacity: 1, offset: 0.75 },
+  { scale: 0.92, opacity: 0 },
+];
 
 // 3-2-1 overlay shown after leaving the pause menu; onDone runs when it reaches zero.
 export function createCountdown(el, onDone) {
@@ -9,7 +15,7 @@ export function createCountdown(el, onDone) {
     if (n === shown) return;
     shown = n;
     el.textContent = n;
-    el.animate(POP, { duration: 220, easing: 'ease-out' });
+    el.animate(POP, { duration: STEP * 1000, fill: 'forwards' });
   };
 
   return {

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { writeTRS } from '../instancing.js';
+import { uploadFirst, writeTRS } from '../instancing.js';
 
 // Soft round blob under every enemy; shrinks as flyers rise so their height reads on slopes.
 export function createShadows(scene, max) {
@@ -24,7 +24,7 @@ export function createShadows(scene, max) {
       writeTRS(arr, n++, E.x[k], E.y[k] - lift + 0.06, E.z[k], 0, s, 1);
     }
     mesh.count = n;
-    mesh.instanceMatrix.needsUpdate = true;
+    uploadFirst(mesh.instanceMatrix, n);
   }
 
   return { sync };

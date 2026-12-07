@@ -148,7 +148,7 @@ export function createFlow(w, onRunEnd) {
     if (S.levelPending > 0) {
       if ((S.levelPending -= realDt) <= 0) {
         S.paused = true;
-        showLevelUp(() => { S.paused = false; renderInventory(S); discoverWeapons(); });
+        showLevelUp(() => { renderInventory(S); discoverWeapons(); });
       }
       return;
     }
@@ -194,7 +194,6 @@ export function createFlow(w, onRunEnd) {
         reward.apply();
         if (reward.kind === 'evo') { showBanner(reward.name + '!', true); discoverWeapons(); }
         renderInventory(S);
-        S.paused = false;
       });
     });
   }

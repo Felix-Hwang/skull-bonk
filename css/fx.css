@@ -2,23 +2,23 @@
 #banner {
   position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); transform-origin: 0 0;
   display: none; max-width: 92%; text-align: center;
-  font: 28px/32px var(--ff); color: var(--text); text-shadow: 0 4px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -2px 0 var(--ink);
+  font: 28px/32px var(--ff); color: var(--text); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 3px 0 var(--ink);
 }
-#banner.big { font: 38px/44px var(--ff); color: var(--gold); text-shadow: 0 5px 0 var(--gold-dk), 0 9px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink); }
+#banner.big { font: 38px/44px var(--ff); color: var(--gold); -webkit-text-stroke-width: 7px; text-shadow: 0 4px 0 var(--ink); }
 
 .dmg {
   position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; transform-origin: 0 0; transform: translate(-50%, -50%);
-  font: 14px/14px var(--ff-num); color: var(--text); text-shadow: 0 2px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink);
+  font: 16px/16px var(--ff-num); color: var(--text); paint-order: stroke fill; -webkit-text-stroke: 3.5px var(--ink); text-shadow: 0 1px 0 var(--ink);
   will-change: translate;
 }
-.dmg.s16 { font-size: 20px; line-height: 20px; }
-.dmg.s24 { font-size: 30px; line-height: 30px; }
+.dmg.s16 { font-size: 21px; line-height: 21px; -webkit-text-stroke-width: 4px; }
+.dmg.s24 { font-size: 30px; line-height: 30px; -webkit-text-stroke-width: 5px; }
 .dmg.k-crit { color: var(--gold); }
 .dmg.k-boss { color: var(--gold-hi); }
-.dmg.k-heal { color: var(--text); text-shadow: 0 2px 0 var(--gold-dk), 0 4px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink); }
+.dmg.k-heal { color: var(--gold-hi); }
 .dmg.k-hurt { color: var(--coral); }
 
-#countdown { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none; font: 120px/1 var(--ff-num); color: var(--gold); text-shadow: 0 7px 0 var(--gold-dk), 0 14px 0 var(--ink), 5px 0 0 var(--ink), -5px 0 0 var(--ink), 0 -4px 0 var(--ink); }
+#countdown { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); transform-origin: 0 0; z-index: 3; pointer-events: none; font: 112px/1 var(--ff-num); color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 10px var(--ink); text-shadow: 0 6px 0 var(--ink); }
 
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes sheetIn { from { transform: translateY(18px) scale(.97); opacity: 0; } }

@@ -9,7 +9,7 @@ import { POSE_NAMES, poseSparkle, rollPose } from './poses.js';
 const UPPER = new Set(['spine', 'chest', 'head', 'jaw', 'upperarmL', 'upperarmR', 'forearmL', 'forearmR', 'handL', 'handR']);
 const LOCOMOTION = ['Idle', 'Run', 'Jump'];
 const JUMP_VY = [11, 10, 9.5], WADE = 0.62, FAST_FROM = 8.4;
-const LEAN = 0.16, TAKEOFF = 0.07;
+const LEAN = 0.16, TAKEOFF = 0.07, YAW_RATE = 22;
 
 // Jump take-off: a quick crouch (-1) springing into a stretch (+1) that eases out.
 const takeoff = t => (t < TAKEOFF ? -1 + 2 * t / TAKEOFF : Math.exp(-(t - TAKEOFF) * 6));
@@ -81,6 +81,7 @@ export function createPlayer(gltf, scene) {
   scene.add(shadow);
   const pos = { x: 0, z: 0 };
   let moving = false, squash = 0, jumpT = 9, lean = 0, clock = 0, stepT = 0;
+  let yaw = 0, aimYaw = 0, aimT = 0;
   root.rotation.order = 'YXZ';
 
   // Landing squash, take-off stretch, idle breathing and a forward lean while running.
@@ -91,7 +92,15 @@ export function createPlayer(gltf, scene) {
     const k = squash * 0.25 - takeoff(jumpT) * 0.2 - breath;
     root.scale.set(1 + k * 0.6, 1 - k, 1 + k * 0.6);
     lean = approach(lean, moving && S.grounded ? LEAN : 0, dt * 0.8);
-    root.rotation.x = lean;
+    root.rotation.x = lean * Math.cos(yaw - S.face);
+  };
+
+  const turned = (from, to, k) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * k;
+
+  // Visual only: S.face keeps the movement direction for the minimap and the weapons that fire forward.
+  const updateYaw = (dt, face) => {
+    aimT -= dt;
+    yaw = turned(yaw, aimT > 0 ? aimYaw : face, 1 - Math.exp(-YAW_RATE * dt));
   };
 
   return {
@@ -146,14 +155,21 @@ export function createPlayer(gltf, scene) {
     },
 
     turnTo(S, angle, k) {
-      const d = Math.atan2(Math.sin(angle - S.face), Math.cos(angle - S.face));
-      S.face += d * k;
+      S.face = turned(S.face, angle, k);
+    },
+
+    // Looks toward an attack for `hold` seconds; a standing player keeps facing that way.
+    aim(S, angle, hold) {
+      aimYaw = angle;
+      aimT = hold;
+      if (!moving) this.turnTo(S, angle, 1);
     },
 
     sync(dt, S, now, groundAt) {
       anim.update(dt, !S.grounded ? 'Jump' : moving ? 'Run' : 'Idle');
       root.position.set(S.x, S.y, S.z);
-      root.rotation.y = S.face;
+      updateYaw(dt, S.face);
+      root.rotation.y = yaw;
       bounce(dt, S);
       root.visible = !(S.inv > 0 && Math.floor(now / 70) % 2);
       const g = groundAt(S.x, S.z);

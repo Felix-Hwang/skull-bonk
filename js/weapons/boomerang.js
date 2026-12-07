@@ -24,11 +24,14 @@ export const boomerang = {
 
     return {
       clear() { list.length = 0; fireT = 0.5; mesh.commit(0); },
+      // Returns the throw angle when boomerangs were thrown at a target.
       update(dt, w) {
+        let aimed = null;
         if ((fireT -= dt) <= 0) {
           fireT = COOLDOWN / U.rate;
           const target = nearestTarget(enemies, boss, S, 16);
-          const base = target ? Math.atan2(target[0] - S.x, target[1] - S.z) : S.face;
+          if (target) aimed = Math.atan2(target[0] - S.x, target[1] - S.z);
+          const base = aimed ?? S.face;
           const n = lv(COUNT, w.lv) + U.amount, size = lv(SIZE, w.lv) * U.area;
           for (let i = 0; i < n; i++) throwOne(base + (i - (n - 1) / 2) * 0.5, size);
         }
@@ -61,6 +64,7 @@ export const boomerang = {
             b.hit.set(-2, b.t); hitBoss(boss, dmg, 'boomerang', WIND);
           }
         }
+        return aimed;
       },
       sync(dt, time) {
         list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, time * 22 + i, b.size * 1.3));
