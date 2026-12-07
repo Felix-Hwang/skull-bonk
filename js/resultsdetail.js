@@ -1,7 +1,7 @@
 import { icon } from './icons.js';
 import { fmt } from './hud.js';
 import { t } from './i18n/index.js';
-import { TYPES } from './enemies/types.js';
+import { BOSS, TYPES } from './enemies/types.js';
 import { dangerChart } from './resultschart.js';
 import { runlog } from './runlog.js';
 import { WEAPON_BY_ID } from './weapons/index.js';
@@ -19,8 +19,8 @@ export function sourceName(src) {
 }
 
 function portrait(src) {
-  if (monster(src)) return `<img src="img/monsters/${src}.png" alt="">`;
-  return icon(src === 'boss' ? 'crown' : 'drop', 4);
+  const id = src === 'boss' ? BOSS.id : monster(src)?.id;
+  return id ? `<img src="img/monsters/${id}.png" alt="">` : icon('drop', 4);
 }
 
 function topSources() {

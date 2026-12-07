@@ -3,7 +3,7 @@ import { showChestReward } from './chestui.js';
 import { hitEnemy } from './combat.js';
 import { dmgNum } from './dmgnums.js';
 import { TAG_CHALLENGE, TAG_TREASURE } from './enemies/index.js';
-import { TYPES } from './enemies/types.js';
+import { BOSS, TYPES } from './enemies/types.js';
 import { after, fx } from './fx/index.js';
 import { bossDeath } from './fx/celebrate.js';
 import { COLORS, deathBurst, eliteDeath, explosion, healBurst, hurtBurst, levelUp } from './fx/presets.js';
@@ -133,6 +133,7 @@ export function createFlow(w, onRunEnd) {
     const final = boss.final;
     boss.kill();
     S.kills++; S.bossKills++;
+    discover('m', BOSS.id);
     hideBossBar();
     bossDeath(boss.x, boss.y, boss.z);
     slowmo(0.2, 1);
