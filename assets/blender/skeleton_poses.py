@@ -2,7 +2,7 @@
 the rest pose so it blends in and out of the Jump clip, and is played once by the game on a lucky double jump."""
 import math
 
-from lib import animate
+from lib import animate, raised
 
 TAU = math.tau
 FRAMES = 16
@@ -34,13 +34,13 @@ def flip(direction):
 
 def pose_tumble():
     keys = flip(1)
-    keys[0] = {**crouch(), "upperarm.L": r(-2.6, 0, -0.1), "upperarm.R": r(-2.6, 0, 0.1)}
+    keys[0] = {**crouch(), "upperarm.L": raised(-2.6, -0.5), "upperarm.R": raised(-2.6, 0.5)}
     return keys
 
 
 def pose_backflip():
     keys = flip(-1)
-    keys[0] = {**crouch(), "upperarm.L": r(-2.8, 0, -0.3), "upperarm.R": r(-2.8, 0, 0.3)}
+    keys[0] = {**crouch(), "upperarm.L": raised(-2.8, -0.5), "upperarm.R": raised(-2.8, 0.5)}
     keys[3] = {**keys[3], "spine": r(-0.35), "head": r(-0.3)}
     return keys
 

@@ -26,7 +26,8 @@ export class Rings {
     this.items = [];
     for (let i = 0; i < POOL; i++) {
       const mats = makeMaterials();
-      const mesh = new THREE.Mesh(plane, mats.ring);
+      // One slot starts as a tube so the boot warmup uploads both shapes.
+      const mesh = new THREE.Mesh(i ? plane : tube, mats.ring);
       mesh.visible = false;
       mesh.frustumCulled = false;
       mesh.renderOrder = 2;

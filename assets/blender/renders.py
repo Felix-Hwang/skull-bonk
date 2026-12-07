@@ -4,13 +4,17 @@ import os
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import lib
 
-PORTRAITS = {"slime": "EN_slime", "bat": "EN_bat", "goblin": "Goblin", "mushroom": "EN_mushroom", "troll": "EN_troll",
-             "zombie": "EN_zombie", "ghost": "EN_ghost", "orc": "EN_orc", "golem": "EN_golem", "dullahan": "EN_dullahan"}
-POSE = {"Goblin": ("GB_Idle", 0), "Skeleton": ("SK_Run", 3), "GoblinKing": ("GK_Roar", 20)}
+PORTRAITS = {"slime": "EN_slime", "bat": "EN_bat", "goblin": "EN_goblin", "mushroom": "EN_mushroom", "troll": "EN_troll",
+             "zombie": "EN_zombie", "ghost": "EN_ghost", "orc": "EN_orc", "golem": "EN_golem", "dullahan": "EN_dullahan",
+             "goblin_king": "GoblinKing"}
+POSE = {"Skeleton": ("SK_Run", 3), "GoblinKing": ("GK_Idle", 0)}
+# Armed or long-armed monsters pose mid-run so the weapon is raised and the fists clear the ground.
+CARRYING = {f"EN_{uid}": (f"EN_{uid}_Run", 3) for uid in ("goblin", "mushroom", "troll", "orc", "golem", "dullahan")}
+CARRYING["GoblinKing"] = POSE["GoblinKing"]
 OUTLINE = (0.24, 0.15, 0.22)
 SKY = 0x9ad8ff
 
@@ -29,6 +33,8 @@ def posed_copy(arm_name, coll, action=None, frame=0, loc=(0, 0, 0), rot=0.0, sca
     arm = bpy.data.objects[arm_name]
     arm.animation_data.action = bpy.data.actions.get(action) if action else None
     arm.data.pose_position = 'POSE' if action else 'REST'
+    for bone in arm.pose.bones:
+        bone.matrix_basis = Matrix()
     src = mesh_of(arm)
     hidden = [c for c in src.users_collection if c.hide_viewport]
     for c in hidden:
@@ -76,13 +82,13 @@ def setup_scene(w, h, transparent):
     world.use_nodes = True
     bg = next(n for n in world.node_tree.nodes if n.type == 'BACKGROUND')
     bg.inputs[0].default_value = lib.hexcol(SKY)
-    bg.inputs[1].default_value = 0.75
+    bg.inputs[1].default_value = 0.55
 
 
 def light_rig(coll):
     out = []
-    for name, kind, energy, rot, color in (("Key", 'SUN', 3.4, (0.8, 0.25, -0.5), (1.0, 0.95, 0.85)),
-                                           ("Rim", 'SUN', 3.0, (-1.1, 0.0, 2.6), (0.85, 0.92, 1.0))):
+    for name, kind, energy, rot, color in (("Key", 'SUN', 2.5, (0.8, 0.25, -0.5), (1.0, 0.95, 0.85)),
+                                           ("Rim", 'SUN', 1.8, (-1.1, 0.0, 2.6), (0.85, 0.92, 1.0))):
         data = bpy.data.lights.new(name, kind)
         data.energy, data.color = energy, color
         ob = bpy.data.objects.new(name, data)
@@ -128,7 +134,7 @@ def render_to(path):
 
 
 def portrait(uid, arm_name, coll, out_dir):
-    ob = posed_copy(arm_name, coll, loc=(0, 0, 0))
+    ob = posed_copy(arm_name, coll, *CARRYING.get(arm_name, (None, 0)))
     lights = light_rig(coll)
     cam = aim_camera(coll, [ob], (0.45, -1, 0.3), fill=1.05)
     restore = isolate([ob, cam, *lights])
@@ -140,7 +146,7 @@ KEY_ART = [("Skeleton", (0, 0, 0), 0.25, 1.15), ("GoblinKing", (0.6, 6.0, 0), -0
            ("EN_slime", (-2.5, 0.2, 0), 0.6, 1.0), ("EN_ghost", (3.6, 1.8, 0.4), -0.6, 1.0),
            ("EN_mushroom", (-1.6, 2.2, 0), 0.4, 1.0), ("EN_bat", (1.9, -0.4, 1.5), -0.4, 1.0),
            ("EN_orc", (3.4, 4.2, 0), -0.6, 1.0), ("EN_zombie", (-3.6, 3.4, 0), 0.6, 1.0),
-           ("EN_goblin", (-0.6, 3.6, 0), 0.2, 1.0), ("EN_golem", (-5.2, 6.0, 0), 0.5, 1.0),
+           ("EN_goblin", (-2.3, 4.6, 0), 0.3, 1.0), ("EN_golem", (-5.2, 6.0, 0), 0.5, 1.0),
            ("EN_troll", (5.6, 6.4, 0), -0.5, 1.0)]
 
 
@@ -174,6 +180,8 @@ def build(out_dir):
     for uid, arm_name in PORTRAITS.items():
         portrait(uid, arm_name, lib.get_coll("Renders", clear=True), out_dir)
     setup_scene(1200, 630, False)
+    # Outlines turn the small faces in the wide shot to mud.
+    bpy.context.scene.render.use_freestyle = False
     key_art(lib.get_coll("Renders", clear=True), out_dir)
     lib.hide_coll(coll.name)
     return sorted(os.listdir(os.path.join(out_dir, "monsters"))) + ["og.png"]

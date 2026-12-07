@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { loadVat } from './vat.js';
 import { loadMapData } from './terrain.js';
-import { TYPES } from './enemies/types.js';
+import { CODEX_MONSTERS, TYPES } from './enemies/types.js';
 import { toonFrom } from './fx/toon.js';
 import { createProgress, fractionOf } from './loadprogress.js';
 
@@ -34,9 +34,9 @@ async function loadEnemyVats(loader, progress) {
 // Codex portraits are only shown later, but fetching them now keeps every request inside the boot screen.
 async function loadPortraits(progress) {
   let done = 0;
-  await Promise.all(TYPES.map(({ id }) => new Promise(resolve => {
+  await Promise.all(CODEX_MONSTERS.map(({ id }) => new Promise(resolve => {
     const img = new Image();
-    img.onload = img.onerror = () => { progress.set('portraits', ++done / TYPES.length); resolve(); };
+    img.onload = img.onerror = () => { progress.set('portraits', ++done / CODEX_MONSTERS.length); resolve(); };
     img.src = `img/monsters/${id}.png`;
   })));
 }

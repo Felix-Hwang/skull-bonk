@@ -19,9 +19,14 @@ import bpy  # noqa: E402
 
 import lib  # noqa: E402
 
-MODULES = ["facet", "shapes", "lib", "builders", "anatomy", "inspect_rest", "paint", "skeleton_mesh", "props", "props_trim", "props_town", "props_village", "props_wild", "props_extra", "props_nature", "props_detail", "props_cover", "pickups", "goblin_king", "goblin_king_anims", "map_shapes",
-           "map_terrain", "map_layout", "map_colors", "map_mesh", "map_regions", "map_dress", "map_village", "map_cover", "map_build", "bake_vat",
-           "enemy_rig", "enemy_small", "enemy_big", "characters", "skeleton_poses", "renders"]
+MODULES = ["facet", "shapes", "lib", "builders", "inspect_rest", "paint",
+           "sculpt", "sculpt_parts", "sculpt_face", "sculpt_hands", "sculpt_weapons", "sculpt_body",
+           "skeleton_skull", "skeleton_limbs", "skeleton_mesh",
+           "props", "props_trim", "props_town", "props_village", "props_wild", "props_extra", "props_nature", "props_detail",
+           "props_cover", "pickups", "goblin_king_body", "goblin_king_head", "goblin_king_limbs", "goblin_king", "goblin_king_anims", "map_shapes", "map_terrain", "map_layout",
+           "map_colors", "map_mesh", "map_regions", "map_dress", "map_village", "map_cover", "map_build", "bake_vat",
+           "enemy_rig", "mon_goblin", "mon_slime", "mon_bat", "mon_mushroom", "mon_ghost", "mon_troll", "mon_zombie",
+           "mon_orc", "mon_golem", "mon_dullahan", "monsters", "characters", "skeleton_clearance", "skeleton_poses", "renders"]
 
 
 def reload_all():
@@ -68,8 +73,10 @@ def export_rig(arm, mesh, filename):
 def step_characters():
     """Flat-shaded low-poly copies of the hand-made skeleton and goblin; the originals are left as they are."""
     import characters
+    import skeleton_clearance
     import skeleton_poses
     out = characters.build()
+    skeleton_clearance.apply()
     skeleton_poses.build(out["Skeleton"][0])
     for name, filename in (("Skeleton", "skeleton.glb"), ("Goblin", "goblin.glb")):
         arm, mesh = out[name]
@@ -99,10 +106,9 @@ def step_map():
 
 
 def step_enemies(ids=None):
-    import enemy_big
     import enemy_rig
-    import enemy_small
-    monsters = {**enemy_small.MONSTERS, **enemy_big.MONSTERS}
+    import monsters as registry
+    monsters = registry.load()
     counts = {}
     for uid in ids or monsters:
         data, parts, anims = monsters[uid]

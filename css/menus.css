@@ -34,6 +34,8 @@
 .cx > b { font: 15px/20px var(--ff); font-weight: 400; overflow-wrap: anywhere; }
 .cx .art { display: grid; place-items: center; width: 76px; height: 76px; }
 .cx img { width: 76px; height: 76px; object-fit: contain; }
+#codexMonsters { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+#codexMonsters .art, #codexMonsters img { width: 112px; height: 112px; }
 .cx.unseen { --back: var(--indigo-dk); color: var(--text-3); }
 .cx.unseen .art { font: 24px/24px var(--ff-num); color: var(--indigo); }
 

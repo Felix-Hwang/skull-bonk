@@ -16,12 +16,16 @@ function forceDrawable(scene) {
   });
 }
 
+// Auto quality can switch bloom on mid-run, so its shaders and targets are built now even when the run starts without it.
 export function uploadEverything(view, frames = 2) {
   const restore = forceDrawable(view.scene);
+  const bloomWas = view.post.bloomOn;
   try {
+    view.post.setBloom(true);
     for (let i = 0; i < frames; i++) { view.post.update(0, 0); view.post.render(); }
     view.renderer.getContext().finish();
   } finally {
+    view.post.setBloom(bloomWas);
     restore();
   }
 }

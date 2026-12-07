@@ -1,4 +1,4 @@
-import { TYPES } from './enemies/types.js';
+import { CODEX_MONSTERS } from './enemies/types.js';
 import { $ } from './hud.js';
 import { icon } from './icons.js';
 import { t } from './i18n/index.js';
@@ -12,7 +12,7 @@ const EVO_COLOR = RARITY.at(-1).color;
 
 export function codexProgress() {
   const { codex } = getMeta();
-  const total = TYPES.length + WEAPONS.length + WEAPONS.filter(w => w.evo).length + ITEMS.length;
+  const total = CODEX_MONSTERS.length + WEAPONS.length + WEAPONS.filter(w => w.evo).length + ITEMS.length;
   const seen = codex.m.length + codex.w.length + codex.e.length + codex.i.length;
   return { seen, total };
 }
@@ -60,7 +60,7 @@ const portrait = id => `<img src="img/monsters/${id}.png" alt="" width="256" hei
 
 function renderCodex() {
   const { codex } = getMeta();
-  $('codexMonsters').innerHTML = TYPES.map(T => codexCell(codex.m.includes(T.id), portrait(T.id), T.name)).join('');
+  $('codexMonsters').innerHTML = CODEX_MONSTERS.map(T => codexCell(codex.m.includes(T.id), portrait(T.id), T.name)).join('');
   $('codexWeapons').innerHTML = WEAPONS.map(w => codexCell(codex.w.includes(w.id), icon(w.icon, 3), w.name)).join('')
     + WEAPONS.filter(w => w.evo).map(w => codexCell(codex.e.includes(w.id), icon('star', 3), w.evo.name, EVO_COLOR)).join('');
   $('codexItems').innerHTML = ITEMS.map(it => codexCell(codex.i.includes(it.id), icon(it.icon, 3), it.name, RARITY[it.rarity].color)).join('');

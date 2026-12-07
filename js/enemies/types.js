@@ -27,6 +27,9 @@ export const TYPES = [
 
 for (const T of TYPES) Object.defineProperty(T, 'name', { get: () => t(`monster.${T.id}`) });
 
+export const BOSS = { id: 'goblin_king', get name() { return t('boss.name'); } };
+export const CODEX_MONSTERS = [...TYPES, BOSS];
+
 export const ELITE_CHANCE = 0.03;
 export const ELITE = { hp: 4, scale: 1.3, tint: [1.9, 1.5, 0.5] };
 export const TIER_SECONDS = 60;
