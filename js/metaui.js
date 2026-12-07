@@ -48,7 +48,7 @@ function priceTag(maxed, can, price) {
 function altarCard(a, souls) {
   const lv = altarLevel(a.id), maxed = lv >= a.max, price = altarPrice(a), can = !maxed && souls >= price;
   return `<button type="button" class="card alt${maxed ? ' max' : can ? ' can' : ' locked'}" data-id="${a.id}" aria-disabled="${!can}">
-    <span class="ic">${icon(a.icon, 2)}</span><span class="t">${a.name}${pips(lv, a.max)}</span>
+    <span class="ic">${icon(a.icon, 3)}</span><span class="t">${a.name}${pips(lv, a.max)}</span>
     <span class="d">${a.desc(Math.max(1, lv + (maxed ? 0 : 1)))}</span>
     <span class="p">${priceTag(maxed, can, price)}</span></button>`;
 }

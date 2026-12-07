@@ -1,19 +1,19 @@
 /* Results sheet: headline, stats, cause of death, danger timeline, highlights, actions. */
-.over-head { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px 12px; position: relative; z-index: 1; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); border-bottom: 3px solid var(--gold); background: linear-gradient(158deg, var(--indigo-hi) 0 26%, transparent 26%), var(--indigo); }
+.over-head { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px 12px; position: relative; z-index: 1; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); border-bottom: 3px solid var(--gold); background: url(../img/ui/facets.webp) center / cover, var(--indigo); }
 #overTitle { font: 38px/44px var(--ff); color: var(--coral-hi); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
 #overTitle.win { color: var(--gold); }
 #overTitle.abandon { color: var(--text-2); }
 .ribbon { padding: 0 20px; background: var(--gold); color: var(--ink); font: 15px/26px var(--ff); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); animation: pulse 1.2s ease-in-out infinite; }
 #over .body { flex: 1 1 auto; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; margin-bottom: 4px; }
-.tiles > div { --cut: 9px; --lift: 4px; --c: var(--ink-dk); --hi: var(--ink-lt); --lo: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 8px; margin-bottom: 4px; min-width: 0; text-align: center; }
+.tiles > div { --cut: 9px; --lift: 4px; --c: var(--ink-dk); display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 8px; margin-bottom: 4px; min-width: 0; text-align: center; }
 .tiles span { font: 13px/17px var(--ff-sm); color: var(--text-3); }
 .tiles b { font: 20px/24px var(--ff-num); font-weight: 400; }
 .tiles .souls { --back: var(--gold-dk); }
 .tiles .souls b { color: var(--gold); }
 #overDmg, .cause-src { display: flex; flex-direction: column; gap: 8px; }
 .bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 4px 14px; overflow: hidden; background: var(--ink-dk); isolation: isolate; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
-.bar i { position: absolute; inset: 0; z-index: -1; transform-origin: left; background: linear-gradient(180deg, var(--indigo-hi) 0 45%, var(--indigo) 45%); }
+.bar i { position: absolute; inset: 0; z-index: -1; transform-origin: left; background: url(../img/ui/strip.webp) repeat-x left center / auto 100%, var(--indigo); }
 .bar span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font: 15px/20px var(--ff); }
 .bar b { font: 15px/20px var(--ff-num); font-weight: 400; white-space: nowrap; }
 #overItems { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px; }
@@ -22,9 +22,9 @@
 .over-actions .primary { flex: 1 1 100%; }
 .over-actions .btn:not(.primary) { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 4px 10px; font-size: 15px; line-height: 18px; }
 
-.cause { --cut: 14px; --c: var(--coral-dk); --hi: var(--coral); --lo: color-mix(in srgb, var(--coral) 55%, var(--ink)); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: center; position: relative; isolation: isolate; padding: 14px 16px; margin: 0 4px 22px; }
+.cause { --cut: 14px; --c: var(--coral-dk); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: center; position: relative; isolation: isolate; padding: 14px 16px; margin: 0 4px 22px; }
 .cause::before { content: ''; position: absolute; z-index: -1; inset: -3px -3px -8px; background: var(--ink); clip-path: var(--shape-out); }
-.cause::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(158deg, var(--hi) 0 22%, transparent 22%), linear-gradient(336deg, var(--lo) 0 20%, transparent 20%), var(--c); clip-path: var(--shape); }
+.cause::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--c); clip-path: var(--shape); border: 0 solid transparent; border-image: url(../img/ui/panel.webp) 64 fill / 19px stretch; }
 .cause-main { display: flex; align-items: center; gap: 14px; min-width: 0; color: var(--text); }
 .cause-main img, .cause-main svg { flex: none; width: 76px; height: 76px; object-fit: contain; background: var(--ink); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding: 4px; }
 .cause-main h4 { font: 14px/20px var(--ff-sm); color: var(--gold-hi); margin-bottom: 2px; }

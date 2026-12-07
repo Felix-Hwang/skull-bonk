@@ -23,7 +23,7 @@ function tiles(layer, colors) {
     for (let x = 0; x < cols; x++) {
       const delay = Math.hypot((x + 0.5) * w - innerWidth / 2, (y + 0.5) * h - innerHeight / 2) / far * SPREAD_MS;
       HALVES.forEach((half, i) => {
-        const el = piece(layer, '', { left: `${x * w}px`, top: `${y * h}px`, width: `${w}px`, height: `${h}px`, background: colors[(x + y * 2 + i) % colors.length], ...half });
+        const el = piece(layer, '', { left: `${x * w}px`, top: `${y * h}px`, width: `${w}px`, height: `${h}px`, background: `url(img/ui/facets.webp) center / cover, ${colors[(x + y * 2 + i) % colors.length]}`, ...half });
         out.push({ el, delay: delay + Math.random() * JITTER_MS });
       });
     }

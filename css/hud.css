@@ -27,7 +27,7 @@
 
 #minimap { right: calc(18px + var(--safe-r)); top: calc(var(--row) + 66px); padding: 5px; line-height: 0; isolation: isolate; }
 #minimap::before { content: ''; position: absolute; z-index: -1; inset: -3px -3px -7px; background: var(--ink); clip-path: polygon(17px 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%, 0 17px); }
-#minimap::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--indigo); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+#minimap::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--indigo); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); border: 0 solid transparent; border-image: url(../img/ui/raised.webp) 64 fill / 19px stretch; }
 #mm { width: 132px; height: 132px; display: block; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
 #mmName { position: absolute; left: -8px; right: -8px; top: calc(100% + 10px); font: 14px/18px var(--ff); text-align: center; color: var(--text); }
 
@@ -41,7 +41,7 @@
 #combo.tier2 .n { font-size: 32px; }
 #combo.tier3 .n { font-size: 38px; color: var(--coral); }
 #arrows, #dmgs { inset: 0; overflow: hidden; }
-.arrow { position: absolute; left: 0; top: 0; display: none; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: linear-gradient(120deg, var(--gold-hi) 0 50%, var(--gold) 50%); clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); animation: arrowPulse .7s ease-in-out infinite alternate; }
+.arrow { position: absolute; left: 0; top: 0; display: none; width: 30px; height: 30px; margin: -15px 0 0 -15px; background: url(../img/ui/pointer.webp) center / contain no-repeat; filter: drop-shadow(0 2px 0 var(--ink)); animation: arrowPulse .7s ease-in-out infinite alternate; }
 
 /* Item slots, bottom-left */
 #inv { left: calc(16px + var(--safe-l)); bottom: calc(14px + var(--safe-b)); display: flex; flex-direction: column; gap: 8px; max-width: min(560px, calc(100% - 170px)); }
@@ -50,10 +50,10 @@
 #inv .slot { width: 48px; height: 48px; }
 #inv .group + .group .slot { width: 40px; height: 40px; }
 #inv .group + .group svg.i2 { width: 26px; height: 26px; }
-.slot { --cut: 9px; --lift: 4px; --back: var(--rc, var(--ink)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); flex: none; display: grid; place-items: center; width: 52px; height: 52px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); }
-.slot.empty { --c: rgba(29, 24, 111, .4); --hi: transparent; --lo: transparent; --back: rgba(54, 47, 168, .45); }
+.slot { --cut: 9px; --lift: 4px; --back: var(--rc, var(--ink)); --c: var(--ink-lt); flex: none; display: grid; place-items: center; width: 52px; height: 52px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); }
+.slot.empty { --c: rgba(29, 24, 111, .4); --back: rgba(54, 47, 168, .45); --bevel: none; }
 .slot.w { --rc: var(--gold); }
-.slot.evo { --rc: var(--r3); --c: var(--coral-dk); --hi: var(--coral); --lo: var(--ink); }
+.slot.evo { --rc: var(--r3); --c: var(--coral-dk); }
 .slot b { position: absolute; right: -6px; bottom: -8px; min-width: 22px; height: 20px; padding: 0 4px; display: grid; place-items: center; background: var(--ink); color: var(--text); font: 14px/14px var(--ff-num); font-weight: 400; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
 .slot b svg.i { width: 15px; height: 15px; }
 .slot.w b { color: var(--gold); }

@@ -37,7 +37,7 @@ A low-poly 3D survivor game for the browser, built with three.js and Blender. Yo
 | `index.html`, `404.html`, `manifest.webmanifest` | Page entry points |
 | `js/`, `css/` | Game code and styles. `js/debug/` loads only with `?debug` |
 | `vendor/three/` | three.js 0.170.0 and the addons the game imports, served from this repo |
-| `fonts/`, `icons/`, `img/` | Do Hyeon font subsets, app icons, monster portraits and the link preview image |
+| `fonts/`, `icons/`, `img/` | Do Hyeon font subsets, app icons, UI art (`img/ui/`), monster portraits and the link preview image |
 | `assets/models/` | glTF models and map data the game loads |
 | `assets/blender/`, `assets/*.blend` | Blender sources and scripts that produce `assets/models/` |
 | `tools/` | Site build, dev server, asset viewer, and generators for icons, fonts, vendored three.js and the social image |
@@ -59,4 +59,20 @@ uv run --no-project python -m http.server 8766 -d _site
 
 The build merges the stylesheets into one file and adds `modulepreload` and `preload` hints so every script and model downloads in parallel while the loading screen is up. Nothing loads from a CDN.
 
-Regenerate generated files with `uv run tools/subset_fonts.py` (fonts, after changing any text), `uv run tools/vendor_three.py` (three.js) and `uv run tools/make_icons.py` (icons). Open `tools/viewer.html` from the dev server to inspect the character models.
+Regenerate generated files with `uv run tools/subset_fonts.py` (fonts, after changing any text), `uv run tools/vendor_three.py` (three.js) and the UI art below. Open `tools/viewer.html` from the dev server to inspect the character models.
+
+### UI art
+
+Icons, bevelled frames, the wordmark and the app icon are modelled and rendered in Blender. With `assets/skull_bonk_assets.blend` open (the monster icons use its rigs), add `assets/blender` to `sys.path` and run `ui_icons.build(dir)`, `ui_frames.build(dir)` and `ui_brand.build(dir, font)`, where `font` is a TTF copy of `fonts/DoHyeon-latin.sub.woff2`. Then pack the renders:
+
+```powershell
+uv run tools/pack_icons.py <dir of icon renders>
+```
+
+```powershell
+uv run tools/pack_frames.py <dir of frame and brand renders>
+```
+
+```powershell
+uv run tools/make_icons.py <dir of frame and brand renders>
+```

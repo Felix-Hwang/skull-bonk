@@ -2,7 +2,7 @@
 
 /* Pause */
 .snap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-bottom: 8px; }
-.snap > div { --cut: 8px; --lift: 4px; --c: var(--ink-dk); --hi: var(--ink-lt); --lo: var(--ink-dk); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 6px 12px; margin-bottom: 4px; }
+.snap > div { --cut: 8px; --lift: 4px; --c: var(--ink-dk); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 6px 12px; margin-bottom: 4px; }
 .snap svg { grid-row: span 2; }
 .snap .lab { font: 13px/17px var(--ff-sm); color: var(--text-3); }
 .snap b { font: 19px/22px var(--ff-num); font-weight: 400; color: var(--text); white-space: nowrap; }
@@ -35,7 +35,6 @@ body.touch #pause .body { padding-bottom: 24px; }
 .alt.can { --rc: var(--gold); }
 .alt.can .p { background: var(--gold); color: var(--ink); }
 .alt.can .p b { color: var(--ink); }
-.alt.can .p svg { filter: brightness(0) opacity(.85); }
 .alt.max { --rc: var(--coral); }
 .alt.max .p { justify-content: center; color: var(--coral-hi); }
 .alt.locked { --rc: var(--indigo); }
@@ -43,7 +42,7 @@ body.touch #pause .body { padding-bottom: 24px; }
 
 /* Codex */
 .cxgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; }
-.cx { --cut: 10px; --lift: 5px; --back: var(--rc, var(--indigo)); --c: var(--ink-dk); --hi: var(--ink-lt); --lo: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); text-align: center; min-width: 0; }
+.cx { --cut: 10px; --lift: 5px; --back: var(--rc, var(--indigo)); --c: var(--ink-dk); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); text-align: center; min-width: 0; }
 .cx > b { font: 15px/20px var(--ff); font-weight: 400; }
 .cx > small { font: 13px/17px var(--ff-sm); color: var(--text-3); }
 .cx .art { display: grid; place-items: center; width: 64px; height: 64px; }
@@ -56,14 +55,14 @@ body.touch #pause .body { padding-bottom: 24px; }
 
 /* Tutorial */
 .keys { display: grid; grid-template-columns: minmax(88px, auto) 1fr; gap: 12px 16px; align-items: center; margin-bottom: 16px; }
-.keys b { --cut: 6px; --lift: 3px; --c: var(--indigo-hi); --hi: var(--indigo-lt); --lo: var(--indigo); padding: 4px 14px; font: 15px/22px var(--ff); font-weight: 400; text-align: center; margin-bottom: 3px; }
+.keys b { --cut: 6px; --lift: 3px; --c: var(--indigo-hi); padding: 4px 14px; font: 15px/22px var(--ff); font-weight: 400; text-align: center; margin-bottom: 3px; }
 .keys span { color: var(--text-2); }
 .tips { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.tips li { --cut: 8px; --lift: 3px; --c: var(--ink-dk); --hi: var(--ink-lt); --lo: var(--ink); display: flex; gap: 12px; align-items: center; padding: 10px 14px; margin-bottom: 3px; }
+.tips li { --cut: 8px; --lift: 3px; --c: var(--ink-dk); display: flex; gap: 12px; align-items: center; padding: 10px 14px; margin-bottom: 3px; }
 
 /* Start weapon pick */
 .pickgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); gap: 8px 14px; }
-.pickgrid .card.on { --rc: var(--gold); --c: var(--indigo); --hi: #5B53C6; --lo: var(--indigo-dk); }
+.pickgrid .card.on { --rc: var(--gold); --c: var(--indigo); }
 
 @media (max-width: 640px) {
   #altarList, .pickgrid { grid-template-columns: 1fr; }

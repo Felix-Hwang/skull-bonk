@@ -1,4 +1,4 @@
-import { hydrateIcons, mountIcons } from './icons.js';
+import { hydrateIcons } from './icons.js';
 import { detectLang, setLang, t } from './i18n/index.js';
 import { settings } from './settings.js';
 
@@ -46,7 +46,6 @@ export function hasWebGL() {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
 }
 
-mountIcons();
 hydrateIcons();
 settings.lang = detectLang(settings.lang);
 setLang(settings.lang);

@@ -20,7 +20,7 @@ function refreshTitle() {
 function renderPrepare() {
   const meta = getMeta();
   $('prepareList').innerHTML = WEAPONS.map(w => `<button type="button" class="card${meta.startWeapon === w.id ? ' on' : ''}" data-id="${w.id}"${meta.startWeapon === w.id ? ' data-autofocus' : ''}>
-    <span class="ic">${icon(w.icon, 2)}</span><span class="t">${w.name}</span><span class="d">${w.desc(1)}</span></button>`).join('');
+    <span class="ic">${icon(w.icon, 3)}</span><span class="t">${w.name}</span><span class="d">${w.desc(1)}</span></button>`).join('');
   $('prepareList').querySelectorAll('.card').forEach(b => {
     b.onclick = () => { meta.startWeapon = b.dataset.id; saveMeta(); renderPrepare(); $('prepareList').querySelector(`[data-id="${meta.startWeapon}"]`).focus(); };
   });

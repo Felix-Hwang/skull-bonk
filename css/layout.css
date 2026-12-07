@@ -12,7 +12,7 @@ body.on-title #hud, body.on-title #jump { visibility: hidden; }
 /* Boot */
 #boot {
   position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-  padding: 24px; text-align: center; background: radial-gradient(ellipse at 50% 42%, var(--ink-lt), var(--ink-dk) 78%);
+  padding: 24px; text-align: center; background: url(../img/ui/facets.webp) center / cover, radial-gradient(ellipse at 50% 42%, var(--ink-lt), var(--ink-dk) 78%);
   transition: opacity .4s ease-out, visibility .4s;
 }
 #boot.done { opacity: 0; visibility: hidden; }
