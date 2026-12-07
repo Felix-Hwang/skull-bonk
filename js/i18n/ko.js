@@ -50,6 +50,7 @@ export default {
   },
   hud: { lv: 'LV {n}', combo: '콤보', kills: '처치' },
   levelup: {
+    sub: '하나를 골라 주세요',
     title: '레벨 업!', reroll: '다시 뽑기 ({n})', banish: '추방 ({n})', banishCancel: '추방 취소',
     banishHint: '목록에서 영원히 뺄 카드를 고르세요', tagNew: '새 무기', tagStat: '능력치', tagLv: 'LV {n}',
   },
@@ -62,7 +63,8 @@ export default {
     hint: { boss: '고블린 킹은 붉은 원이 보이면 내려찍어요. 원이 나타나면 바로 벗어나세요.', ghost: '유령의 불꽃은 직선으로 날아와요. 옆으로 계속 움직이세요.', orc: '오크와 트롤은 붉은 원 뒤에 돌진해요. 원이 보이면 옆으로 피하세요.', troll: '오크와 트롤은 붉은 원 뒤에 돌진해요. 원이 보이면 옆으로 피하세요.', golem: '골렘은 붉은 원 뒤에 내려찍어요. 원 밖으로 나가세요.', dullahan: '듀라한은 머리를 던지고 돌진해요. 거리를 유지하세요.', spores: '버섯은 죽으면 독구름을 남겨요. 그 안에 서 있지 마세요.', default: '무기를 키우고 계속 움직이세요. 긴 판에는 회복 아이템이 도움이 돼요.' },
   },
   altar: {
-    max: 'MAX',
+    max: 'MAX', buy: '강화하기', short: '조각 부족',
+    hint: '모은 영혼 조각으로 영구 강화를 사요. 조각은 판이 끝날 때마다 쌓여요.',
     hp: { name: '단단한 갈비', desc: '시작 체력 +{v}' },
     might: { name: '해골의 힘', desc: '피해 +{v}%' },
     speed: { name: '날랜 발목', desc: '이동 속도 +{v}%' },

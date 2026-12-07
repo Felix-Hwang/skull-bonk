@@ -29,6 +29,7 @@ export function bootDone() {
   window.__sbBooted = true;
   clearInterval(tipTimer);
   $('boot').classList.add('done');
+  document.body.classList.add('ready');
 }
 
 export function bootFail(kind) {

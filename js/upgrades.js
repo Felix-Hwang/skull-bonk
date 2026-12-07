@@ -22,12 +22,12 @@ function candidates() {
   const list = [];
   for (const w of S.weapons) {
     const def = WEAPON_BY_ID[w.id];
-    if (w.lv < MAX_LEVEL) list.push({ key: 'w:' + w.id, weight: 3, icon: def.icon, t: def.name, tag: t('levelup.tagLv', { n: w.lv + 1 }),
+    if (w.lv < MAX_LEVEL) list.push({ key: 'w:' + w.id, weight: 3, icon: def.icon, t: def.name, tag: t('levelup.tagLv', { n: w.lv + 1 }), lv: w.lv + 1,
       d: def.desc(w.lv + 1), f: () => { w.lv++; } });
   }
   if (S.weapons.length < MAX_SLOTS) for (const def of WEAPONS) {
     if (ownedWeapon(S, def.id)) continue;
-    list.push({ key: 'w:' + def.id, weight: 2.5, icon: def.icon, t: def.name, tag: t('levelup.tagNew'), kind: 'new',
+    list.push({ key: 'w:' + def.id, weight: 2.5, icon: def.icon, t: def.name, tag: t('levelup.tagNew'), kind: 'new', lv: 1,
       d: def.desc(1), f: () => { S.weapons.push({ id: def.id, lv: 1, evo: false }); } });
   }
   for (const s of STATS) if (!s.ok || s.ok()) list.push({ key: 's:' + s.id, weight: 1, icon: s.icon, t: statName(s), tag: t('levelup.tagStat'), kind: 'stat', d: statDesc(s), f: s.f });
@@ -45,12 +45,19 @@ function pick(list, n) {
   return out;
 }
 
+// Weapon level track: filled levels, then the one this card would add.
+function pips(lv) {
+  if (!lv) return '';
+  const cells = Array.from({ length: MAX_LEVEL }, (_, i) => `<u class="${i < lv - 1 ? 'on' : i === lv - 1 ? 'next' : ''}"></u>`);
+  return `<span class="lvpips">${cells.join('')}</span>`;
+}
+
 function card(o, index, onChoose) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'card pick ' + (o.kind ?? 'up');
   b.style.animationDelay = index * 0.07 + 's';
-  b.innerHTML = `<i class="keycap key">${index + 1}</i><span class="tag">${o.tag}</span><span class="ic">${icon(o.icon, 3)}</span><span class="t">${o.t}</span><span class="d">${o.d}</span>`;
+  b.innerHTML = `<i class="keycap key">${index + 1}</i><span class="tag">${o.tag}</span><span class="ic">${icon(o.icon, 3)}</span><span class="t">${o.t}</span><span class="d">${o.d}</span>${pips(o.lv)}`;
   b.onclick = () => onChoose(o);
   return b;
 }

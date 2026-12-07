@@ -1,17 +1,20 @@
 import { arrowFocus, focusInitial, trapTab } from './focus.js';
+import { isTransitioning, transit } from './transition/index.js';
 
 // Modal screen stack: one place that opens, closes and orders overlays, and maps ESC / browser back to "close the top one".
+const EXIT_MS = 140;
 const stack = [];
 const defs = {};
 const listeners = [];
 let backFallback = () => false;
 let backGuard = () => false;
 
-export function registerScreen(id, { closable = true, onClose } = {}) {
+// `transition` names the cover played when the player closes the screen.
+export function registerScreen(id, { closable = true, onClose, transition } = {}) {
   const el = document.getElementById(id);
   const title = el.querySelector('h2');
   if (title) { title.id ||= id + 'Title'; el.setAttribute('aria-labelledby', title.id); }
-  defs[id] = { el, closable, onClose, prev: null };
+  defs[id] = { el, closable, onClose, transition, prev: null, exit: 0 };
 }
 
 export const top = () => stack.at(-1) ?? null;
@@ -33,8 +36,10 @@ export function armBack() {
 
 // Re-arm after every back press while a modal or a guarded run is up, so the next press is caught too.
 function onPopState() {
-  back();
-  if (anyOpen() || backGuard()) armBack();
+  const target = isTransitioning() ? null : top();
+  if (!isTransitioning()) back();
+  const leaving = target && defs[target].closable ? target : null;
+  if (stack.some(id => id !== leaving) || backGuard()) armBack();
 }
 
 export function openScreen(id) {
@@ -44,7 +49,8 @@ export function openScreen(id) {
   stack.push(id);
   d.el.style.zIndex = 20 + stack.length;
   d.el.classList.toggle('stacked', stack.length > 1);
-  d.el.classList.remove('hidden');
+  clearTimeout(d.exit);
+  d.el.classList.remove('hidden', 'closing');
   if (d.closable) armBack();
   changed();
   focusInitial(d.el);
@@ -57,26 +63,42 @@ function restoreFocus(prev) {
   else document.activeElement?.blur();
 }
 
-export function closeScreen(id = top()) {
+// The stack changes at once; only the visual removal waits for the exit animation.
+function hide(d, instant) {
+  clearTimeout(d.exit);
+  const done = () => { d.el.classList.add('hidden'); d.el.classList.remove('closing'); };
+  if (instant) { done(); return; }
+  d.el.classList.add('closing');
+  d.exit = setTimeout(done, EXIT_MS);
+}
+
+export function closeScreen(id = top(), instant = false) {
   const i = stack.indexOf(id);
   if (i < 0) return;
   const wasTop = i === stack.length - 1;
   stack.splice(i, 1);
-  defs[id].el.classList.add('hidden');
+  hide(defs[id], instant);
   defs[id].onClose?.();
   changed();
   if (wasTop) restoreFocus(defs[id].prev);
 }
 
 export function closeAll() {
-  while (stack.length) closeScreen(top());
+  while (stack.length) closeScreen(top(), true);
+  Object.values(defs).forEach(d => hide(d, true));
+}
+
+// A close asked for by the player, with the screen's transition if it has one.
+function dismiss(id) {
+  const { transition } = defs[id];
+  if (transition) transit(transition, () => closeScreen(id, true));
+  else closeScreen(id);
 }
 
 function back() {
   const id = top();
   if (id && defs[id].closable) {
-    closeScreen(id);
-    if (top() && defs[top()].closable) armBack();
+    dismiss(id);
     return true;
   }
   return id ? false : backFallback();
@@ -94,5 +116,5 @@ function onKeyDown(e) {
 export function initScreens() {
   addEventListener('keydown', onKeyDown);
   addEventListener('popstate', onPopState);
-  document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => closeScreen(b.closest('.modal').id); });
+  document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => dismiss(b.closest('.modal').id); });
 }

@@ -1,0 +1,67 @@
+/* Modal sheet: header bar, scrolling body, footer bar, with matching enter and exit motion. */
+.modal {
+  position: fixed; inset: 0; z-index: 20; display: flex; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  padding: calc(18px + var(--safe-t)) calc(18px + var(--safe-r)) calc(24px + var(--safe-b)) calc(18px + var(--safe-l));
+  background: var(--backdrop);
+}
+.modal.stacked { background: rgba(14, 10, 66, .6); }
+.modal:not(.hidden) { animation: fadeIn .18s ease-out; }
+.modal:not(.hidden) > .sheet { animation: sheetIn .26s var(--ease); }
+.modal.closing { pointer-events: none; animation: fadeOut .14s ease-in forwards; }
+.modal.closing > .sheet { animation: sheetOut .14s ease-in forwards; }
+
+.sheet {
+  --cut: 18px; --lift: 8px; --c: var(--ink-lt); --hi: #231C80; --lo: var(--ink); --back: var(--ink-dk);
+  display: flex; flex-direction: column; width: min(520px, calc(100% - 8px)); max-height: calc(100% - 8px); margin: auto;
+}
+.sheet.wide { width: min(940px, calc(100% - 8px)); }
+.sheet.narrow { width: min(400px, calc(100% - 8px)); }
+.sheet.bare { width: min(800px, 100%); max-height: none; align-items: center; gap: 16px; }
+.sheet.bare::before, .sheet.bare::after { display: none; }
+.sheet.center { justify-content: center; }
+.sheet > header, .sheet > footer { flex: none; }
+.sheet > header {
+  display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 10px 6px 20px; position: relative; z-index: 1;
+  background: linear-gradient(158deg, var(--indigo-hi) 0 30%, transparent 30%), var(--indigo);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  border-bottom: 3px solid var(--gold);
+}
+.sheet > header h2 { flex: 1; min-width: 0; font: 24px/28px var(--ff); }
+.sheet > header .chip { flex: none; }
+.sheet > .body { flex: 0 1 auto; min-height: 0; padding: 18px 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--indigo-hi) transparent; }
+.sheet > footer {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 14px 18px 18px; background: var(--ink-dk);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%); border-top: 3px solid var(--indigo);
+}
+.sheet > footer.split > .btn { flex: 1; }
+.sheet h3 { display: flex; align-items: center; gap: 10px; margin: 24px 0 10px; font: 15px/20px var(--ff); color: var(--gold); letter-spacing: .5px; }
+.sheet h3::after { content: ''; flex: 1; height: 2px; background: var(--indigo); }
+.sheet h3:first-child { margin-top: 0; }
+.sheet .sub { margin: 0 0 16px; color: var(--text-2); }
+.x { --cut: 7px; --lift: 4px; --c: var(--ink-lt); --hi: var(--indigo-dk); --lo: var(--ink-dk); flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 4px 4px 8px; padding: 0; border: 0; cursor: pointer; }
+.x:hover { --c: var(--coral); --hi: var(--coral-hi); --lo: #E8503C; color: var(--ink); }
+
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.field > label { font: 15px/20px var(--ff); color: var(--gold); }
+ul.plain { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text-2); }
+
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes sheetOut { to { transform: translateY(12px) scale(.97); opacity: 0; } }
+
+@media (max-width: 640px) {
+  .modal { padding: calc(10px + var(--safe-t)) calc(10px + var(--safe-r)) calc(16px + var(--safe-b)) calc(10px + var(--safe-l)); }
+  .sheet.wide { height: calc(100% - 8px); }
+  .sheet.wide > .body { flex: 1 1 auto; }
+  .sheet > .body { padding: 14px 14px; }
+  .sheet > .tabs { gap: 8px; padding-inline: 12px; }
+  .sheet > .tabs button { padding: 0 2px; font-size: 14px; }
+}
+@media (max-height: 520px) {
+  .modal { padding-top: calc(8px + var(--safe-t)); padding-bottom: calc(14px + var(--safe-b)); }
+  .sheet > header { min-height: 46px; }
+  .sheet > header h2 { font-size: 20px; line-height: 24px; }
+  .sheet > header .x { width: 36px; height: 36px; margin-block: 2px 6px; }
+  .sheet > .body { padding: 10px 14px; }
+  .sheet > footer { padding: 8px 12px 12px; gap: 8px; }
+}

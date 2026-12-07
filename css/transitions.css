@@ -1,0 +1,12 @@
+/* Screen transitions. Pieces are created by js/transition/ for one run and removed afterwards. */
+#wipe { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
+#wipe.on { pointer-events: auto; }
+#wipe > *, .tx-jaw > * { position: absolute; will-change: transform, opacity; }
+.tx-full { inset: 0; }
+.tx-mark { left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 108px; height: 108px; isolation: isolate; }
+.tx-mark::before { content: ''; position: absolute; inset: -6px; z-index: -1; background: var(--gold); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.tx-mark::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.tx-band { top: 0; bottom: 0; left: -30vh; width: calc(100vw + 60vh); }
+.tx-jaw { left: 0; right: 0; }
+.tx-jaw > * { inset: 0; }
+.tx-crystal { background: linear-gradient(160deg, var(--hi) 0 30%, var(--c) 30% 72%, var(--lo) 72%); }

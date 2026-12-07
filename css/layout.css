@@ -9,28 +9,11 @@ body { background: var(--ink); }
 
 body.on-title #hud, body.on-title #jump { visibility: hidden; }
 
-/* Title: vertical menu over the idling world */
-#title {
-  position: fixed; inset: 0; z-index: 15; display: grid; grid-template-rows: 1fr auto;
-  padding: calc(16px + var(--safe-t)) calc(16px + var(--safe-r)) calc(16px + var(--safe-b)) calc(16px + var(--safe-l));
-  background: radial-gradient(ellipse at 50% 40%, rgba(22, 17, 94, .3), rgba(14, 10, 66, .88) 85%);
-}
-.title-main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; min-height: 0; text-align: center; }
-.tagline { max-width: 480px; color: var(--text-2); font-size: 16px; }
-.menu { display: flex; flex-direction: column; gap: 14px; width: min(340px, 100%); }
-.menu .btn { justify-content: flex-start; width: calc(100% - 2 * var(--edge)); padding: 0 18px; }
-.menu .btn .grow { flex: 1; text-align: left; }
-.record { display: flex; align-items: center; gap: 12px; width: min(332px, calc(100% - 8px)); padding: 12px 18px; text-align: left; }
-.record .t { flex: 1; font: 15px/20px var(--ff); color: var(--text-2); }
-.title-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 14px/20px var(--ff-sm); color: var(--text-3); }
-.link { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); text-decoration: none; min-height: 36px; }
-.link:hover { color: var(--gold); }
-
 /* Boot */
 #boot {
   position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-  padding: 24px; text-align: center; background: var(--ink);
-  transition: opacity .3s ease-out, visibility .3s;
+  padding: 24px; text-align: center; background: radial-gradient(ellipse at 50% 42%, var(--ink-lt), var(--ink-dk) 78%);
+  transition: opacity .4s ease-out, visibility .4s;
 }
 #boot.done { opacity: 0; visibility: hidden; }
 .boot-skull { animation: bootHop .6s ease-in-out infinite alternate; }
@@ -42,19 +25,3 @@ body.on-title #hud, body.on-title #jump { visibility: hidden; }
 #bootStall { display: none; }
 body.stalled #bootStall { display: flex; }
 @keyframes bootHop { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-
-/* Screen transition */
-#wipe { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: var(--indigo); clip-path: circle(0% at 50% 50%); }
-
-@media (max-height: 520px) {
-  .tagline { display: none; }
-  .menu { gap: 6px; }
-  .menu .btn.lg { min-height: 42px; }
-  .record { padding: 8px 16px; }
-}
-@media (max-height: 520px) and (min-width: 560px) {
-  .title-main { display: grid; grid-template-columns: 1fr 340px; grid-template-areas: "mark menu" "mark rec"; align-content: center; align-items: center; justify-items: center; column-gap: 24px; row-gap: 8px; }
-  .title-main .wordmark { grid-area: mark; }
-  .title-main .menu { grid-area: menu; }
-  .title-main .record { grid-area: rec; }
-}

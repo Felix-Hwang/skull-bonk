@@ -1,40 +1,42 @@
-/* HUD: overlays on the 8px grid, inside the safe-area insets. */
-#hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+/* HUD: three fixed zones (status top-left, clock top-center, map top-right) inside the safe-area insets. */
+#hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; --row: calc(22px + var(--safe-t)); }
 #hud > * { position: absolute; }
-#xpbar { left: 0; right: 0; top: 0; height: 10px; clip-path: none; background: rgba(14, 10, 66, .78); border-bottom: 3px solid var(--ink); }
-#xpbar .fill { --mc: var(--gold); --mh: var(--gold-hi); }
+#xpbar { left: 0; right: 0; top: 0; height: calc(10px + var(--safe-t)); clip-path: none; background: rgba(14, 10, 66, .85); border-bottom: 3px solid var(--ink); }
+#xpbar .fill { --mc: var(--gold); --mh: var(--gold-hi); top: var(--safe-t); }
 
-.hud-tl { left: calc(16px + var(--safe-l)); top: calc(26px + var(--safe-t)); display: flex; align-items: center; gap: 14px; }
-.lvbadge { --cut: 8px; --lift: 4px; --c: var(--indigo); display: grid; place-items: center; min-width: 68px; height: 36px; padding: 0 10px; margin: var(--edge); color: var(--gold); font: 18px/24px var(--ff-num); white-space: nowrap; }
+.hud-tl { left: calc(14px + var(--safe-l)); top: var(--row); display: flex; align-items: center; gap: 12px; }
+.lvbadge { --cut: 8px; --lift: 4px; --c: var(--indigo); display: grid; place-items: center; min-width: 66px; height: 36px; padding: 0 10px; margin: var(--edge); color: var(--gold); font: 18px/24px var(--ff-num); white-space: nowrap; }
 .hpbar { position: relative; display: flex; align-items: center; margin: 4px; }
-.hpbar .meter { width: 190px; height: 28px; }
-#hptext { position: absolute; left: 22px; right: 10px; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 16px/20px var(--ff-num); color: var(--text); }
-#hpIcon { position: absolute; left: -12px; top: 4px; z-index: 1; }
+.hpbar .meter { width: clamp(110px, 50vw - 220px, 210px); height: 28px; }
+#hptext { position: absolute; inset: 0 10px 0 18px; display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 16px/20px var(--ff-num); color: var(--text); }
 #shieldIc { display: none; }
-#hptext, #timer, .kills, #mmName, #bossname, #combo { paint-order: stroke fill; -webkit-text-stroke: var(--stroke, 4px) var(--ink); text-shadow: 0 2px 0 var(--ink); }
 #hptext.shield #shieldIc { display: inline-block; }
+#hptext, #timer, .kills, #mmName, #bossname, #combo { paint-order: stroke fill; -webkit-text-stroke: var(--stroke, 4px) var(--ink); text-shadow: 0 2px 0 var(--ink); }
 
-.hud-tc { left: 50%; top: calc(26px + var(--safe-t)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
-#timer { --stroke: 5px; font: 28px/30px var(--ff-num); color: var(--text); letter-spacing: 1px; }
+.hud-tc { left: 50%; top: var(--row); transform: translateX(-50%); display: grid; justify-items: center; gap: 3px; }
+#timer { --stroke: 5px; font: 32px/32px var(--ff-num); color: var(--text); letter-spacing: 1px; }
 #timer.final { color: var(--coral); animation: pulse 1s ease-in-out infinite; }
+#goal { display: flex; align-items: center; gap: 4px; }
+#goal .meter { width: 132px; height: 9px; box-shadow: inset 0 0 0 2px var(--ink); clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+#goal svg { width: 18px; height: 18px; }
+#goal.done { display: none; }
 .kills { display: inline-flex; align-items: center; gap: 6px; font: 16px/20px var(--ff-num); color: var(--text-2); }
 .kills b { font-weight: 400; }
 
-#pauseBtn { pointer-events: auto; right: calc(14px + var(--safe-r)); top: calc(22px + var(--safe-t)); }
+#pauseBtn { pointer-events: auto; right: calc(14px + var(--safe-r)); top: calc(var(--row) - 4px); margin-bottom: 0; }
 
-#minimap { right: calc(18px + var(--safe-r)); top: calc(96px + var(--safe-t)); padding: 5px; line-height: 0; --cut: 14px; background: none; }
+#minimap { right: calc(18px + var(--safe-r)); top: calc(var(--row) + 66px); padding: 5px; line-height: 0; isolation: isolate; }
 #minimap::before { content: ''; position: absolute; z-index: -1; inset: -3px -3px -7px; background: var(--ink); clip-path: polygon(17px 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%, 0 17px); }
 #minimap::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--indigo); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
-#minimap { isolation: isolate; }
-#mm { width: 124px; height: 124px; display: block; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-#mmName { position: absolute; left: -8px; right: -8px; bottom: -34px; font: 14px/18px var(--ff); text-align: center; color: var(--text); }
+#mm { width: 132px; height: 132px; display: block; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+#mmName { position: absolute; left: -8px; right: -8px; top: calc(100% + 10px); font: 14px/18px var(--ff); text-align: center; color: var(--text); }
 
-#boss { left: 50%; top: calc(76px + var(--safe-t)); transform: translateX(-50%); width: min(60%, 520px); display: none; text-align: center; }
-#bossname { --stroke: 5px; font: 20px/26px var(--ff); color: var(--gold); margin-bottom: 8px; }
-.meter-wrap.boss { margin: 0 6px; --back: var(--gold); filter: drop-shadow(3px 0 0 var(--gold-dk)) drop-shadow(-3px 0 0 var(--gold-dk)) drop-shadow(0 3px 0 var(--gold-dk)) drop-shadow(0 -3px 0 var(--gold-dk)) drop-shadow(0 6px 0 var(--ink)); }
-#bossbar { height: 26px; --mc: var(--coral); --mh: var(--coral-hi); }
+#boss { left: 50%; top: calc(var(--row) + 80px); transform: translateX(-50%); width: min(48%, 520px); display: none; text-align: center; }
+#bossname { --stroke: 5px; font: 19px/22px var(--ff); color: var(--gold); margin-bottom: 8px; white-space: nowrap; }
+.meter-wrap.boss { margin: 0 6px; filter: drop-shadow(2px 0 0 var(--gold-dk)) drop-shadow(-2px 0 0 var(--gold-dk)) drop-shadow(0 2px 0 var(--gold-dk)) drop-shadow(0 -2px 0 var(--gold-dk)) drop-shadow(0 5px 0 var(--ink)); }
+#bossbar { height: 20px; --mc: var(--coral); --mh: var(--coral-hi); }
 
-#combo { left: calc(18px + var(--safe-l)); top: calc(98px + var(--safe-t)); display: none; --stroke: 5px; transform-origin: left center; white-space: nowrap; font: 20px/44px var(--ff); color: var(--text); }
+#combo { left: calc(18px + var(--safe-l)); top: calc(var(--row) + 66px); display: none; --stroke: 5px; transform-origin: left center; white-space: nowrap; font: 20px/44px var(--ff); color: var(--text); }
 #combo .n { color: var(--gold); font-family: var(--ff-num); font-size: 26px; }
 #combo.tier2 .n { font-size: 32px; }
 #combo.tier3 .n { font-size: 38px; color: var(--coral); }
@@ -42,47 +44,68 @@
 .arrow { position: absolute; left: 0; top: 0; display: none; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: linear-gradient(120deg, var(--gold-hi) 0 50%, var(--gold) 50%); clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); animation: arrowPulse .7s ease-in-out infinite alternate; }
 
 /* Item slots, bottom-left */
-#inv { left: calc(18px + var(--safe-l)); bottom: calc(18px + var(--safe-b)); display: flex; flex-direction: column; gap: 14px; max-width: calc(100% - 200px); }
-#inv .group { display: flex; flex-wrap: wrap; gap: 14px; }
+#inv { left: calc(16px + var(--safe-l)); bottom: calc(14px + var(--safe-b)); display: flex; flex-direction: column; gap: 8px; max-width: min(560px, calc(100% - 170px)); }
+#inv .group { display: flex; flex-wrap: wrap; gap: 10px; }
 #inv .group:empty { display: none; }
-.slot { --cut: 9px; --lift: 5px; --back: var(--rc, var(--ink)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); flex: none; display: grid; place-items: center; width: 52px; height: 52px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); }
-.slot.empty { --c: rgba(29, 24, 111, .45); --hi: transparent; --lo: transparent; --back: rgba(54, 47, 168, .55); opacity: .85; }
+#inv .slot { width: 48px; height: 48px; }
+#inv .group + .group .slot { width: 40px; height: 40px; }
+#inv .group + .group svg.i2 { width: 26px; height: 26px; }
+.slot { --cut: 9px; --lift: 4px; --back: var(--rc, var(--ink)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); flex: none; display: grid; place-items: center; width: 52px; height: 52px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); }
+.slot.empty { --c: rgba(29, 24, 111, .4); --hi: transparent; --lo: transparent; --back: rgba(54, 47, 168, .45); }
 .slot.w { --rc: var(--gold); }
 .slot.evo { --rc: var(--r3); --c: var(--coral-dk); --hi: var(--coral); --lo: var(--ink); }
-.slot b { position: absolute; right: -6px; bottom: -10px; min-width: 22px; height: 22px; padding: 0 4px; display: grid; place-items: center; background: var(--ink); color: var(--text); font: 14px/14px var(--ff-num); font-weight: 400; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.slot b { position: absolute; right: -6px; bottom: -8px; min-width: 22px; height: 20px; padding: 0 4px; display: grid; place-items: center; background: var(--ink); color: var(--text); font: 14px/14px var(--ff-num); font-weight: 400; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.slot b svg.i { width: 15px; height: 15px; }
 .slot.w b { color: var(--gold); }
 
-/* Touch controls */
-#joy { position: fixed; left: 0; top: 0; z-index: 6; width: 132px; height: 132px; margin: -66px 0 0 -66px; display: none; pointer-events: none; background: rgba(22, 17, 94, .5); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-#knob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; background: linear-gradient(158deg, var(--indigo-lt) 0 40%, var(--indigo-hi) 40%); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-#jump {
-  position: absolute; right: calc(18px + var(--safe-r)); bottom: calc(28px + var(--safe-b)); z-index: 3; display: none; width: 88px; height: 88px; margin: 4px; padding: 0; border: 0;
-  --c: var(--gold); --hi: var(--gold-hi); --lo: var(--gold-dk); --back: var(--ink); --lift: 6px; --cut: 26px; --fg: var(--ink);
-  background: none; isolation: isolate; color: var(--ink);
-}
-#jump::before { content: ''; position: absolute; z-index: -1; inset: -3px -3px -9px; background: var(--ink); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-#jump::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(158deg, var(--gold-hi) 0 38%, transparent 38%), linear-gradient(336deg, var(--gold-dk) 0 24%, transparent 24%), var(--gold); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-#jump:active { transform: translateY(4px); }
-body.touch #jump { display: grid; place-items: center; }
-
-
-@media (max-width: 800px) { body.boss-on #minimap { top: calc(144px + var(--safe-t)); } }
+/* Phone portrait: the clock moves to its own row under status and pause. */
 @media (max-width: 640px) {
-  .hpbar .meter { width: 140px; height: 26px; }
-  .kills { display: none; }
-  .hud-tc { left: auto; right: calc(84px + var(--safe-r)); transform: none; align-items: flex-end; }
-  #timer { font-size: 24px; }
-  #mm { width: 100px; height: 100px; }
-  #boss { top: calc(76px + var(--safe-t)); width: calc(100% - 140px); }
-  #inv { flex-direction: column-reverse; gap: 6px; max-width: calc(100% - 140px); }
-  #inv .group { gap: 8px; }
-  .slot { width: 44px; height: 44px; }
-  .slot.empty { display: none; }
-}
-@media (max-height: 520px) {
-  #mm { width: 84px; height: 84px; }
+  #hud { --row: calc(20px + var(--safe-t)); }
+  .hud-tl { left: calc(10px + var(--safe-l)); gap: 8px; }
+  .lvbadge { min-width: 56px; padding: 0 6px; font-size: 16px; }
+  .hpbar .meter { width: min(180px, calc(100vw - 180px)); height: 26px; }
+  #pauseBtn { right: calc(10px + var(--safe-r)); width: 46px; height: 46px; }
+  .hud-tc { top: calc(var(--row) + 52px); grid-template-areas: "timer kills" "goal goal"; column-gap: 12px; align-items: center; }
+  #timer { grid-area: timer; font-size: 28px; line-height: 28px; }
+  #goal { grid-area: goal; }
+  .kills { grid-area: kills; }
+  #boss { top: calc(var(--row) + 108px); width: calc(100% - 28px); }
+  #minimap { right: calc(14px + var(--safe-r)); top: calc(var(--row) + 106px); }
+  #combo { left: calc(12px + var(--safe-l)); top: calc(var(--row) + 108px); }
+  body.boss-on #minimap { top: calc(var(--row) + 172px); }
+  body.boss-on #combo { top: calc(var(--row) + 166px); }
+  #mm { width: 88px; height: 88px; }
   #mmName { display: none; }
-  #inv { gap: 6px; }
-  #inv .group { gap: 8px; }
-  .slot { width: 42px; height: 42px; }
+  #inv { left: calc(10px + var(--safe-l)); flex-direction: column-reverse; gap: 4px; max-width: calc(100% - 124px); }
+  #inv .group { gap: 3px; }
+  #inv .slot { --edge: 2px; --lift: 3px; --cut: 7px; width: 32px; height: 32px; margin: 2px 2px 5px; }
+  #inv .group + .group .slot { width: 27px; height: 27px; }
+  #inv svg.i2 { width: 22px; height: 22px; }
+  #inv .group + .group svg.i2 { width: 18px; height: 18px; }
+  #inv .slot b { min-width: 16px; height: 15px; right: -4px; bottom: -6px; font-size: 12px; line-height: 12px; }
+  #inv .slot b svg.i { width: 11px; height: 11px; }
+  #inv .slot.empty { display: none; }
+}
+/* Phone landscape: everything stays in one slim top band. */
+@media (max-height: 520px) and (min-width: 641px) {
+  #hud { --row: calc(18px + var(--safe-t)); }
+  .hpbar .meter { height: 26px; }
+  .hud-tc { grid-template-areas: "timer kills" "goal goal"; column-gap: 12px; align-items: center; }
+  #timer { grid-area: timer; font-size: 26px; line-height: 26px; }
+  #goal { grid-area: goal; }
+  .kills { grid-area: kills; }
+  #boss { top: calc(var(--row) + 52px); width: min(46%, 420px); }
+  #bossname { font-size: 16px; line-height: 18px; margin-bottom: 6px; }
+  #bossbar { height: 14px; }
+  #minimap { top: calc(var(--row) + 58px); }
+  #combo { top: calc(var(--row) + 48px); }
+  #mm { width: 80px; height: 80px; }
+  #mmName { display: none; }
+  #inv { gap: 4px; max-width: calc(50% - 40px); }
+  #inv .group { gap: 7px; }
+  #inv .slot { width: 38px; height: 38px; }
+  #inv .group + .group .slot { width: 30px; height: 30px; }
+  #inv svg.i2 { width: 24px; height: 24px; }
+  #inv .group + .group svg.i2 { width: 18px; height: 18px; }
+  #inv .slot.empty { display: none; }
 }

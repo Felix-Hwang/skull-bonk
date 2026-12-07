@@ -1,6 +1,6 @@
 /* Banners, damage numbers and shared keyframes. */
 #banner {
-  position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); transform-origin: 0 0;
+  position: absolute; width: max-content; left: 50%; top: 31%; transform: translate(-50%, -50%); transform-origin: 0 0;
   display: none; max-width: 92%; text-align: center;
   font: 28px/32px var(--ff); color: var(--text); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 3px 0 var(--ink);
 }
@@ -26,3 +26,15 @@
 @keyframes arrowPulse { from { opacity: .6; } to { opacity: 1; } }
 @keyframes slotDone { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
 body.modal-open #banner, body.modal-open #combo { visibility: hidden; }
+@media (max-width: 640px) {
+  #banner { top: max(37%, calc(330px + var(--safe-t))); font-size: 24px; line-height: 28px; }
+  #banner.big { font-size: 30px; line-height: 36px; }
+}
+@media (max-height: 520px) {
+  #banner { top: 43%; }
+  #banner.big { font-size: 30px; line-height: 36px; }
+  #countdown { font-size: 80px; }
+}
+@media (max-width: 640px) and (max-height: 600px) {
+  #banner { top: calc(314px + var(--safe-t)); }
+}

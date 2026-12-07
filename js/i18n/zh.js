@@ -50,6 +50,7 @@ export default {
   },
   hud: { lv: 'LV {n}', combo: '连击', kills: '击败' },
   levelup: {
+    sub: '请选择一项',
     title: '升级！', reroll: '重抽（{n}）', banish: '放逐（{n}）', banishCancel: '取消放逐',
     banishHint: '选择一张卡，本局不再出现', tagNew: '新武器', tagStat: '属性', tagLv: 'LV {n}',
   },
@@ -62,7 +63,8 @@ export default {
     hint: { boss: '哥布林王会在红圈出现后砸地。圈一出现就离开。', ghost: '幽灵的火球直线飞行。请不断横向移动。', orc: '兽人和巨魔会在红圈后冲锋。圈出现时向旁边躲开。', troll: '兽人和巨魔会在红圈后冲锋。圈出现时向旁边躲开。', golem: '石像怪会在红圈后砸地。请走出圈外。', dullahan: '无头骑士会扔头并冲锋。请保持距离。', spores: '蘑菇死后会留下毒云。不要站在里面。', default: '升级武器并保持移动。回复道具对长时间的对局很有帮助。' },
   },
   altar: {
-    max: 'MAX',
+    max: 'MAX', buy: '强化', short: '碎片不足',
+    hint: '用灵魂碎片购买永久强化。每局结束都能获得碎片。',
     hp: { name: '坚硬肋骨', desc: '初始生命 +{v}' },
     might: { name: '骷髅之力', desc: '伤害 +{v}%' },
     speed: { name: '灵巧脚踝', desc: '移动速度 +{v}%' },
