@@ -56,6 +56,7 @@ export function createPost(renderer, scene, camera, useBloom, samples) {
     composer,
     setSize(w, h) { composer.setSize(w, h); },
     setBloom(on) { bloom.enabled = on; },
+    get bloomOn() { return bloom.enabled; },
     chroma(a) { pulses.chroma = Math.max(pulses.chroma, a); },
     flash(color, a) { u.uFlash.value.set(color[0], color[1], color[2], 0); pulses.flash = Math.max(pulses.flash, a); },
     hurt(a) { pulses.tint = Math.max(pulses.tint, a); },
