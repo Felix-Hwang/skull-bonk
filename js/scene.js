@@ -54,8 +54,6 @@ let zoomSmooth = NaN, groundSmooth = NaN;
 
 const damp = (rate, dt) => 1 - Math.exp(-rate * dt);
 
-export { kickFov } from './fx/punch.js';
-
 function clampLag(S) {
   const dx = focus.x - S.x, dz = focus.z - S.z, d = Math.hypot(dx, dz);
   if (d > MAX_LAG) { const k = MAX_LAG / d; focus.x = S.x + dx * k; focus.z = S.z + dz * k; }

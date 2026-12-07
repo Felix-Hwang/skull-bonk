@@ -116,4 +116,4 @@ function haunt(E, k, T, c, m) {
   E.st[k] = 3.2 + Math.random() * 1.5;
 }
 
-export const BEHAVIORS = { chase, hop, fly, phase, slam, knight, charge, haunt };
+export const BEHAVIORS = { chase, hop, fly, slam, knight, charge, haunt };

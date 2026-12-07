@@ -105,7 +105,6 @@ export function createPlayer(gltf, scene) {
   };
 
   return {
-    get moving() { return moving; },
     playOverlay: (name, duration) => anim.overlay(name, duration),
 
     jump(S, U) {

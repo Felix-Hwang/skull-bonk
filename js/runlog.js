@@ -3,7 +3,7 @@ const SAMPLE_EVERY = 2, KILL_WINDOW = 10;
 
 const fresh = () => ({
   hits: {}, killer: null, closest: { f: 1, t: 0, src: null }, timeline: [], marks: [],
-  bigHit: null, kills: [], peakKills: 0, chests: 0, sampleT: 0, regionAtEnd: null,
+  bigHit: null, kills: [], peakKills: 0, chests: 0, sampleT: 0,
 });
 
 export const runlog = fresh();

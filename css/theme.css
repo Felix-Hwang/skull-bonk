@@ -15,7 +15,6 @@
   --indigo-lt: #8F8AD6;
   --indigo-pale: #C9C6EE;
   --coral-hi: #FF9A7A;
-  --coral-mid: #FF8247;
   --coral-dk: #B33A4B;
   --gold-hi: #FFE3A6;
   --gold-dk: #F29A48;
@@ -24,12 +23,11 @@
   --text-2: #D8D3F0;
   --text-3: #9A95DB;
 
-  --r0: #C9C6EE; --r1: #8F8AD6; --r2: #FF653F; --r3: #FFC85C;
+  --r3: #FFC85C;
 
   --cut: 10px;
   --edge: 3px;
   --lift: 6px;
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
 
   --backdrop: rgba(14, 10, 66, .78);
   --focus: #FFF3DC;
@@ -67,8 +65,6 @@ h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
 :focus { outline: none; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-.cap { font: 13px/18px var(--ff-sm); color: var(--text-3); }
-.num { font-family: var(--ff-num); font-variant-numeric: tabular-nums; }
 /* Do Hyeon has proportional digits, so changing numbers get one fixed-width cell per digit. */
 .digit { display: inline-block; width: .56em; text-align: center; font-style: normal; }
 

@@ -219,7 +219,3 @@ def eyes(B, loc, gap, size, cols, bone, center=None, normal=(0, -1, 0), look=(0.
         B.disc(size, p, sclera, bone, n, scale=(1, 1.12), segs=segs)
         pp = p + n * size * 0.06 + side * (s * look[0] * size) + up * (look[1] * size)
         B.disc(size * 0.62, pp, pupil, bone, n, segs=max(5, segs - 2))
-
-
-def blush(B, loc, gap, size, col, bone, center=None, normal=(0, -1, 0)):
-    return

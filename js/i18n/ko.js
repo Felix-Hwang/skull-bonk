@@ -2,9 +2,9 @@ export default {
   ui: {
     play: '시작하기', go: '출발!', altar: '영혼의 제단', codex: '도감', settings: '설정', close: '닫기',
     resume: '계속하기', retry: '다시 하기', menu: '메뉴로', endless: '무한 모드 계속', toAltar: '제단 가기',
-    yes: '네', no: '아니요', howToPlay: '게임 방법', credits: '만든 것들',
+    yes: '네', no: '아니요', howToPlay: '게임 방법', credits: '크레딧',
     resetData: '진행 데이터 초기화', pause: '일시정지', version: 'v1.0',
-    tagline: '해골이 자동으로 싸워요! 10분만 버티면 승리!',
+    tagline: '해골이 자동으로 싸워요! 10분 버티고 최종 보스를 잡으면 승리!',
     best: '최고 기록 {t} · {k}마리', bestNone: '기록 없음', codexCount: '{n} / {total}',
   },
   boot: {
@@ -42,14 +42,14 @@ export default {
     resetTitle: '진행 데이터를 지울까요?', resetDesc: '영혼 조각, 제단 강화, 도감, 최고 기록이 모두 사라져요. 되돌릴 수 없어요.',
   },
   credits: {
-    title: '만든 것들',
+    title: '크레딧',
     lines: [
       '게임과 3D 모델: Felix (Blender에서 스크립트로 제작)',
       '엔진: three.js (MIT License)',
       '글꼴: Do Hyeon (SIL Open Font License 1.1)',
     ],
   },
-  hud: { lv: 'LV {n}', combo: '콤보', kills: '처치' },
+  hud: { lv: 'LV {n}', combo: '콤보' },
   levelup: {
     sub: '하나를 골라 주세요',
     title: '레벨 업!', reroll: '다시 뽑기 ({n})', banish: '추방 ({n})', banishCancel: '추방 취소',
@@ -60,8 +60,8 @@ export default {
     win: '승리!', lose: '게임 오버', abandon: '모험 포기', record: '새 기록!',
     time: '생존 시간', level: '레벨', kills: '처치', combo: '최고 콤보', souls: '영혼 조각',
     damage: '무기별 피해', items: '모은 아이템',
-    cause: '사망 원인', causeLine: '{time}에 {dmg} 피해를 입었어요.', causeIn: '{region}에서.', spores: '독 포자', unknown: '알 수 없음', danger: '위험 타임라인', noDamage: '이번 판에서는 피해를 입지 않았어요.', closeCallLine: '가장 아슬아슬했던 순간: {time}, 체력 {pct}% ({src}에게 피격)', highlights: '이번 판 하이라이트', bigHit: '최대 한 방', bigHitCrit: '최대 한 방 (치명타)', peakKills: '10초 최다 처치', bosses: '처치한 보스', chests: '연 상자', topWeapon: '최고 딜 무기',
-    hint: { boss: '고블린 킹은 붉은 원이 보이면 내려찍어요. 원이 나타나면 바로 벗어나세요.', ghost: '유령의 불꽃은 직선으로 날아와요. 옆으로 계속 움직이세요.', orc: '오크와 트롤은 붉은 원 뒤에 돌진해요. 원이 보이면 옆으로 피하세요.', troll: '오크와 트롤은 붉은 원 뒤에 돌진해요. 원이 보이면 옆으로 피하세요.', golem: '골렘은 붉은 원 뒤에 내려찍어요. 원 밖으로 나가세요.', dullahan: '듀라한은 머리를 던지고 돌진해요. 거리를 유지하세요.', spores: '버섯은 죽으면 독구름을 남겨요. 그 안에 서 있지 마세요.', default: '무기를 키우고 계속 움직이세요. 긴 판에는 회복 아이템이 도움이 돼요.' },
+    cause: '사망 원인', causeLine: '{time}에 {dmg} 피해를 입었어요.', causeIn: '장소: {region}', spores: '독 포자', unknown: '알 수 없음', danger: '위험 타임라인', noDamage: '이번 판에서는 피해를 입지 않았어요.', closeCallLine: '가장 아슬아슬했던 순간: {time}, 체력 {pct}% ({src}에게 피격)', highlights: '이번 판 하이라이트', bigHit: '최대 한 방', bigHitCrit: '최대 한 방 (치명타)', peakKills: '10초 최다 처치', bosses: '처치한 보스', chests: '연 상자', topWeapon: '최고 딜 무기',
+    hint: { boss: '고블린 킹은 붉은 원이 나타난 뒤 내려찍어요. 원이 보이면 바로 벗어나세요.', ghost: '고스트의 불꽃은 직선으로 날아와요. 옆으로 계속 움직이세요.', orc: '오크와 트롤은 붉은 원이 나타난 뒤 돌진해요. 원이 보이면 옆으로 피하세요.', troll: '오크와 트롤은 붉은 원이 나타난 뒤 돌진해요. 원이 보이면 옆으로 피하세요.', golem: '골렘은 붉은 원이 나타난 뒤 내려찍어요. 원 밖으로 나가세요.', dullahan: '듀라한은 머리를 던지고 돌진해요. 거리를 유지하세요.', spores: '버섯은 죽으면 독구름을 남겨요. 그 안에 서 있지 마세요.', default: '무기를 키우고 계속 움직이세요. 긴 판에는 회복 아이템이 도움이 돼요.' },
   },
   altar: {
     max: 'MAX', buy: '강화하기', short: '조각 부족',
@@ -125,7 +125,7 @@ export default {
     twin: { name: '쌍둥이 뼈', desc: '투사체 +1' },
     glove: { name: '권투 장갑', desc: '넉백 +40%' },
     cape: { name: '깃털 망토', desc: '점프 +1' },
-    thorns: { name: '가시 갑옷', desc: '부딪힌 적에게 피해를 돌려줘요' },
+    thorns: { name: '가시 갑옷', desc: '부딪힌 적에게 피해를 줘요' },
     boomskull: { name: '폭발 해골', desc: '처치할 때 10% 확률로 폭발' },
     frost: { name: '얼음 결정', desc: '때릴 때 8% 확률로 1초 동안 얼려요' },
   },
@@ -133,7 +133,7 @@ export default {
     might: { name: '단단한 뼈', desc: '모든 피해 +10%' },
     rate: { name: '빠른 손목', desc: '공격 속도 +8%' },
     speed: { name: '가벼운 발', desc: '이동 속도 +8%' },
-    vital: { name: '튼튼한 골반', desc: '최대 체력 +20, 체력 회복' },
+    vital: { name: '튼튼한 골반', desc: '최대 체력 +20, 체력 전부 회복' },
     magnet: { name: '영혼 자석', desc: '경험치 흡수 범위 +25%' },
     heal: { name: '뼈 우유', desc: '체력 50% 회복' },
   },

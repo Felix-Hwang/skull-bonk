@@ -4,7 +4,7 @@ export default {
     resume: 'Resume', retry: 'Play again', menu: 'Main menu', endless: 'Keep going (Endless)', toAltar: 'Go to Altar',
     yes: 'Yes', no: 'No', howToPlay: 'How to play', credits: 'Credits',
     resetData: 'Reset progress', pause: 'Pause', version: 'v1.0',
-    tagline: 'Your skeleton fights on its own. Survive 10 minutes to win!',
+    tagline: 'Your skeleton fights on its own. Survive 10 minutes and beat the final boss to win!',
     best: 'Best {t} · {k} defeated', bestNone: 'No record yet', codexCount: '{n} / {total}',
   },
   boot: {
@@ -49,7 +49,7 @@ export default {
       'Font: Do Hyeon (SIL Open Font License 1.1)',
     ],
   },
-  hud: { lv: 'LV {n}', combo: 'COMBO', kills: 'Defeated' },
+  hud: { lv: 'LV {n}', combo: 'COMBO' },
   levelup: {
     sub: 'Pick one',
     title: 'Level up!', reroll: 'Reroll ({n})', banish: 'Banish ({n})', banishCancel: 'Cancel banish',
@@ -60,7 +60,7 @@ export default {
     win: 'Victory!', lose: 'Game over', abandon: 'Run abandoned', record: 'New record!',
     time: 'Survived', level: 'Level', kills: 'Defeated', combo: 'Best combo', souls: 'Soul shards',
     damage: 'Damage by weapon', items: 'Items collected',
-    cause: 'Cause of death', causeLine: 'Hit for {dmg} at {time}.', causeIn: 'In {region}.', spores: 'Poison spores', unknown: 'Unknown', danger: 'Danger timeline', noDamage: 'You took no damage this run.', closeCallLine: 'Closest call: {pct}% HP at {time}, hit by {src}.', highlights: 'Highlights', bigHit: 'Biggest hit', bigHitCrit: 'Biggest hit (crit)', peakKills: 'Most kills in 10 s', bosses: 'Bosses defeated', chests: 'Chests opened', topWeapon: 'Top weapon',
+    cause: 'Cause of death', causeLine: 'Hit for {dmg} at {time}.', causeIn: 'Location: {region}.', spores: 'Poison spores', unknown: 'Unknown', danger: 'Danger timeline', noDamage: 'You took no damage this run.', closeCallLine: 'Closest call: {pct}% HP at {time}, hit by {src}.', highlights: 'Highlights', bigHit: 'Biggest hit', bigHitCrit: 'Biggest hit (crit)', peakKills: 'Most kills in 10 s', bosses: 'Bosses defeated', chests: 'Chests opened', topWeapon: 'Top weapon',
     hint: { boss: 'The Goblin King slams after a red ring. Leave the circle as soon as it appears.', ghost: 'Ghost wisps fly straight. Keep moving sideways.', orc: 'Orcs and trolls charge after a red ring. Step aside when it appears.', troll: 'Orcs and trolls charge after a red ring. Step aside when it appears.', golem: 'Golems slam after a red ring. Step out of it.', dullahan: 'Dullahans throw their heads and charge. Keep your distance.', spores: 'Mushrooms leave poison clouds when they die. Do not stand in them.', default: 'Level up your weapons and keep moving. Healing items help in long runs.' },
   },
   altar: {
@@ -125,7 +125,7 @@ export default {
     twin: { name: 'Twin Bone', desc: 'Projectiles +1' },
     glove: { name: 'Boxing Glove', desc: 'Knockback +40%' },
     cape: { name: 'Feather Cape', desc: 'Jumps +1' },
-    thorns: { name: 'Thorn Armor', desc: 'Reflects damage to enemies that bump you' },
+    thorns: { name: 'Thorn Armor', desc: 'Damages enemies that bump into you' },
     boomskull: { name: 'Boom Skull', desc: '10% chance to explode on defeat' },
     frost: { name: 'Frost Crystal', desc: '8% chance to freeze for 1 s on hit' },
   },

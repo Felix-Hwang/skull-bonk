@@ -9,7 +9,7 @@ export function resetState() {
     dead: false, paused: true, spawnAcc: 0, nextBoss: 120, region: null,
     combo: 0, comboT: 0, bestCombo: 0, levelPending: 0,
     weapons: [{ id: 'bone', lv: 1, evo: false }], items: {}, banished: new Set(),
-    rerolls: 2, banishes: 1, won: false, endless: false, finalBoss: false, bossKills: 0, revives: 0,
+    rerolls: 2, banishes: 1, won: false, winIn: 0, ended: false, soulsPaid: 0, endless: false, finalBoss: false, bossKills: 0, revives: 0,
   });
   Object.assign(U, {
     might: 1, rate: 1, amount: 0, pierce: 0, speed: 7, magnet: 3.2, area: 1, knock: 1,

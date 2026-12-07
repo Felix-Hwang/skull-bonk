@@ -84,7 +84,6 @@ const BUILDERS = {
       g.restore();
     }
   }),
-  dot: () => canvasTexture(64, (g, s) => radial(g, s, [[0, 'rgba(255,255,255,1)'], [0.4, 'rgba(255,255,255,0.5)'], [1, 'rgba(255,255,255,0)']])),
 };
 
 export function fxTexture(name) {

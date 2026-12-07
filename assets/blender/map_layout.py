@@ -7,7 +7,6 @@ import math
 import random
 
 from map_terrain import HALF, ROADS, WATER, ground, region_at
-from map_shapes import seg_distance
 
 # Collision circles (local x, local z, r) at scale 1. Props missing here are walk-through.
 SHAPES = {
@@ -159,10 +158,6 @@ class Layout:
                     t = (k + 0.5) / n
                     x, z = ax + (bx - ax) * t, az + (bz - az) * t
                     fn(x, z, bx - ax, bz - az)
-
-
-def road_distance(x, z):
-    return min(seg_distance(x, z, a, b) for r in ROADS for a, b in zip(r, r[1:]))
 
 
 def place(h, pathmask):

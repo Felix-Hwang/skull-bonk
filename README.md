@@ -9,13 +9,13 @@ A low-poly 3D survivor game for the browser, built with three.js and Blender. Yo
 ## Overview
 
 - Survive 10 minutes against 10 monster types, then defeat the final boss, the Furious Goblin King, to win.
-- 9 weapons (6 of them evolve), 20 items, chests that fall from the sky and shrines change what each run offers.
+- There are 9 weapons (6 of them evolve) and 20 items. Chests fall from the sky, and the map has shrines.
 - Spend the soul shards you earn at the Soul Altar for permanent upgrades.
 - Available in English, Korean, Simplified Chinese and Malay.
 
 ## Rules
 
-- Your skeleton attacks the nearest enemy automatically. You only move, jump and dodge.
+- Your skeleton attacks the nearest enemy automatically. You move and jump to stay out of reach.
 - Defeated enemies drop gems. Collect them to level up, then pick a new weapon or stat boost. You can reroll or banish cards.
 - Max a weapon to level 5 and find its partner item in a chest to evolve it.
 - Red rings warn of boss slams, charging enemies and enemy rings closing in on you. Leave the circle before it hits.

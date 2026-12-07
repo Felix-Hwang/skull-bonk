@@ -25,6 +25,8 @@ export function initInput(canvas, joyEl, knob, jumpBtn) {
     if (e.code === 'Space') { if (!e.repeat) input.onJump(); e.preventDefault(); }
   });
   addEventListener('keyup', e => { input.keys[e.code] = false; });
+  // The keyup never arrives when focus leaves mid-press (alt-tab), which would leave the skeleton walking.
+  addEventListener('blur', () => { input.keys = {}; });
 
   canvas.addEventListener('pointerdown', e => {
     const r = canvas.getBoundingClientRect();

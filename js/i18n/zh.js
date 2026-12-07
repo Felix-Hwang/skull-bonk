@@ -4,7 +4,7 @@ export default {
     resume: '继续', retry: '再玩一次', menu: '主菜单', endless: '继续（无尽模式）', toAltar: '前往祭坛',
     yes: '是', no: '否', howToPlay: '玩法说明', credits: '制作信息',
     resetData: '重置进度', pause: '暂停', version: 'v1.0',
-    tagline: '小骷髅会自动战斗！坚持 10 分钟就能获胜！',
+    tagline: '小骷髅会自动战斗！坚持 10 分钟并击败最终首领就能获胜！',
     best: '最佳 {t} · 击败 {k}', bestNone: '暂无记录', codexCount: '{n} / {total}',
   },
   boot: {
@@ -49,7 +49,7 @@ export default {
       '字体：Do Hyeon（SIL 开放字体许可证 1.1）',
     ],
   },
-  hud: { lv: 'LV {n}', combo: '连击', kills: '击败' },
+  hud: { lv: 'LV {n}', combo: '连击' },
   levelup: {
     sub: '请选择一项',
     title: '升级！', reroll: '重抽（{n}）', banish: '放逐（{n}）', banishCancel: '取消放逐',
@@ -61,7 +61,7 @@ export default {
     time: '生存时间', level: '等级', kills: '击败', combo: '最高连击', souls: '灵魂碎片',
     damage: '各武器伤害', items: '获得的道具',
     cause: '死因', causeLine: '在 {time} 受到 {dmg} 点伤害。', causeIn: '地点：{region}。', spores: '毒孢子', unknown: '未知', danger: '危险时间线', noDamage: '本局没有受到伤害。', closeCallLine: '最危险的时刻：{time}，生命 {pct}%（被 {src} 击中）', highlights: '本局亮点', bigHit: '最高单次伤害', bigHitCrit: '最高单次伤害（暴击）', peakKills: '10 秒内最多击败', bosses: '击败的首领', chests: '开启的宝箱', topWeapon: '最强武器',
-    hint: { boss: '哥布林王会在红圈出现后砸地。圈一出现就离开。', ghost: '幽灵的火球直线飞行。请不断横向移动。', orc: '兽人和巨魔会在红圈后冲锋。圈出现时向旁边躲开。', troll: '兽人和巨魔会在红圈后冲锋。圈出现时向旁边躲开。', golem: '石像怪会在红圈后砸地。请走出圈外。', dullahan: '无头骑士会扔头并冲锋。请保持距离。', spores: '蘑菇死后会留下毒云。不要站在里面。', default: '升级武器并保持移动。回复道具对长时间的对局很有帮助。' },
+    hint: { boss: '哥布林王会在红圈出现后砸地。圈一出现就离开。', ghost: '幽灵的火球直线飞行。请不断横向移动。', orc: '兽人和巨魔会在红圈出现后冲锋。圈出现时向旁边躲开。', troll: '兽人和巨魔会在红圈出现后冲锋。圈出现时向旁边躲开。', golem: '石魔像会在红圈出现后砸地。请走出圈外。', dullahan: '无头骑士会扔头并冲锋。请保持距离。', spores: '蘑菇死后会留下毒云。不要站在里面。', default: '升级武器并保持移动。回复道具对长时间的对局很有帮助。' },
   },
   altar: {
     max: 'MAX', buy: '强化', short: '碎片不足',
@@ -125,7 +125,7 @@ export default {
     twin: { name: '双生骨', desc: '投射物 +1' },
     glove: { name: '拳击手套', desc: '击退 +40%' },
     cape: { name: '羽毛披风', desc: '跳跃次数 +1' },
-    thorns: { name: '荆棘护甲', desc: '对撞到你的敌人反弹伤害' },
+    thorns: { name: '荆棘护甲', desc: '对撞到你的敌人造成伤害' },
     boomskull: { name: '爆炸骷髅', desc: '击败敌人时 10% 几率爆炸' },
     frost: { name: '冰晶', desc: '攻击时 8% 几率冻结 1 秒' },
   },

@@ -28,7 +28,7 @@ void main() {
 
 // Flat marks on the ground (scorch, cracks, frost, poison) that fade after a few seconds.
 class DecalKind {
-  constructor(scene, texture, additive) {
+  constructor(scene, texture) {
     this.n = 0;
     const geo = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
     this.alpha = new THREE.InstancedBufferAttribute(new Float32Array(MAX), 1).setUsage(THREE.DynamicDrawUsage);
@@ -38,7 +38,6 @@ class DecalKind {
     this.mesh = new THREE.InstancedMesh(geo, new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, uniforms: { map: { value: fxTexture(texture) } },
       transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2,
-      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
     }), MAX);
     this.mesh.frustumCulled = false;
     this.mesh.count = MAX;
@@ -76,9 +75,8 @@ class DecalKind {
 export class Decals {
   constructor(scene) {
     this.kinds = {
-      scorch: new DecalKind(scene, 'scorch', false),
-      crack: new DecalKind(scene, 'crack', false),
-      glow: new DecalKind(scene, 'scorch', true),
+      scorch: new DecalKind(scene, 'scorch'),
+      crack: new DecalKind(scene, 'crack'),
     };
   }
 

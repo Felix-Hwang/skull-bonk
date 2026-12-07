@@ -262,11 +262,3 @@ def export_glb(objs, path, **kw):
     for c in unhidden:
         c.hide_viewport = True
     return result
-
-
-def glb_json(path):
-    import json
-    import struct
-    data = open(path, "rb").read()
-    n = struct.unpack_from("<I", data, 12)[0]
-    return json.loads(data[20:20 + n])
