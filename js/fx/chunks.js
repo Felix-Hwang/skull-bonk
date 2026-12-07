@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { uploadFirst } from '../instancing.js';
 
-// Tumbling lit cubes for debris (bone chips, slime blobs, rocks, dust clods).
+// Tumbling lit debris; pass a Blender chip geometry, or none for plain dirt cubes.
 export class ChunkLayer {
-  constructor(scene, max) {
+  constructor(scene, max, geometry = null) {
     this.max = max;
     this.count = 0;
     const f = () => new Float32Array(max);
@@ -11,8 +11,8 @@ export class ChunkLayer {
       px: f(), py: f(), pz: f(), vx: f(), vy: f(), vz: f(), rx: f(), ry: f(), spin: f(),
       life: f(), maxLife: f(), size: f(), grav: f(),
     });
-    this.mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1),
-      new THREE.MeshLambertMaterial({ flatShading: true }), max);
+    this.mesh = new THREE.InstancedMesh(geometry ?? new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: !!geometry }), max);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(max * 3), 3);
     this.mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);

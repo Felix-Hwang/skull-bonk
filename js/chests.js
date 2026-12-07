@@ -86,8 +86,9 @@ export function createChests(scene, model, map, onOpen) {
 let burst = null;
 
 // Opening a chest: hit-stop, FOV kick and the big firework burst for its rarity.
-export function chestBurst(x, y, z, rarity, color) {
+export function chestBurst(x, y, z, rarity, color, hasBox) {
   burst = { x, y, z, color };
+  if (hasBox) fx.chest.play(x, y, z, Math.atan2(fx.camera.position.x - x, fx.camera.position.z - z));
   hitstop(0.1);
   slowmo(0.15, 0.12);
   kickFov(FOV_KICK[rarity]);

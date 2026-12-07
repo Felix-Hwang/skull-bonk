@@ -4,6 +4,7 @@ import { blockSteep } from './climb.js';
 import { airJump, footstep, jumpPuff } from './fx/movefx.js';
 import { landing, speedGhost, splash } from './fx/presets.js';
 import { POSE_NAMES, poseSparkle, rollPose } from './poses.js';
+import { settings } from './settings.js';
 
 // glTF bone names lose their dots in three.js ("upperarm.L" -> "upperarmL").
 const UPPER = new Set(['spine', 'chest', 'head', 'jaw', 'upperarmL', 'upperarmR', 'forearmL', 'forearmR', 'handL', 'handR']);
@@ -171,7 +172,7 @@ export function createPlayer(gltf, scene) {
       updateYaw(dt, S.face);
       root.rotation.y = yaw;
       bounce(dt, S);
-      root.visible = !(S.inv > 0 && Math.floor(now / 70) % 2);
+      root.visible = !(S.inv > 0 && !settings.calm && Math.floor(now / 170) % 2);
       const g = groundAt(S.x, S.z);
       shadow.position.set(S.x, g + 0.06, S.z);
       shadow.scale.setScalar(Math.max(0.4, 1 - (S.y - g) * 0.08));

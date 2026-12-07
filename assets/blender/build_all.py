@@ -26,7 +26,8 @@ MODULES = ["facet", "shapes", "lib", "builders", "inspect_rest", "paint",
            "props_cover", "pickups", "goblin_king_body", "goblin_king_head", "goblin_king_limbs", "goblin_king", "goblin_king_anims", "map_shapes", "map_terrain", "map_layout",
            "map_colors", "map_mesh", "map_regions", "map_dress", "map_village", "map_cover", "map_build", "bake_vat",
            "enemy_rig", "mon_goblin", "mon_slime", "mon_bat", "mon_mushroom", "mon_ghost", "mon_troll", "mon_zombie",
-           "mon_orc", "mon_golem", "mon_dullahan", "monsters", "characters", "skeleton_clearance", "skeleton_poses", "renders"]
+           "mon_orc", "mon_golem", "mon_dullahan", "monsters", "characters", "skeleton_clearance", "skeleton_poses", "renders",
+           "vfx", "vfx_atlas"]
 
 
 def reload_all():
@@ -122,8 +123,18 @@ def step_enemies(ids=None):
     return counts
 
 
+def step_vfx():
+    import vfx
+    import vfx_atlas
+    objs = vfx.build()
+    lib.export_glb(list(objs.values()), os.path.join(MODELS, "fx.glb"), export_animations=False)
+    lib.hide_coll("VFX")
+    vfx_atlas.build(os.path.join(MODELS, "fx_atlas.webp"))
+    return {name: len(o.data.polygons) for name, o in objs.items()}
+
+
 STEPS = {"characters": step_characters, "props": step_props, "pickups": step_pickups, "boss": step_boss,
-         "map": step_map, "enemies": step_enemies}
+         "map": step_map, "enemies": step_enemies, "vfx": step_vfx}
 
 
 def run(steps=tuple(STEPS)):

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { allowFlash } from './safety.js';
 
-const COUNT = 2, INTENSITY = 0.2;
+const COUNT = 2, INTENSITY = 0.14;
 
 // A fixed pool of point lights (always in the scene so shaders never recompile) for brief flashes.
 export class FlashLights {
@@ -14,6 +15,7 @@ export class FlashLights {
   }
 
   flash(x, y, z, color, peak = 30, life = 0.25, range = 12) {
+    if (!allowFlash()) return;
     let it = this.items[0];
     for (const c of this.items) if (c.t >= c.life || c.light.intensity < it.light.intensity) it = c;
     it.light.position.set(x, y, z);

@@ -1,12 +1,12 @@
 import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
-import { boomerangCatch, boomerangGlint } from '../fx/shotfx.js';
+import { boomerangCatch, boomerangGlint, boomerangWind } from '../fx/shotfx.js';
 import { InstancedModel } from '../instancing.js';
 import { eachInRadius, lv, nearestTarget } from './targeting.js';
 
 const MAX = 16, RANGE = 10, OUT_TIME = 0.55, COOLDOWN = 1.7;
 const COUNT = [1, 1, 2, 2, 3], DMG = [12, 15, 18, 22, 26], SIZE = [1, 1.1, 1.2, 1.35, 1.5];
-const WIND = [0.9, 1.6, 2.2];
+const WIND = [0.45, 1.2, 1.4];
 
 export const boomerang = {
   id: 'boomerang', icon: 'boomerang',
@@ -66,8 +66,11 @@ export const boomerang = {
         }
         return aimed;
       },
-      sync(dt, time) {
-        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, time * 22 + i, b.size * 1.3));
+      sync(dt, time, w) {
+        list.forEach((b, i) => {
+          mesh.set(i, b.x, b.y, b.z, time * 22 + i, b.size * 1.3);
+          boomerangWind(b.x, b.y, b.z, time, i, b.size, w.evo);
+        });
         mesh.commit(list.length);
       },
     };

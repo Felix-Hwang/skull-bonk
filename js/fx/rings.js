@@ -5,17 +5,12 @@ const POOL = 32;
 const plane = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
 const tube = new THREE.CylinderGeometry(1, 1, 1, 16, 1, true).translate(0, 0.5, 0);
 
-const VARIANTS = {
-  ring: ['ring', THREE.AdditiveBlending],
-  pillar: ['beam', THREE.AdditiveBlending],
-  telegraph: ['disc', THREE.NormalBlending],
-  rune: ['rune', THREE.AdditiveBlending],
-};
+const VARIANTS = { ring: 'ring', pillar: 'beam', telegraph: 'disc', rune: 'rune' };
 
 function makeMaterials() {
   const out = {};
-  for (const [kind, [texture, blending]] of Object.entries(VARIANTS)) {
-    out[kind] = new THREE.MeshBasicMaterial({ map: fxTexture(texture), blending, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  for (const [kind, texture] of Object.entries(VARIANTS)) {
+    out[kind] = new THREE.MeshBasicMaterial({ map: fxTexture(texture), transparent: true, depthWrite: false, side: THREE.DoubleSide });
   }
   return out;
 }
@@ -64,7 +59,7 @@ export class Rings {
   }
 
   ring(x, y, z, r1, color, life = 0.4, r0 = 0.3) { return this.start('ring', x, y + 0.12, z, color, life, { r0, r1 }); }
-  pillar(x, y, z, r, h, color, life = 0.8) { return this.start('pillar', x, y, z, color, life, { r0: r, r1: r * 0.4, h }); }
+  pillar(x, y, z, r, h, color, life = 0.8) { return this.start('pillar', x, y, z, color, life, { r0: r, r1: r * 0.4, h, alpha: 0.3 }); }
   telegraph(x, y, z, r, color, life) { return this.start('telegraph', x, y + 0.1, z, color, life, { r0: r * 0.2, r1: r, alpha: 0.55 }); }
   rune(follow, r, color, life) { return this.start('rune', follow.x, follow.y, follow.z, color, life, { r0: r, r1: r, follow, spin: 1.2 }); }
 
@@ -78,7 +73,7 @@ export class Rings {
     }
     const ease = it.kind === 'telegraph' ? p : 1 - (1 - p) * (1 - p);
     m.scale.setScalar(it.r0 + (it.r1 - it.r0) * ease);
-    if (it.kind === 'telegraph') mat.opacity = it.alpha * (0.5 + 0.5 * Math.sin(p * 30));
+    if (it.kind === 'telegraph') mat.opacity = it.alpha * (0.8 + 0.2 * Math.sin(p * 12));
     else if (it.kind === 'rune') mat.opacity = it.alpha * Math.min(1, (1 - p) * 4, p * 8);
     else mat.opacity = it.alpha * (1 - p);
   }

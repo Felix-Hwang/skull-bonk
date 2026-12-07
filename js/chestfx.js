@@ -2,6 +2,7 @@ import { chestRevealBurst } from './chests.js';
 import { createConfetti } from './confetti.js';
 import { fx } from './fx/index.js';
 import { RARITY } from './items.js';
+import { settings } from './settings.js';
 
 const PIXEL = 3, MIN_QUALITY = 0.5, SPIN_MS = 14000;
 const BURST = [30, 50, 80, 120], RAIN_SECONDS = [0, 0.6, 1.2, 2], RAIN_RATE = 40, SPARKLE_RATE = [4, 7, 11, 16];
@@ -37,7 +38,8 @@ function showRays(cx, cy, rarity, rgb) {
     maskImage: 'radial-gradient(circle, #000 4%, transparent 68%)', webkitMaskImage: 'radial-gradient(circle, #000 4%, transparent 68%)',
   });
   rays.getAnimations().forEach(a => a.cancel());
-  rays.animate([{ transform: 'translate(-50%,-50%) rotate(0deg)' }, { transform: 'translate(-50%,-50%) rotate(360deg)' }], { duration: SPIN_MS, iterations: Infinity });
+  rays.style.transform = 'translate(-50%,-50%)';
+  if (!settings.calm) rays.animate([{ transform: 'translate(-50%,-50%) rotate(0deg)' }, { transform: 'translate(-50%,-50%) rotate(360deg)' }], { duration: SPIN_MS, iterations: Infinity });
   rays.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'both' });
 }
 

@@ -6,7 +6,9 @@ import { TAG_CHALLENGE, TAG_TREASURE } from './enemies/index.js';
 import { BOSS, TYPES } from './enemies/types.js';
 import { after, fx } from './fx/index.js';
 import { bossDeath } from './fx/celebrate.js';
-import { COLORS, deathBurst, eliteDeath, explosion, healBurst, hurtBurst, levelUp } from './fx/presets.js';
+import { deathBurst, eliteDeath } from './fx/deathfx.js';
+import { healBurst, levelUp, magnetVortex, shieldBreak } from './fx/eventfx.js';
+import { COLORS, explosion, hurtBurst } from './fx/presets.js';
 import { kickFov } from './fx/punch.js';
 import { addShake } from './fx/shake.js';
 import { hitstop, slowmo } from './fx/time.js';
@@ -21,7 +23,7 @@ import { showLevelUp } from './upgrades.js';
 import { eachInRadius } from './weapons/targeting.js';
 import { WEAPON_BY_ID } from './weapons/index.js';
 
-const MEAT_CHANCE = 0.004, MAGNET_CHANCE = 0.003, CHEST_CHANCE = 0.002, LEVEL_DELAY = 0.4, FINAL_AT = 600, CHEST_UI_DELAY = 0.35;
+const MEAT_CHANCE = 0.004, MAGNET_CHANCE = 0.003, CHEST_CHANCE = 0.002, LEVEL_DELAY = 0.4, FINAL_AT = 600, CHEST_UI_DELAY = 0.8;
 const COMBO_STEP = 25;
 const MILESTONES = [100, 250, 500, 1000, 2000, 3500, 5000];
 
@@ -35,7 +37,7 @@ export function createFlow(w, onRunEnd) {
     if (S.inv > 0 || S.god || S.dead) return;
     if (S.shield > 0) {
       S.shield = 0; S.inv = 0.5;
-      fx.rings.ring(S.x, S.y, S.z, 3, COLORS.blue, 0.4);
+      shieldBreak(S.x, S.y, S.z);
       return;
     }
     dmg *= 1 - U.armor;
@@ -187,7 +189,7 @@ export function createFlow(w, onRunEnd) {
     S.paused = true;
     logChest();
     const reward = chestReward();
-    chestBurst(c.x, c.y, c.z, reward.rarity, RARITY[reward.rarity].fx);
+    chestBurst(c.x, c.y, c.z, reward.rarity, RARITY[reward.rarity].fx, c.landed);
     after(CHEST_UI_DELAY, () => {
       if (S.dead) return;
       S.paused = true;
@@ -223,7 +225,7 @@ export function createFlow(w, onRunEnd) {
 
   pickups.onGem = () => flashXp(0.016);
   pickups.onHeal = amount => { dmgNum(S.x, S.y + 2.4, S.z, amount, 'heal', true); healBurst(S.x, S.y, S.z); healHud(); };
-  pickups.onMagnet = () => { showBanner(t('banner.vortex')); fx.rings.ring(S.x, S.y, S.z, 30, COLORS.green, 0.8); fx.post?.punch(0.03); kickFov(4); addShake(0.2); };
+  pickups.onMagnet = () => { showBanner(t('banner.vortex')); magnetVortex(S.x, S.y, S.z); fx.post?.punch(0.03); kickFov(4); addShake(0.2); };
   boss.onSummon = (x, z) => {
     for (let i = 0; i < 8; i++) enemies.spawn(S, x + (Math.random() - 0.5) * 8, z + (Math.random() - 0.5) * 8, 2 + Math.floor(Math.random() * 3));
   };

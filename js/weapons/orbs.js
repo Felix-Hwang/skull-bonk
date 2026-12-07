@@ -1,12 +1,12 @@
 import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
 import { COLORS } from '../fx/presets.js';
-import { orbSpark } from '../fx/shotfx.js';
+import { orbHalo, orbSpark, shieldHalo } from '../fx/shotfx.js';
 import { InstancedModel } from '../instancing.js';
 import { eachInRadius, lv } from './targeting.js';
 
 const MAX = 24, COUNT = [2, 3, 4, 5, 6], DMG = [9, 11, 13, 15, 18], SHIELD_TIME = 10;
-const GREEN = [0.5, 2.2, 1.2];
+const GREEN = [0.15, 1.3, 0.55];
 
 export const orbs = {
   id: 'orbs', icon: 'skull',
@@ -58,10 +58,10 @@ export const orbs = {
           const x = slots[i * 4], y = slots[i * 4 + 1], z = slots[i * 4 + 2];
           mesh.set(i, x, y, z, -slots[i * 4 + 3], U.area);
           fx.ribbons.push(trails[i], x, y, z);
-          if (S.paused) continue;
-          fx.glow.emit(x, y, z, 0, 0, 0, 0.05, 1.2, 1.2, GREEN, { alpha: 0.45 });
-          if (Math.random() < 0.2) fx.glow.emit(x, y, z, 0, 0.8, 0, 0.4, 0.35, 0, COLORS.green);
+          orbHalo(x, y, z, time, i, U.area, i >= count / 2 && w.evo);
+          if (!S.paused && Math.random() < 0.2) fx.glow.emit(x, y, z, 0, 0.8, 0, 0.4, 0.32, 0, COLORS.green);
         }
+        if (w.evo && S.shield > 0) shieldHalo(S.x, S.y, S.z, time);
         mesh.commit(count);
       },
     };
