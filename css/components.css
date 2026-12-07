@@ -1,19 +1,28 @@
-/* Faceted surfaces: ::before is the ink outline and depth, ::after is the lit/shaded face. Tone vars: --c base, --hi lit facet, --lo shaded facet, --back outline. */
+/* Low-poly surfaces: ::before is the outline and depth, ::after is the face. A Blender-rendered bevel (--bevel) lights both, so tones only set --c and --back. */
 .btn, .icon-btn, .chip, .keycap, .x, .seg button, .tabs button, .card, .panel, .slot, .sheet, .lvbadge, .cx, .tiles > div, .snap > div, .tips li, .keys b, .hintline, #chestSlot, #chestCard {
-  --c: var(--indigo); --hi: #5B53C6; --lo: var(--indigo-dk); --back: var(--ink); --fg: var(--text);
-  --face: linear-gradient(158deg, var(--hi) 0 34%, transparent 34%), linear-gradient(336deg, var(--lo) 0 22%, transparent 22%), var(--c);
+  --c: var(--indigo); --back: var(--ink); --fg: var(--text); --face: var(--c); --bevel: url(../img/ui/raised.webp);
   position: relative; isolation: isolate; color: var(--fg); background: none;
 }
 .btn::before, .icon-btn::before, .chip::before, .keycap::before, .x::before, .seg button::before, .tabs button::before, .card::before, .panel::before,
 .slot::before, .sheet::before, .lvbadge::before, .cx::before, .tiles > div::before, .snap > div::before, .tips li::before, .keys b::before, .hintline::before,
 #chestSlot::before, #chestCard::before {
   content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--edge)) calc(-1 * var(--edge)) calc(-1 * (var(--edge) + var(--lift))); background: var(--back); clip-path: var(--shape-out);
+  border: 0 solid transparent; border-image: var(--bevel) 64 fill / calc((var(--cut) + var(--edge)) * 4 / 3) stretch;
 }
 .btn::after, .icon-btn::after, .chip::after, .keycap::after, .x::after, .seg button::after, .tabs button::after, .card::after, .panel::after,
 .slot::after, .sheet::after, .lvbadge::after, .cx::after, .tiles > div::after, .snap > div::after, .tips li::after, .keys b::after, .hintline::after,
 #chestSlot::after, #chestCard::after {
   content: ''; position: absolute; z-index: -1; inset: 0; background: var(--face); clip-path: var(--shape);
+  border: 0 solid transparent; border-image: var(--bevel) 64 fill / calc(var(--cut) * 4 / 3) stretch;
 }
+.card, .panel, .sheet, .cx, .tiles > div, .snap > div, .tips li, #chestCard { --bevel: url(../img/ui/panel.webp); }
+.slot, #chestSlot { --bevel: url(../img/ui/inset.webp); }
+
+/* Small tags and badges wear the same bevel directly. */
+.card .tag, .btn .count, .ribbon, .alt .p, .slot b, #chestRarity, .lvpips u {
+  border: 0 solid transparent; border-image: url(../img/ui/raised.webp) 64 fill / 7px stretch;
+}
+.lvpips u { border-image-width: 4px; }
 
 /* Buttons */
 .btn {
@@ -26,61 +35,59 @@
 @media (hover: hover) { .btn:not(:disabled):hover { filter: brightness(1.12); } }
 .btn:active { transform: translateY(4px); --lift: 2px; margin-bottom: calc(var(--edge) + 6px); }
 .btn:disabled { filter: saturate(.25) brightness(.7); cursor: default; transform: none; --lift: 6px; }
-.btn.gold { --c: var(--gold); --hi: var(--gold-hi); --lo: var(--gold-dk); --fg: var(--ink); }
-.btn.gold svg.i { filter: brightness(0) opacity(.85); }
-.btn.bright { --c: var(--indigo-hi); --hi: var(--indigo-lt); --lo: var(--indigo); --fg: var(--text); }
-.btn.coral { --c: var(--coral); --hi: var(--coral-hi); --lo: #E8503C; --fg: var(--ink); }
-.btn.coral svg.i { filter: brightness(0) opacity(.85); }
+.btn.gold { --c: var(--gold); --fg: var(--ink); }
+.btn.bright { --c: var(--indigo-hi); --fg: var(--text); }
+.btn.coral { --c: var(--coral); --fg: var(--ink); }
 .btn.danger { --fg: var(--coral-hi); }
 .btn.sm { min-height: 44px; padding: 0 14px; font-size: 15px; --cut: 8px; }
 .btn.lg { min-height: 60px; padding: 0 26px; font-size: 20px; }
 .btn.xl { min-height: 68px; padding: 0 34px; font-size: 28px; line-height: 32px; }
 .btn.block { display: flex; width: calc(100% - 2 * var(--edge)); }
 .btn .count { margin-left: auto; padding: 0 10px; background: var(--ink); color: var(--gold); font: 15px/24px var(--ff-num); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
-.btn .dot { position: absolute; top: -10px; right: -8px; width: 20px; height: 20px; background: var(--coral); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); animation: pulse 1s ease-in-out infinite; }
+.btn .dot { position: absolute; top: -10px; right: -8px; width: 20px; height: 20px; background: url(../img/ui/raised.webp) center / 100% 100%, var(--coral); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); animation: pulse 1s ease-in-out infinite; }
 
 .icon-btn { --cut: 8px; --lift: 5px; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); border: 0; cursor: pointer; }
 .icon-btn:hover { filter: brightness(1.12); }
 .icon-btn:active { transform: translateY(3px); --lift: 2px; }
 
 .chip { --cut: 7px; --lift: 4px; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); border: 0; font: 14px/20px var(--ff); cursor: pointer; }
-.chip.soft { --c: var(--ink-lt); --hi: var(--indigo-dk); --lo: var(--ink-dk); color: var(--text-2); cursor: default; }
+.chip.soft { --c: var(--ink-lt); color: var(--text-2); cursor: default; }
 .chip b { font: 15px/20px var(--ff-num); font-weight: 400; color: var(--gold); }
 button.chip:hover { filter: brightness(1.15); }
 
-.keycap { --cut: 5px; --lift: 3px; display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; margin: 2px; font: 14px/14px var(--ff-num); --c: var(--indigo-hi); --hi: var(--indigo-lt); --lo: var(--indigo); }
+.keycap { --cut: 5px; --lift: 3px; display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; margin: 2px; font: 14px/14px var(--ff-num); --c: var(--indigo-hi); }
 .hints { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font: 13px/18px var(--ff-sm); color: var(--text-3); }
 .hints span { display: inline-flex; align-items: center; gap: 8px; }
 
 /* Segmented control and tabs */
 .seg { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px; }
-.seg button { --cut: 7px; --lift: 4px; --c: var(--ink-lt); --hi: var(--indigo-dk); --lo: var(--ink-dk); flex: 1 1 auto; min-height: 44px; padding: 0 14px; margin: 0 0 var(--lift); border: 0; cursor: pointer; font: 15px/20px var(--ff); white-space: nowrap; color: var(--text-2); }
+.seg button { --cut: 7px; --lift: 4px; --c: var(--ink-lt); flex: 1 1 auto; min-height: 44px; padding: 0 14px; margin: 0 0 var(--lift); border: 0; cursor: pointer; font: 15px/20px var(--ff); white-space: nowrap; color: var(--text-2); }
 .seg button:hover { color: var(--text); filter: brightness(1.2); }
-.seg button.on { --c: var(--gold); --hi: var(--gold-hi); --lo: var(--gold-dk); color: var(--ink); }
+.seg button.on { --c: var(--gold); color: var(--ink); }
 .tabs { flex: none; display: flex; gap: 12px; padding: 14px 18px 0; overflow-x: auto; scrollbar-width: none; }
-.tabs button { --cut: 7px; --lift: 4px; --c: var(--ink-lt); --hi: var(--indigo-dk); --lo: var(--ink-dk); flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0 0 var(--lift); padding: 0 8px; border: 0; cursor: pointer; font: 15px/20px var(--ff); color: var(--text-2); }
-.tabs button.on { --c: var(--gold); --hi: var(--gold-hi); --lo: var(--gold-dk); color: var(--ink); }
+.tabs button { --cut: 7px; --lift: 4px; --c: var(--ink-lt); flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0 0 var(--lift); padding: 0 8px; border: 0; cursor: pointer; font: 15px/20px var(--ff); color: var(--text-2); }
+.tabs button.on { --c: var(--gold); color: var(--ink); }
 
 /* Card: level-up, start weapon, altar. --rc is the rarity or state frame color. */
 .card {
-  --cut: 14px; --lift: 8px; --back: var(--rc, var(--ink)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk);
+  --cut: 14px; --lift: 8px; --back: var(--rc, var(--ink)); --c: var(--ink-lt);
   display: flex; flex-direction: column; gap: 8px; padding: 16px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift) + 4px);
   text-align: left; border: 0; cursor: pointer; transition: transform .1s var(--ease);
 }
 @media (hover: hover) { .card:not(:disabled):hover { filter: brightness(1.15); transform: translateY(-3px); } }
 .card:active { transform: translateY(3px); }
 .card:disabled { cursor: default; transform: none; filter: none; }
-.card .ic { display: grid; place-items: center; width: 60px; height: 60px; background: var(--ink-dk); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.card .ic { display: grid; place-items: center; width: 60px; height: 60px; background: var(--ink-dk); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); border: 0 solid transparent; border-image: url(../img/ui/inset.webp) 64 fill / 14px stretch; }
 .card .t { font: 19px/24px var(--ff); }
 .card .d { font: 14px/20px var(--ff-sm); color: var(--text-2); }
 .card .tag { align-self: flex-start; padding: 0 12px; background: var(--indigo-pale); color: var(--ink); font: 14px/22px var(--ff); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 
-.panel { --cut: 14px; --lift: 6px; --c: var(--ink-lt); --hi: #231C80; --lo: var(--ink-dk); margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift) + 4px); }
+.panel { --cut: 14px; --lift: 6px; --c: var(--ink-lt); margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift) + 4px); }
 
 /* Meters: slanted track, fill scaled from the left. A wrapper (.hpbar, .meter-wrap, .boot-bar) draws the outline. */
 .meter { position: relative; height: 18px; overflow: hidden; background: var(--ink-dk); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
-.meter .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(180deg, var(--mh, var(--gold-hi)) 0 42%, var(--mc, var(--gold)) 42%); }
-.meter .fill::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .16) 0 10px, transparent 10px 22px); }
+.meter .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(180deg, var(--mh, var(--gold-hi)) 0 36%, var(--mc, var(--gold)) 36%); }
+.meter .fill::after { content: ''; position: absolute; inset: 0; background: url(../img/ui/strip.webp) repeat-x left center / auto 100%; }
 .meter.gold { --mc: var(--gold); --mh: var(--gold-hi); }
 .meter.coral { --mc: var(--coral); --mh: var(--coral-hi); }
 .meter-wrap, .hpbar, .boot-bar { filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)); }

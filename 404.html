@@ -18,6 +18,7 @@ a:focus-visible { outline: 4px solid #fff; outline-offset: 8px; }
 </head>
 <body>
 <main>
+  <img id="skull" width="144" height="144" alt="">
   <h1>404</h1>
   <p id="msg">This page wandered off.</p>
   <a id="home" href="/">Home</a>
@@ -32,7 +33,9 @@ var lang = (navigator.language || 'en').slice(0, 2);
 if (MSG[lang]) { document.getElementById('msg').textContent = MSG[lang][0]; document.getElementById('home').textContent = MSG[lang][1]; }
 // GitHub project pages live under /<repo>/, so home is the first path segment there.
 var seg = location.pathname.split('/')[1];
-if (location.hostname.endsWith('github.io') && seg) document.getElementById('home').href = '/' + seg + '/';
+var base = location.hostname.endsWith('github.io') && seg ? '/' + seg + '/' : '/';
+document.getElementById('home').href = base;
+document.getElementById('skull').src = base + 'icons/icon-192.png';
 </script>
 </body>
 </html>

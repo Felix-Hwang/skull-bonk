@@ -2,7 +2,7 @@
 .burst { font: 38px/44px var(--ff); color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
 .lv-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .lv-sub { padding: 2px 18px; font: 15px/22px var(--ff); color: var(--text); background: var(--ink); text-align: center; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
-.hintline { --cut: 8px; --lift: 3px; --c: var(--coral); --hi: var(--coral-hi); --lo: #E8503C; --fg: var(--ink); margin: 0 0 4px; padding: 4px 18px; font: 15px/22px var(--ff); text-align: center; }
+.hintline { --cut: 8px; --lift: 3px; --c: var(--coral); --fg: var(--ink); margin: 0 0 4px; padding: 4px 18px; font: 15px/22px var(--ff); text-align: center; }
 #cards { display: flex; justify-content: center; align-items: stretch; gap: 20px; width: 100%; }
 #cards .card { flex: 1 1 0; min-width: 0; max-width: 248px; min-height: 250px; margin-block: var(--edge) calc(var(--edge) + var(--lift)); animation: cardIn .34s var(--ease) both; }
 #cards .card .key { position: absolute; right: 10px; top: 10px; }
@@ -18,9 +18,10 @@
 .lv-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 body.touch #cards .key { display: none; }
 
-#chestSlot { --cut: 26px; --lift: 8px; --back: var(--rc); display: grid; place-items: center; width: 168px; height: 168px; flex: none; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); }
+#chestSlot { --cut: 26px; --lift: 8px; --back: var(--rc); display: grid; place-items: center; width: 168px; height: 168px; flex: none; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); --c: var(--ink-lt); }
+#chestSlot svg.i4 { width: 112px; height: 112px; }
 #chestSlot.done { animation: slotDone .35s var(--ease); }
-#chestCard { --cut: 18px; --lift: 8px; --back: var(--rc); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: min(300px, 100%); max-width: min(420px, 100%); padding: 18px 28px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); text-align: center; animation: cardIn .3s var(--ease) both; }
+#chestCard { --cut: 18px; --lift: 8px; --back: var(--rc); --c: var(--ink-lt); display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: min(300px, 100%); max-width: min(420px, 100%); padding: 18px 28px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); text-align: center; animation: cardIn .3s var(--ease) both; }
 #chestRarity { padding: 0 16px; background: var(--ink); color: var(--rc); font: 15px/24px var(--ff); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 #chestName { font: 26px/30px var(--ff); }
 #chestDesc { color: var(--text-2); }
@@ -45,6 +46,7 @@ body.touch #cards .key { display: none; }
   #cards .card .d { font-size: 13px; line-height: 17px; }
   #chest .sheet.bare { gap: 8px; }
   #chestSlot { width: 104px; height: 104px; }
+  #chestSlot svg.i4 { width: 72px; height: 72px; }
   #chestCard { padding: 10px 20px; gap: 4px; }
 }
 /* Short phones: all three cards and both buttons should fit without scrolling. */

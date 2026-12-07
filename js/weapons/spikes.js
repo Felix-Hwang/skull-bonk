@@ -19,7 +19,7 @@ function spikeMesh(scene) {
 }
 
 export const spikes = {
-  id: 'spikes', icon: 'dagger',
+  id: 'spikes', icon: 'spikes',
   levels: { dmg: DMG, count: COUNT },
   create({ scene, enemies, boss, S, U, map }) {
     const mesh = spikeMesh(scene);

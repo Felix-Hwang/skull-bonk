@@ -1,33 +1,47 @@
-"""Rasterizes icons/icon.svg into the favicon, touch icon and PWA icons.
+"""Composes the Blender skull renders into the favicon, touch icon and PWA icons.
 
-Usage: uv run tools/make_icons.py
+Render first with assets/blender/ui_brand.py, then: uv run tools/make_icons.py <render_dir>
 """
+import sys
 from pathlib import Path
 
-import resvg_py
+from PIL import Image, ImageDraw
 
-GAME = Path(__file__).resolve().parent.parent
-ICONS = GAME / "icons"
+ICONS = Path(__file__).resolve().parent.parent / "icons"
 SIZES = {"favicon-32.png": 32, "apple-touch-icon.png": 180, "icon-192.png": 192, "icon-512.png": 512}
+CANVAS = 768
+CORNER = 174
 
 
-def maskable_svg(svg: str) -> str:
-    """Full-bleed plate with the art shrunk into the maskable safe zone (inner 80%)."""
-    svg = svg.replace('rx="116"', 'rx="0"')
-    return svg.replace('<g id="art">', '<g id="art" transform="translate(51 51) scale(.8)">')
+def compose(renders: Path, art_scale: float) -> Image.Image:
+    plate = Image.open(renders / "app_bg.png").convert("RGBA").resize((CANVAS, CANVAS), Image.LANCZOS)
+    art = Image.open(renders / "app_art.png").convert("RGBA")
+    art = art.crop(art.getchannel("A").getbbox())
+    ratio = CANVAS * art_scale / max(art.size)
+    art = art.resize((round(art.width * ratio), round(art.height * ratio)), Image.LANCZOS)
+    plate.alpha_composite(art, ((CANVAS - art.width) // 2, (CANVAS - art.height) // 2))
+    return plate
 
 
-def render(svg: str, size: int, name: str) -> None:
-    png = resvg_py.svg_to_bytes(svg_string=svg, width=size, height=size)
-    (ICONS / name).write_bytes(bytes(png))
-    print(f"wrote {name} ({size}px)")
+def rounded(image: Image.Image) -> Image.Image:
+    mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, CANVAS - 1, CANVAS - 1), CORNER, fill=255)
+    result = image.copy()
+    result.putalpha(mask)
+    return result
+
+
+def save(image: Image.Image, size: int, name: str) -> None:
+    image.resize((size, size), Image.LANCZOS).save(ICONS / name, optimize=True)
+    print(f"{name}: {size}px, {(ICONS / name).stat().st_size} bytes")
 
 
 def main() -> None:
-    svg = (ICONS / "icon.svg").read_text(encoding="utf-8")
+    renders = Path(sys.argv[1])
+    app = rounded(compose(renders, 0.82))
     for name, size in SIZES.items():
-        render(svg, size, name)
-    render(maskable_svg(svg), 512, "icon-maskable-512.png")
+        save(app, size, name)
+    save(compose(renders, 0.66), 512, "icon-maskable-512.png")
 
 
 if __name__ == "__main__":

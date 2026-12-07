@@ -1,7 +1,9 @@
 import { getLang, t } from './i18n/index.js';
+import { drawIcon } from './icons.js';
 
 const SIZE = 120, REDRAW = 0.1;
-const SHRINE_COLORS = { bless: '#FFC85C', challenge: '#FF653F', spring: '#C9C6EE' };
+const SHRINE_ICONS = { bless: 'star', challenge: 'sword', spring: 'heart' };
+const MARKER = 14, BOSS_MARKER = 20;
 
 function hexRgb(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -37,20 +39,16 @@ export function createMinimap(canvas, label, map) {
   const toPx = (x, z) => [(x + map.meta.half) * scale, (z + map.meta.half) * scale];
   let timer = 0, lastRegion;
 
-  const dot = (x, z, r, color) => {
-    const [px, py] = toPx(x, z);
-    g.fillStyle = color;
-    g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.fill();
-  };
+  const marker = (x, z, id, size = MARKER) => drawIcon(g, id, ...toPx(x, z), size);
 
   return {
     update(dt, S, w) {
       if ((timer -= dt) > 0) return;
       timer = REDRAW;
       g.drawImage(base, 0, 0);
-      for (const s of w.events.shrines) if (!s.used) dot(s.x, s.z, 2.5, SHRINE_COLORS[s.kind]);
-      for (const c of w.chests.list) dot(c.x, c.z, 2.5, '#FFC85C');
-      if (w.boss.on) dot(w.boss.x, w.boss.z, 4, '#FF653F');
+      for (const s of w.events.shrines) if (!s.used) marker(s.x, s.z, SHRINE_ICONS[s.kind]);
+      for (const c of w.chests.list) marker(c.x, c.z, 'chest');
+      if (w.boss.on) marker(w.boss.x, w.boss.z, 'crown', BOSS_MARKER);
       const [px, py] = toPx(S.x, S.z);
       g.save();
       g.translate(px, py); g.rotate(-S.face + Math.PI);

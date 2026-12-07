@@ -19,9 +19,15 @@
 { "imports": { "three": "./vendor/three/three.module.min.js",
                "three/addons/": "./vendor/three/addons/" } }
 </script>
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/ui/icons.webp">
+<link rel="preload" as="image" href="img/ui/wordmark.webp">
+<link rel="preload" as="image" href="img/ui/raised.webp">
+<link rel="preload" as="image" href="img/ui/panel.webp">
+<link rel="preload" as="image" href="img/ui/inset.webp">
+<link rel="preload" as="image" href="img/ui/facets.webp">
+<link rel="preload" as="image" href="img/ui/strip.webp">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/DoHyeon-korean.sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/DoHyeon-latin.sub.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +85,7 @@
   </header>
   <div class="title-main">
     <div class="title-brand">
-      <h1 class="wordmark"><span>SKULL</span><span>BONK</span></h1>
+      <h1 class="wordmark"><img src="img/ui/wordmark.webp" width="640" height="354" alt="SKULL BONK"></h1>
       <p class="tagline" data-i18n="ui.tagline"></p>
     </div>
     <nav class="menu">
@@ -254,7 +260,7 @@
 </div>
 
 <div id="boot">
-  <h1 class="wordmark"><span>SKULL</span><span>BONK</span></h1>
+  <h1 class="wordmark"><img src="img/ui/wordmark.webp" width="640" height="354" alt="SKULL BONK"></h1>
   <div class="boot-skull" data-icon="skull" data-size="4"></div>
   <div class="boot-bar"><div id="bootTrack" class="meter gold"><div id="bootFill" class="fill"></div></div></div>
   <p id="bootText" class="boot-text"></p>
