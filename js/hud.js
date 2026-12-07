@@ -15,6 +15,8 @@ export function pop(node, ms = 240, scale = 1.2) {
   node.animate([{ scale }, { scale: 1 }], { duration: ms, easing: EASE_OUT });
 }
 
+const GOAL_SECONDS = 600;
+
 const digits = text => String(text).replace(/\d/g, '<i class="digit">$&</i>');
 
 const HP_SHAKE = [{ translate: '0 0' }, { translate: '-7px 2px' }, { translate: '6px -3px' }, { translate: '-4px 2px' }, { translate: '0 0' }];
@@ -69,7 +71,9 @@ export function updateHud(S) {
   const sec = Math.floor(S.t);
   if (changed('sec', sec)) {
     el('timer').innerHTML = digits(fmt(sec));
-    el('timer').classList.toggle('final', sec >= 570 && sec < 600);
+    el('timer').classList.toggle('final', sec >= GOAL_SECONDS - 30 && sec < GOAL_SECONDS);
+    fill('goalFill', sec / GOAL_SECONDS);
+    el('goal').classList.toggle('done', sec >= GOAL_SECONDS);
   }
   if (changed('kills', S.kills)) {
     el('killCount').innerHTML = digits(S.kills);

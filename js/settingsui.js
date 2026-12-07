@@ -4,6 +4,7 @@ import { LANGS, setLang, t } from './i18n/index.js';
 import { resetMeta } from './meta.js';
 import { openScreen } from './screens.js';
 import { qualityId, saveSettings, settings } from './settings.js';
+import { initTabs } from './tabs.js';
 import { openTutorial } from './tutorial.js';
 
 const BEST_KEY = 'skullbonk.best';
@@ -27,14 +28,6 @@ async function resetProgress() {
   dispatchEvent(new Event('progressreset'));
 }
 
-function selectTab(name) {
-  document.querySelectorAll('#settings [data-tab]').forEach(b => {
-    b.classList.toggle('on', b.dataset.tab === name);
-    b.setAttribute('aria-selected', b.dataset.tab === name);
-  });
-  document.querySelectorAll('#settings [data-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== name));
-}
-
 export const openSettings = () => openScreen('settings');
 
 // Settings modal, reachable from the title and the pause menu.
@@ -44,8 +37,7 @@ export function initSettingsUi(autoQuality) {
   on('#settings [data-shake]', b => { settings.shake = +b.dataset.shake; });
   on('#settings [data-quality]', b => { settings.quality = b.dataset.quality === 'auto' ? null : b.dataset.quality; autoQuality.configure(); });
   on('#settings [data-lang]', b => { settings.lang = b.dataset.lang; setLang(settings.lang); });
-  document.querySelectorAll('#settings [data-tab]').forEach(b => { b.onclick = () => selectTab(b.dataset.tab); });
-  selectTab('game');
+  initTabs($('settings'), 'game');
   $('howBtn').onclick = openTutorial;
   $('creditsBtn').onclick = () => { renderCredits(); openScreen('credits'); };
   $('resetBtn').onclick = resetProgress;

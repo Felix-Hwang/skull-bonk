@@ -1,87 +1,63 @@
-/* Level up */
-#levelup .burst { font: 34px/40px var(--ff); color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
+/* In-run reward screens: level up and chest. */
+.burst { font: 38px/44px var(--ff); color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
+.lv-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lv-sub { padding: 2px 18px; font: 15px/22px var(--ff); color: var(--text); background: var(--ink); text-align: center; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
 .hintline { --cut: 8px; --lift: 3px; --c: var(--coral); --hi: var(--coral-hi); --lo: #E8503C; --fg: var(--ink); margin: 0 0 4px; padding: 4px 18px; font: 15px/22px var(--ff); text-align: center; }
-#cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; width: 100%; }
-#cards .card { flex: 1 1 212px; max-width: 240px; min-height: 230px; animation: cardIn .3s var(--ease) both; }
+#cards { display: flex; justify-content: center; align-items: stretch; gap: 20px; width: 100%; }
+#cards .card { flex: 1 1 0; min-width: 0; max-width: 248px; min-height: 250px; margin-block: var(--edge) calc(var(--edge) + var(--lift)); animation: cardIn .34s var(--ease) both; }
 #cards .card .key { position: absolute; right: 10px; top: 10px; }
 #cards .card .ic { width: 68px; height: 68px; }
+#cards .card .t { font-size: 20px; }
+#cards .card .lvpips { margin-top: auto; padding-top: 4px; }
 #cards .card.new { --rc: var(--gold); }
 #cards .card.new .tag { background: var(--gold); }
 #cards .card.stat { --rc: var(--indigo-lt); }
 #cards .card.up { --rc: var(--coral); }
 #cards .card.up .tag { background: var(--coral); }
 #cards.banish .card { --rc: var(--coral-dk); filter: saturate(.6); }
-.lv-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.lv-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+body.touch #cards .key { display: none; }
 
-/* Chest reward */
-#chestSlot { --cut: 26px; --lift: 8px; --back: var(--rc); display: grid; place-items: center; width: 168px; height: 168px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); }
+#chestSlot { --cut: 26px; --lift: 8px; --back: var(--rc); display: grid; place-items: center; width: 168px; height: 168px; flex: none; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); }
 #chestSlot.done { animation: slotDone .35s var(--ease); }
-#chestCard { --cut: 18px; --lift: 8px; --back: var(--rc); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 28px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); text-align: center; animation: cardIn .3s var(--ease) both; max-width: 100%; }
+#chestCard { --cut: 18px; --lift: 8px; --back: var(--rc); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk); display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: min(300px, 100%); max-width: min(420px, 100%); padding: 18px 28px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); text-align: center; animation: cardIn .3s var(--ease) both; }
 #chestRarity { padding: 0 16px; background: var(--ink); color: var(--rc); font: 15px/24px var(--ff); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 #chestName { font: 26px/30px var(--ff); }
 #chestDesc { color: var(--text-2); }
-
-/* Results */
-.over-head { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 16px 12px; position: relative; z-index: 1; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); border-bottom: 3px solid var(--ink); background: linear-gradient(158deg, var(--indigo-hi) 0 26%, transparent 26%), var(--indigo); }
-#overTitle { font: 38px/44px var(--ff); color: var(--coral-hi); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
-#overTitle.win { color: var(--gold); }
-#overTitle.abandon { color: var(--text-2); }
-.ribbon { padding: 0 20px; margin-bottom: 4px; background: var(--gold); color: var(--ink); font: 15px/26px var(--ff); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); animation: pulse 1.2s ease-in-out infinite; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 14px; margin-bottom: 4px; }
-.tiles > div { --cut: 9px; --lift: 4px; --c: var(--ink-dk); --hi: var(--ink-lt); --lo: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; margin-bottom: 4px; min-width: 0; text-align: center; }
-.tiles span { font: 13px/18px var(--ff-sm); color: var(--text-3); text-align: center; }
-.tiles b { font: 20px/24px var(--ff-num); font-weight: 400; overflow-wrap: anywhere; }
-.tiles .souls b { color: var(--gold); }
-#overDmg, .cause-src { display: flex; flex-direction: column; gap: 8px; }
-.bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 4px 14px; overflow: hidden; background: var(--ink-dk); isolation: isolate; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
-.bar i { position: absolute; inset: 0; z-index: -1; transform-origin: left; background: linear-gradient(180deg, var(--indigo-hi) 0 45%, var(--indigo) 45%); }
-.bar span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font: 15px/20px var(--ff); }
-.bar b { font: 15px/20px var(--ff-num); font-weight: 400; white-space: nowrap; }
-#overItems { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px; }
-.over-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; width: 100%; }
-.over-actions .primary { flex: 1 1 100%; }
-.over-actions .btn:not(.primary) { flex: 1 1 140px; }
-.sheet > footer.over-foot { flex-direction: column; align-items: stretch; }
-
-/* Results: cause of death, danger timeline, highlights, hint */
-.cause { --cut: 14px; --lift: 5px; --c: var(--coral-dk); --hi: var(--coral); --lo: color-mix(in srgb, var(--coral) 55%, var(--ink)); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: center; position: relative; isolation: isolate; padding: 14px 16px; margin: 0 4px 22px; }
-.cause::before { content: ''; position: absolute; z-index: -1; inset: -3px -3px -8px; background: var(--ink); clip-path: var(--shape-out); }
-.cause::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(158deg, var(--hi) 0 22%, transparent 22%), linear-gradient(336deg, var(--lo) 0 20%, transparent 20%), var(--c); clip-path: var(--shape); }
-.cause-main { display: flex; align-items: center; gap: 14px; min-width: 0; color: var(--ink); }
-.cause-main img, .cause-main svg { flex: none; width: 76px; height: 76px; object-fit: contain; background: var(--ink); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); padding: 4px; }
-.cause-main h4 { font: 14px/20px var(--ff-sm); opacity: .85; margin-bottom: 2px; }
-.cause-main b { display: block; font: 26px/30px var(--ff); font-weight: 400; }
-.cause-main p { font: 14px/20px var(--ff-sm); }
-.cause .bar { background: var(--ink); color: var(--text); }
-.chart { --cut: 10px; --lift: 4px; position: relative; isolation: isolate; margin: 0 4px 8px; height: 112px; background: var(--ink-dk); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-.chart svg { display: block; width: 100%; height: 100%; }
-.chart .area { fill: var(--indigo); }
-.chart .line { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.chart .floor { stroke: var(--indigo-hi); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.chart .boss { fill: var(--coral); }
-.chart .call { fill: var(--coral); stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.chart .end { fill: var(--text); }
-.call-text { margin: 8px 4px 0; color: var(--text-2); }
-.hint { margin: 22px 4px 0; padding: 12px 16px; background: var(--ink-dk); border-left: 5px solid var(--gold); color: var(--text); font: 15px/22px var(--ff-sm); }
+#chestBtn { min-width: 200px; }
 
 @media (max-width: 640px) {
-  #cards .card { flex-basis: 100%; max-width: none; min-height: 0; display: grid; grid-template-columns: 68px 1fr; grid-template-rows: auto auto auto; gap: 4px 14px; padding: 12px; }
-  #cards .card .ic { grid-row: 1 / 4; }
-  #cards .card .tag { grid-column: 2; }
-  .cause { grid-template-columns: 1fr; }
-  #overTitle { font-size: 30px; line-height: 36px; }
+  #cards { flex-direction: column; align-items: center; gap: 6px; }
+  #cards .card { flex: none; width: calc(100% - 2 * var(--edge)); max-width: 420px; min-height: 0; display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 3px 14px; align-content: center; padding: 12px; }
+  #cards .card .ic { grid-row: 1 / span 4; width: 60px; height: 60px; align-self: center; }
+  #cards .card > .tag, #cards .card > .t, #cards .card > .d, #cards .card > .lvpips { grid-column: 2; }
+  .burst { font-size: 32px; line-height: 38px; }
 }
-@media (max-height: 520px) {
-  #cards .card { min-height: 0; padding: 12px; }
-  #chestSlot { width: 120px; height: 120px; }
-  .sheet > header { min-height: 44px; }
-  .sheet > header h2 { font-size: 20px; line-height: 24px; }
-  .sheet > .body { padding: 10px 14px; }
-  .sheet > footer { padding: 8px 12px 14px; gap: 8px; }
-  .over-head { flex-direction: row; justify-content: center; gap: 12px; padding: 12px 16px 8px; }
-  #overTitle { font-size: 26px; line-height: 30px; }
-  .over-actions { flex-wrap: nowrap; gap: 8px; }
-  .over-actions .primary { flex: 2 1 0; }
-  .over-actions .btn:not(.primary) { flex: 1 1 0; }
-  .over-actions .btn { min-height: 44px; }
+@media (max-height: 520px) and (min-width: 641px) {
+  #levelup .sheet.bare { gap: 8px; }
+  #levelup .burst { font-size: 26px; line-height: 30px; }
+  .lv-sub { display: none; }
+  #cards { gap: 14px; }
+  #cards .card { min-height: 0; padding: 10px 12px; gap: 4px; margin-block: var(--edge) calc(var(--edge) + 6px); --lift: 5px; }
+  #cards .card .ic { width: 44px; height: 44px; }
+  #cards .card .ic svg { width: 32px; height: 32px; }
+  #cards .card .t { font-size: 17px; line-height: 20px; }
+  #cards .card .d { font-size: 13px; line-height: 17px; }
+  #chest .sheet.bare { gap: 8px; }
+  #chestSlot { width: 104px; height: 104px; }
+  #chestCard { padding: 10px 20px; gap: 4px; }
+}
+/* Short phones: all three cards and both buttons should fit without scrolling. */
+@media (max-width: 640px) and (max-height: 700px) {
+  #levelup .sheet.bare { gap: 8px; }
+  #levelup .burst { font-size: 26px; line-height: 30px; }
+  .lv-sub { display: none; }
+  #cards { gap: 2px; }
+  #cards .card { --lift: 4px; grid-template-columns: 42px minmax(0, 1fr); gap: 1px 10px; padding: 8px 10px; margin-block: var(--edge) calc(var(--edge) + 4px); }
+  #cards .card .ic { width: 42px; height: 42px; }
+  #cards .card .ic svg { width: 30px; height: 30px; }
+  #cards .card .t { font-size: 16px; line-height: 20px; }
+  #cards .card .d { font-size: 13px; line-height: 16px; }
+  #cards .card .tag { font-size: 12px; line-height: 18px; }
+  #cards .card .lvpips u { height: 6px; }
 }

@@ -35,7 +35,7 @@ import { anyOpen, armBack, closeAll, closeScreen, initScreens, isOpen, onStackCh
 import { initSettingsUi } from './settingsui.js';
 import { DEBUG, qualityPreset } from './settings.js';
 import { hideTitle, initTitle, showTitle } from './title.js';
-import { wipe } from './transition.js';
+import { transit } from './transition/index.js';
 import { initTutorial } from './tutorial.js';
 import { resetState, S, U } from './state.js';
 import { createWaves } from './waves.js';
@@ -104,7 +104,8 @@ const debug = DEBUG
 let phase = 'title';
 const isPlaying = () => phase === 'play' && !S.dead;
 
-for (const id of ['altar', 'codex', 'settings', 'credits']) registerScreen(id);
+for (const id of ['altar', 'codex']) registerScreen(id, { transition: 'crystals' });
+for (const id of ['settings', 'credits']) registerScreen(id);
 for (const id of ['levelup', 'chest', 'over']) registerScreen(id, { closable: false });
 initScreens();
 const countdown = createCountdown($('countdown'), () => { S.paused = anyOpen(); });
@@ -118,7 +119,7 @@ onStackChange(stack => {
   else if (leftPause) { S.paused = true; countdown.start(); }
 });
 initPause({ isPlaying, onAbandon: () => { closeAll(); endRun('abandon'); } });
-initTitle(() => wipe(startRun));
+initTitle(() => transit('iris', startRun));
 addEventListener('langchange', () => { refreshHudText(S); renderInventory(S); });
 
 function reset() {
@@ -143,7 +144,7 @@ function endRun(outcome) {
   const souls = soulsFor(S);
   bankSouls(souls);
   refreshSouls();
-  showResults(S, outcome, souls);
+  transit('shatter', () => showResults(S, outcome, souls), { tone: outcome });
 }
 
 function trackRegion() {
@@ -246,10 +247,17 @@ function startRun() {
   begin();
 }
 
-$('retryBtn').onclick = () => wipe(startRun);
-$('continueBtn').onclick = () => { closeScreen('over'); S.endless = true; S.won = false; begin(); };
-$('menuBtn').onclick = () => wipe(toTitle);
-$('overAltarBtn').onclick = () => wipe(() => { toTitle(); openAltar(); });
+function continueEndless() {
+  closeScreen('over', true);
+  S.endless = true;
+  S.won = false;
+  begin();
+}
+
+$('retryBtn').onclick = () => transit('slash', startRun);
+$('continueBtn').onclick = () => transit('slash', continueEndless);
+$('menuBtn').onclick = () => transit('jaws', toTitle);
+$('overAltarBtn').onclick = () => transit('crystals', () => { toTitle(); openAltar(); });
 
 toTitle();
 warmFx(view.renderer);

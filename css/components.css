@@ -23,13 +23,14 @@
   font: 17px/22px var(--ff); letter-spacing: .3px; text-align: center; border: 0; cursor: pointer;
   transition: transform .08s var(--ease);
 }
-.btn:hover { filter: brightness(1.12); }
+@media (hover: hover) { .btn:not(:disabled):hover { filter: brightness(1.12); } }
 .btn:active { transform: translateY(4px); --lift: 2px; margin-bottom: calc(var(--edge) + 6px); }
 .btn:disabled { filter: saturate(.25) brightness(.7); cursor: default; transform: none; --lift: 6px; }
 .btn.gold { --c: var(--gold); --hi: var(--gold-hi); --lo: var(--gold-dk); --fg: var(--ink); }
 .btn.gold svg.i { filter: brightness(0) opacity(.85); }
 .btn.bright { --c: var(--indigo-hi); --hi: var(--indigo-lt); --lo: var(--indigo); --fg: var(--text); }
 .btn.coral { --c: var(--coral); --hi: var(--coral-hi); --lo: #E8503C; --fg: var(--ink); }
+.btn.coral svg.i { filter: brightness(0) opacity(.85); }
 .btn.danger { --fg: var(--coral-hi); }
 .btn.sm { min-height: 44px; padding: 0 14px; font-size: 15px; --cut: 8px; }
 .btn.lg { min-height: 60px; padding: 0 26px; font-size: 20px; }
@@ -60,56 +61,13 @@ button.chip:hover { filter: brightness(1.15); }
 .tabs button { --cut: 7px; --lift: 4px; --c: var(--ink-lt); --hi: var(--indigo-dk); --lo: var(--ink-dk); flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0 0 var(--lift); padding: 0 8px; border: 0; cursor: pointer; font: 15px/20px var(--ff); color: var(--text-2); }
 .tabs button.on { --c: var(--gold); --hi: var(--gold-hi); --lo: var(--gold-dk); color: var(--ink); }
 
-/* Modal sheet: header bar, scrolling body, footer bar */
-.modal {
-  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
-  padding: calc(18px + var(--safe-t)) calc(18px + var(--safe-r)) calc(30px + var(--safe-b)) calc(18px + var(--safe-l));
-  background: var(--backdrop);
-}
-.modal.stacked { background: rgba(14, 10, 66, .5); }
-.modal:not(.hidden) { animation: fadeIn .16s ease-out; }
-.modal:not(.hidden) > .sheet { animation: sheetIn .22s var(--ease); }
-.sheet {
-  --cut: 18px; --lift: 8px; --c: var(--ink-lt); --hi: #231C80; --lo: var(--ink);
-  display: flex; flex-direction: column; width: min(500px, calc(100% - 8px)); max-height: calc(100% - 8px); margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift));
-}
-.sheet.wide { width: min(900px, calc(100% - 8px)); }
-.sheet.narrow { width: min(380px, calc(100% - 8px)); }
-.sheet.bare { width: min(780px, 100%); max-height: none; margin: 0; align-items: center; gap: 16px; }
-.sheet.bare::before, .sheet.bare::after { display: none; }
-.sheet.center { justify-content: center; }
-.sheet > header, .sheet > footer { flex: none; }
-.sheet > header {
-  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 10px 6px 20px; position: relative; z-index: 1;
-  background: linear-gradient(158deg, var(--indigo-hi) 0 30%, transparent 30%), var(--indigo);
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
-  border-bottom: 3px solid var(--ink);
-}
-.sheet > header h2 { flex: 1; min-width: 0; font: 24px/28px var(--ff); overflow-wrap: anywhere; }
-.sheet > .body { padding: 18px 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--indigo-hi) transparent; }
-.sheet > footer {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 14px 18px 20px; background: var(--ink-dk);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%); border-top: 3px solid var(--ink);
-}
-.sheet > footer.split > .btn { flex: 1; }
-.sheet h3 { margin: 26px 0 10px; font: 15px/20px var(--ff); color: var(--gold); letter-spacing: .5px; }
-.sheet h3:first-child { margin-top: 0; }
-.sheet .sub { margin: 0 0 16px; color: var(--text-2); }
-.x { --cut: 7px; --lift: 4px; --c: var(--ink-lt); --hi: var(--indigo-dk); --lo: var(--ink-dk); display: grid; place-items: center; width: 44px; height: 44px; margin: 4px 4px 8px; padding: 0; border: 0; cursor: pointer; }
-.x:hover { --c: var(--coral); --hi: var(--coral-hi); --lo: #E8503C; color: var(--ink); }
-.stack { display: flex; flex-direction: column; gap: 14px; }
-.row-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-.field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-.field > label { font: 15px/20px var(--ff); color: var(--gold); }
-ul.plain { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: var(--text-2); }
-
 /* Card: level-up, start weapon, altar. --rc is the rarity or state frame color. */
 .card {
   --cut: 14px; --lift: 8px; --back: var(--rc, var(--ink)); --c: var(--ink-lt); --hi: #2B2494; --lo: var(--ink-dk);
   display: flex; flex-direction: column; gap: 8px; padding: 16px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift) + 4px);
   text-align: left; border: 0; cursor: pointer; transition: transform .1s var(--ease);
 }
-.card:hover { filter: brightness(1.15); transform: translateY(-3px); }
+@media (hover: hover) { .card:not(:disabled):hover { filter: brightness(1.15); transform: translateY(-3px); } }
 .card:active { transform: translateY(3px); }
 .card:disabled { cursor: default; transform: none; filter: none; }
 .card .ic { display: grid; place-items: center; width: 60px; height: 60px; background: var(--ink-dk); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
@@ -127,4 +85,10 @@ ul.plain { margin: 0; padding: 0; list-style: none; display: flex; flex-directio
 .meter.coral { --mc: var(--coral); --mh: var(--coral-hi); }
 .meter-wrap, .hpbar, .boot-bar { filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)); }
 
+.lvpips { display: flex; gap: 5px; }
+.lvpips u { width: 16px; height: 9px; background: var(--indigo); text-decoration: none; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+.lvpips u.on { background: var(--gold); }
+.lvpips u.next { background: var(--text); animation: blink .8s ease-in-out infinite alternate; }
+
 @keyframes pulse { 50% { transform: scale(1.25); } }
+@keyframes blink { from { opacity: .35; } }

@@ -50,6 +50,7 @@ export default {
   },
   hud: { lv: 'LV {n}', combo: 'COMBO', kills: 'Defeated' },
   levelup: {
+    sub: 'Pick one',
     title: 'Level up!', reroll: 'Reroll ({n})', banish: 'Banish ({n})', banishCancel: 'Cancel banish',
     banishHint: 'Pick a card to remove from this run for good', tagNew: 'NEW', tagStat: 'STAT', tagLv: 'LV {n}',
   },
@@ -62,7 +63,8 @@ export default {
     hint: { boss: 'The Goblin King slams after a red ring. Leave the circle as soon as it appears.', ghost: 'Ghost wisps fly straight. Keep moving sideways.', orc: 'Orcs and trolls charge after a red ring. Step aside when it appears.', troll: 'Orcs and trolls charge after a red ring. Step aside when it appears.', golem: 'Golems slam after a red ring. Step out of it.', dullahan: 'Dullahans throw their heads and charge. Keep your distance.', spores: 'Mushrooms leave poison clouds when they die. Do not stand in them.', default: 'Level up your weapons and keep moving. Healing items help in long runs.' },
   },
   altar: {
-    max: 'MAX',
+    max: 'MAX', buy: 'Upgrade', short: 'Not enough',
+    hint: 'Spend soul shards on permanent upgrades. You earn shards every run.',
     hp: { name: 'Sturdy Ribs', desc: 'Starting HP +{v}' },
     might: { name: 'Skull Power', desc: 'Damage +{v}%' },
     speed: { name: 'Nimble Ankles', desc: 'Move speed +{v}%' },

@@ -50,6 +50,7 @@ export default {
   },
   hud: { lv: 'TP {n}', combo: 'KOMBO', kills: 'Ditewaskan' },
   levelup: {
+    sub: 'Pilih satu',
     title: 'Naik tahap!', reroll: 'Cabut semula ({n})', banish: 'Buang ({n})', banishCancel: 'Batal buang',
     banishHint: 'Pilih kad untuk dibuang terus dari pusingan ini', tagNew: 'BAHARU', tagStat: 'STAT', tagLv: 'TP {n}',
   },
@@ -62,7 +63,8 @@ export default {
     hint: { boss: 'Raja Goblin menghentam selepas bulatan merah. Keluar dari bulatan sebaik ia muncul.', ghost: 'Api hantu terbang lurus. Terus bergerak ke tepi.', orc: 'Orc dan troll menyerbu selepas bulatan merah. Elak ke tepi apabila ia muncul.', troll: 'Orc dan troll menyerbu selepas bulatan merah. Elak ke tepi apabila ia muncul.', golem: 'Golem menghentam selepas bulatan merah. Keluar dari bulatan.', dullahan: 'Dullahan melempar kepala dan menyerbu. Jaga jarak.', spores: 'Cendawan meninggalkan awan racun apabila mati. Jangan berdiri di dalamnya.', default: 'Naikkan tahap senjata dan terus bergerak. Item penyembuh membantu dalam larian panjang.' },
   },
   altar: {
-    max: 'MAKS',
+    max: 'MAKS', buy: 'Naik taraf', short: 'Tak cukup',
+    hint: 'Gunakan serpihan jiwa untuk naik taraf kekal. Anda dapat serpihan setiap pusingan.',
     hp: { name: 'Rusuk Teguh', desc: 'HP permulaan +{v}' },
     might: { name: 'Kuasa Tengkorak', desc: 'Kerosakan +{v}%' },
     speed: { name: 'Buku Lali Tangkas', desc: 'Kelajuan gerak +{v}%' },

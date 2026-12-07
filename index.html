@@ -28,10 +28,15 @@
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/title.css">
 <link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/touch.css">
 <link rel="stylesheet" href="css/menus.css">
 <link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/results.css">
 <link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/transitions.css">
 </head>
 <body>
 <div id="app">
@@ -48,6 +53,7 @@
       </div>
       <div class="hud-tc">
         <span id="timer">0:00</span>
+        <div id="goal" aria-hidden="true"><div class="meter gold"><div id="goalFill" class="fill"></div></div><span data-icon="crown"></span></div>
         <span class="kills"><span data-icon="skull"></span><b id="killCount">0</b></span>
       </div>
       <button id="pauseBtn" class="icon-btn" type="button" data-i18n-aria="ui.pause"><span data-icon="pause" data-size="2"></span></button>
@@ -67,44 +73,57 @@
 <div id="joy"><div id="knob"></div></div>
 
 <section id="title" class="hidden">
+  <header class="title-top">
+    <button id="langChip" class="chip" type="button"><span data-icon="globe"></span><span id="langName"></span></button>
+    <span class="chip soft"><span data-icon="soul"></span><b id="souls">0</b></span>
+  </header>
   <div class="title-main">
-    <h1 class="wordmark"><span>SKULL</span><span>BONK</span></h1>
-    <p class="tagline" data-i18n="ui.tagline"></p>
+    <div class="title-brand">
+      <h1 class="wordmark"><span>SKULL</span><span>BONK</span></h1>
+      <p class="tagline" data-i18n="ui.tagline"></p>
+    </div>
     <nav class="menu">
-      <button id="playBtn" data-autofocus class="btn gold lg" type="button"><span data-icon="play" data-size="2"></span><span class="grow" data-i18n="ui.play"></span></button>
-      <button id="altarBtn" class="btn bright lg" type="button"><span data-icon="soul" data-size="2"></span><span class="grow" data-i18n="ui.altar"></span><b id="souls" class="count">0</b><i id="altarDot" class="dot hidden"></i></button>
-      <button id="codexBtn" class="btn lg" type="button"><span data-icon="book" data-size="2"></span><span class="grow" data-i18n="ui.codex"></span><b id="codexMini" class="count"></b></button>
-      <button id="titleSettings" class="btn lg" type="button"><span data-icon="gear" data-size="2"></span><span class="grow" data-i18n="ui.settings"></span></button>
+      <button id="playBtn" data-autofocus class="btn gold" type="button"><span data-icon="play" data-size="2"></span><span data-i18n="ui.play"></span></button>
+      <div class="menu-tiles">
+        <button id="altarBtn" class="btn bright" type="button"><span data-icon="soul" data-size="2"></span><span data-i18n="ui.altar"></span><i id="altarDot" class="dot hidden"></i></button>
+        <button id="codexBtn" class="btn" type="button"><span data-icon="book" data-size="2"></span><span data-i18n="ui.codex"></span><b id="codexMini" class="count"></b></button>
+        <button id="titleSettings" class="btn" type="button"><span data-icon="gear" data-size="2"></span><span data-i18n="ui.settings"></span></button>
+      </div>
+      <div id="bestChip" class="panel record"><span data-icon="trophy" data-size="2"></span><span id="bestText" class="t"></span></div>
     </nav>
-    <div id="bestChip" class="panel record"><span data-icon="trophy" data-size="2"></span><span id="bestText" class="t"></span></div>
   </div>
   <div class="title-foot">
-    <button id="langChip" class="chip" type="button"><span data-icon="globe"></span><span id="langName"></span></button>
+    <div class="hints title-keys"><span><i class="keycap">WASD</i><span data-i18n="tutorial.move"></span></span><span><i class="keycap">SPACE</i><span data-i18n="tutorial.jump"></span></span><span><i class="keycap">ESC</i><span data-i18n="tutorial.pause"></span></span></div>
     <span class="ver" data-i18n="ui.version"></span>
   </div>
 </section>
 
 <div id="altar" class="modal hidden" role="dialog" aria-modal="true">
   <div class="sheet wide">
-    <header><h2 data-i18n="ui.altar"></h2><span class="chip soft"><span data-icon="soul"></span><b id="altarSouls">0</b></span><button class="x" type="button" data-close data-i18n-aria="ui.close"><span data-icon="close"></span></button></header>
-    <div class="body"><div id="altarList"></div></div>
+    <header><span data-icon="soul" data-size="2"></span><h2 data-i18n="ui.altar"></h2><span class="chip soft"><span data-icon="soul"></span><b id="altarSouls">0</b></span><button class="x" type="button" data-close data-i18n-aria="ui.close"><span data-icon="close"></span></button></header>
+    <div class="body"><p class="sub" data-i18n="altar.hint"></p><div id="altarList"></div></div>
   </div>
 </div>
 
 <div id="codex" class="modal hidden" role="dialog" aria-modal="true">
   <div class="sheet wide">
-    <header><h2 data-i18n="ui.codex"></h2><span id="codexCount" class="chip soft"></span><button class="x" type="button" data-close data-i18n-aria="ui.close"><span data-icon="close"></span></button></header>
+    <header><span data-icon="book" data-size="2"></span><h2 data-i18n="ui.codex"></h2><span id="codexCount" class="chip soft"></span><button class="x" type="button" data-close data-i18n-aria="ui.close"><span data-icon="close"></span></button></header>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="monsters"><span data-i18n="codex.monsters"></span><b class="n"></b></button>
+      <button type="button" role="tab" data-tab="weapons"><span data-i18n="codex.weapons"></span><b class="n"></b></button>
+      <button type="button" role="tab" data-tab="items"><span data-i18n="codex.items"></span><b class="n"></b></button>
+    </div>
     <div class="body">
-      <h3 data-i18n="codex.monsters"></h3><div id="codexMonsters" class="cxgrid"></div>
-      <h3 data-i18n="codex.weapons"></h3><div id="codexWeapons" class="cxgrid"></div>
-      <h3 data-i18n="codex.items"></h3><div id="codexItems" class="cxgrid"></div>
+      <div data-panel="monsters"><div id="codexMonsters" class="cxgrid"></div></div>
+      <div data-panel="weapons"><div id="codexWeapons" class="cxgrid"></div></div>
+      <div data-panel="items"><div id="codexItems" class="cxgrid"></div></div>
     </div>
   </div>
 </div>
 
 <div id="settings" class="modal hidden" role="dialog" aria-modal="true">
   <div class="sheet">
-    <header><h2 data-i18n="settings.title"></h2><button class="x" type="button" data-close data-i18n-aria="ui.close"><span data-icon="close"></span></button></header>
+    <header><span data-icon="gear" data-size="2"></span><h2 data-i18n="settings.title"></h2><button class="x" type="button" data-close data-i18n-aria="ui.close"><span data-icon="close"></span></button></header>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="game" data-i18n="menu.tabGame"></button>
       <button type="button" role="tab" data-tab="video" data-i18n="menu.tabVideo"></button>
@@ -170,10 +189,12 @@
     <div class="body">
       <div id="pauseStats" class="snap"></div>
       <div id="pauseLoadout" class="loadout"></div>
-      <div class="stack menu-stack">
+      <div class="pause-actions">
         <button id="resumeBtn" data-autofocus class="btn gold lg block" type="button"><span data-icon="play"></span><span data-i18n="ui.resume"></span></button>
-        <button id="pauseSettings" class="btn block" type="button"><span data-icon="gear"></span><span data-i18n="ui.settings"></span></button>
-        <button id="pauseHow" class="btn block" type="button"><span data-icon="book"></span><span data-i18n="ui.howToPlay"></span></button>
+        <div class="pause-row">
+          <button id="pauseSettings" class="btn" type="button"><span data-icon="gear"></span><span data-i18n="ui.settings"></span></button>
+          <button id="pauseHow" class="btn" type="button"><span data-icon="book"></span><span data-i18n="ui.howToPlay"></span></button>
+        </div>
         <button id="abandonBtn" class="btn danger block" type="button"><span data-icon="back"></span><span data-i18n="menu.quit"></span></button>
       </div>
     </div>
@@ -191,7 +212,7 @@
 
 <div id="levelup" class="modal hidden" role="dialog" aria-modal="true">
   <div class="sheet bare">
-    <h2 class="burst" data-i18n="levelup.title"></h2>
+    <div class="lv-head"><h2 class="burst" data-i18n="levelup.title"></h2><p class="lv-sub" data-i18n="levelup.sub"></p></div>
     <p id="banishHint" class="hintline hidden" data-i18n="levelup.banishHint"></p>
     <div id="cards"></div>
     <div class="lv-actions"><button id="rerollBtn" class="btn sm" type="button"></button><button id="banishBtn" class="btn sm" type="button"></button></div>
