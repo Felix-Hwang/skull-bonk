@@ -180,7 +180,6 @@ function update(dt) {
 function sync(gameDt, realDt) {
   const animDt = S.paused ? 0 : gameDt, time = worldTime;
   w.player.sync(animDt, S, time * 1000, groundAt);
-  w.enemies.sync(S.t, S);
   w.boss.sync(animDt, S);
   w.shots.sync(time);
   w.pickups.sync(time);
@@ -189,6 +188,8 @@ function sync(gameDt, realDt) {
   w.weapons.sync(animDt, time);
   tickWater(time);
   followCamera(view.camera, S, input.camYaw, input.zoom, realDt, groundAt);
+  // After the camera: off-screen enemies are culled against this frame's view.
+  w.enemies.sync(S.t, S, view.camera);
 }
 
 let last = performance.now();

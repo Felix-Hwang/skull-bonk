@@ -11,7 +11,7 @@ export function initDmgNums(container) {
     el.className = 'dmg';
     el.style.display = 'none';
     container.appendChild(el);
-    pool.push({ el, t: 0, x: 0, y: 0, z: 0, vx: 0, v: 0, kind: 'n', ox: 0, oz: 0, age: 0, shownOpacity: 1 });
+    pool.push({ el, t: 0, x: 0, y: 0, z: 0, vx: 0, v: 0, kind: 'n', ox: 0, oz: 0, age: 0, shownOpacity: 1, pending: null, anim: null });
   }
 }
 
@@ -36,33 +36,37 @@ function sizeClass(kind, v) {
   return kind === 'hurt' || kind === 'boss' || v >= 60 ? 's16' : '';
 }
 
-function show(d, kind, frames) {
-  const v = Math.round(d.v);
+// Runs once per frame however many hits merged into the number.
+function show(d) {
+  const v = Math.round(d.v), { kind } = d;
   const text = kind === 'crit' ? v + '!' : kind === 'heal' ? '+' + v : String(v);
   if (d.el.textContent !== text) d.el.textContent = text;
   d.el.className = `dmg k-${kind} ${sizeClass(kind, v)}`;
   d.el.style.display = 'block';
   d.el.style.opacity = 1;
   d.shownOpacity = 1;
-  d.el.getAnimations().forEach(a => a.cancel());
-  d.el.animate(frames, { duration: 200, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  // Not getAnimations(): it forces a style recalculation on every call.
+  d.anim?.cancel();
+  d.anim = d.el.animate(d.pending, { duration: 200, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  d.pending = null;
 }
 
 // kind: 'n' normal, 'crit', 'boss', 'heal', 'hurt'
 export function dmgNum(x, y, z, value, kind = 'n', force = false) {
   if (!pool.length) return;
   const merged = findMergeable(x, z, kind);
-  if (merged) { merged.v += value; merged.t = LIFE; show(merged, kind, BUMP); return; }
+  if (merged) { merged.v += value; merged.t = LIFE; merged.pending = BUMP; return; }
   if (!force && kind !== 'crit') { if (budget <= 0) return; budget--; }
   const d = pool[next++ % POOL];
-  Object.assign(d, { t: LIFE, age: 0, x, y, z, ox: x, oz: z, vx: (Math.random() - 0.5) * (kind === 'crit' ? 3 : 1.2), v: value, kind });
-  show(d, kind, kind === 'crit' ? CRIT_POP : POP);
+  Object.assign(d, { t: LIFE, age: 0, x, y, z, ox: x, oz: z, vx: (Math.random() - 0.5) * (kind === 'crit' ? 3 : 1.2), v: value, kind,
+    pending: kind === 'crit' ? CRIT_POP : POP });
 }
 
 const tmp = new THREE.Vector3();
 export function updateDmgNums(dt, camera, w, h) {
   for (const d of pool) {
     if (d.t <= 0) continue;
+    if (d.pending) show(d);
     d.t -= dt; d.age += dt; d.y += dt * RISE * Math.max(0, d.t / LIFE); d.x += d.vx * dt;
     tmp.set(d.x, d.y, d.z).project(camera);
     if (d.t <= 0 || tmp.z > 1) { d.el.style.display = 'none'; d.t = 0; continue; }
