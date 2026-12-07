@@ -38,6 +38,7 @@ export default {
   settings: {
     title: 'Tetapan', lang: 'Bahasa', quality: 'Grafik', low: 'Rendah', mid: 'Sederhana', high: 'Tinggi', auto: 'Auto',
     shake: 'Gegaran skrin', off: 'Tutup',
+    flash: 'Kilatan', flashNormal: 'Biasa', flashLow: 'Kurang',
     resetTitle: 'Set semula semua kemajuan?', resetDesc: 'Serpihan roh, peningkatan altar, koleksi dan rekod terbaik akan dipadam. Tindakan ini tidak boleh dibatalkan.',
   },
   credits: {

@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 import { findClip } from './anim.js';
 import { fx } from './fx/index.js';
-import { bossArrive, bossSlam } from './fx/presets.js';
+import { settings } from './settings.js';
+import { bossArrive, bossSlam } from './fx/eventfx.js';
 
 const SCALE = 0.8, FINAL_SCALE = 1.12;
 const ROAR_TIME = 1.6, ATTACK_TIME = 1.15, SLAM_AT = 0.58, DEATH_LINGER = 2.6, SLAM_R = 3.8, SUMMON_EVERY = 8;
 const FLASH = new THREE.Color(0xffffff), RAGE = new THREE.Color(0xff2a10);
 const RECOVER_TIME = 0.7, HIT_WEIGHT = 0.6, HIT_EVERY = 1.1;
+// Rapid hits must not strobe a model this large (photosensitivity).
+const FLASH_TIME = 0.08, FLASH_EVERY = 0.4;
 
 function bossMaterials(root) {
   const mats = new Set();
@@ -27,7 +30,7 @@ export function createBoss(gltf, scene) {
     actions[name] = a;
   }
   const mats = bossMaterials(root);
-  let current = null, hitW = 0, hitCool = 0;
+  let current = null, hitW = 0, hitCool = 0, flashCool = 0;
 
   const B = { on: false, x: 0, z: 0, y: 0, hp: 0, max: 0, n: 0, flash: 0, state: 'gone', t: 0, slammed: false,
     final: false, slams: 0, summonT: 0, onSummon: null };
@@ -74,7 +77,7 @@ export function createBoss(gltf, scene) {
   B.damage = dmg => {
     if (!B.on) return;
     B.hp -= dmg;
-    B.flash = 0.08;
+    if (flashCool <= 0) { B.flash = FLASH_TIME; flashCool = FLASH_EVERY; }
     flinch();
   };
 
@@ -114,6 +117,7 @@ export function createBoss(gltf, scene) {
     if (d < 1.8 * reach && Math.abs(B.y - S.y) < 3) hurtPlayer(10, B.x, B.z);
     B.y = groundAt(B.x, B.z);
     B.flash = Math.max(0, B.flash - dt);
+    flashCool -= dt;
   };
 
   B.sync = (dt, S) => {
@@ -121,7 +125,7 @@ export function createBoss(gltf, scene) {
     root.position.set(B.x, B.y, B.z);
     if (B.state !== 'dying') root.rotation.y = Math.atan2(S.x - B.x, S.z - B.z);
     for (const { m, emissive, intensity } of mats) {
-      if (B.flash > 0) { m.emissive.copy(FLASH); m.emissiveIntensity = 0.6; }
+      if (B.flash > 0) { m.emissive.copy(FLASH); m.emissiveIntensity = settings.calm ? 0.12 : 0.35; }
       else if (B.final) { m.emissive.copy(RAGE); m.emissiveIntensity = 0.25 + 0.1 * Math.sin(S.t * 6); }
       else { m.emissive.copy(emissive); m.emissiveIntensity = intensity; }
     }

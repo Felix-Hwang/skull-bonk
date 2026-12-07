@@ -13,6 +13,7 @@ function markSettings() {
   const mark = (attr, val) => document.querySelectorAll(`#settings [data-${attr}]`)
     .forEach(b => b.classList.toggle('on', b.dataset[attr] === String(val)));
   mark('shake', settings.shake);
+  mark('calm', Number(settings.calm));
   mark('quality', qualityId());
   mark('lang', settings.lang);
 }
@@ -35,6 +36,7 @@ export function initSettingsUi(autoQuality) {
   $('langSeg').innerHTML = LANGS.map(l => `<button type="button" data-lang="${l.id}">${l.label}</button>`).join('');
   const on = (sel, fn) => document.querySelectorAll(sel).forEach(b => { b.onclick = () => { fn(b); saveSettings(); markSettings(); }; });
   on('#settings [data-shake]', b => { settings.shake = +b.dataset.shake; });
+  on('#settings [data-calm]', b => { settings.calm = b.dataset.calm === '1'; });
   on('#settings [data-quality]', b => { settings.quality = b.dataset.quality === 'auto' ? null : b.dataset.quality; autoQuality.configure(); });
   on('#settings [data-lang]', b => { settings.lang = b.dataset.lang; setLang(settings.lang); });
   initTabs($('settings'), 'game');

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { TAG_CHALLENGE } from './enemies/index.js';
 import { unlockedTiers } from './enemies/types.js';
+import { shrineUse } from './fx/eventfx.js';
 import { fx } from './fx/index.js';
 import { COLORS } from './fx/presets.js';
 import { fxTexture } from './fx/textures.js';
@@ -44,8 +45,7 @@ export function createEvents(scene, map, enemies, hooks) {
 
   const use = (s, S) => {
     s.used = true;
-    fx.rings.pillar(s.x, s.y, s.z, 1.2, 12, KINDS[s.kind].color, 1.2);
-    fx.rings.ring(s.x, s.y, s.z, 6, KINDS[s.kind].color, 0.6);
+    shrineUse(s.x, s.y, s.z, KINDS[s.kind].color);
     showBanner(t('banner.shrine', { name: t(`shrine.${s.kind}`) }));
     if (s.kind === 'spring') hooks.heal(S.maxHp * 0.5);
     if (s.kind === 'bless') hooks.bless(s);

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { uploadFirst } from '../instancing.js';
+import { addGlowLoad, glowMaterial } from './glow.js';
 
 export const F_TRAIL = 1, F_BURST = 2, F_TWINKLE = 4, F_SMOKE_TRAIL = 8;
 
@@ -11,17 +12,22 @@ varying vec4 vColor;
 void main() {
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = psize * uScale / max(0.1, -mv.z);
+  gl_PointSize = min(psize * uScale / max(0.1, -mv.z), uScale * 0.2);
   vColor = pcolor;
 }`;
 
-const FRAG = `
+const DOT = `
+float dotAlpha() { return 1.0 - smoothstep(0.0, 1.0, length(gl_PointCoord - 0.5) * 2.0); }`;
+const GLOW_FRAG = DOT + `
 varying vec4 vColor;
 void main() {
-  float d = length(gl_PointCoord - 0.5) * 2.0;
-  float a = 1.0 - smoothstep(0.0, 1.0, d);
-  float core = pow(a, 6.0);
-  gl_FragColor = vec4(vColor.rgb * (1.0 + core * 1.5), vColor.a * a);
+  float a = dotAlpha();
+  gl_FragColor = glow(vColor.rgb * (1.0 + pow(a, 6.0) * 0.5), vColor.a * a);
+}`;
+const SMOKE_FRAG = DOT + `
+varying vec4 vColor;
+void main() {
+  gl_FragColor = vec4(vColor.rgb, vColor.a * dotAlpha());
 }`;
 
 // Camera-facing point particles: one draw call per layer (additive glow or alpha smoke).
@@ -29,6 +35,7 @@ export class SpriteLayer {
   constructor(scene, max, additive) {
     this.max = max;
     this.count = 0;
+    this.additive = additive;
     const f = n => new Float32Array(max * n);
     Object.assign(this, {
       px: f(1), py: f(1), pz: f(1), vx: f(1), vy: f(1), vz: f(1),
@@ -44,10 +51,8 @@ export class SpriteLayer {
     geo.setAttribute('pcolor', this.col);
     geo.setAttribute('psize', this.size);
     this.uniforms = { uScale: { value: 500 } };
-    const mat = new THREE.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: FRAG, uniforms: this.uniforms,
-      transparent: true, depthWrite: false,
-      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+    const mat = additive ? glowMaterial(VERT, GLOW_FRAG, this.uniforms) : new THREE.ShaderMaterial({
+      vertexShader: VERT, fragmentShader: SMOKE_FRAG, uniforms: this.uniforms, transparent: true, depthWrite: false,
     });
     this.points = new THREE.Points(geo, mat);
     this.points.frustumCulled = false;
@@ -99,14 +104,17 @@ export class SpriteLayer {
 
   write() {
     const p = this.pos.array, c = this.col.array, s = this.size.array;
+    let load = 0;
     for (let k = 0; k < this.count; k++) {
       const t = 1 - this.life[k] / this.maxLife[k];
       p[k * 3] = this.px[k]; p[k * 3 + 1] = this.py[k]; p[k * 3 + 2] = this.pz[k];
       let a = this.a0[k] * Math.min(1, (1 - t) * 3);
-      if (this.flags[k] & F_TWINKLE) a *= 0.5 + 0.5 * Math.sin(this.life[k] * 40 + k);
+      if (this.flags[k] & F_TWINKLE) a *= 0.8 + 0.2 * Math.sin(this.life[k] * 14 + k);
       c[k * 4] = this.r[k]; c[k * 4 + 1] = this.g[k]; c[k * 4 + 2] = this.b[k]; c[k * 4 + 3] = a;
       s[k] = this.s0[k] + (this.s1[k] - this.s0[k]) * t;
+      load += a * s[k] * s[k];
     }
+    if (this.additive) addGlowLoad(load);
     this.points.geometry.setDrawRange(0, this.count);
     for (const attr of [this.pos, this.col, this.size]) uploadFirst(attr, this.count);
   }

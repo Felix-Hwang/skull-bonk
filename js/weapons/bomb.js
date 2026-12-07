@@ -1,10 +1,11 @@
 import { hitBoss, hitEnemy } from '../combat.js';
-import { bombFuse, bombMarker } from '../fx/areafx.js';
+import { bombCluster, bombFuse, bombMarker } from '../fx/areafx.js';
 import { COLORS, explosion } from '../fx/presets.js';
 import { InstancedModel } from '../instancing.js';
 import { crowdedPoint, eachInRadius, lv } from './targeting.js';
 
 const MAX = 32, FLIGHT = 0.75, COOLDOWN = 2.6;
+const FIRE = [1.8, 0.55, 0.06];
 const RADIUS = [3, 3.5, 4, 4.5, 5], DMG = [30, 38, 46, 56, 70], COUNT = [1, 1, 2, 2, 3];
 
 export const bomb = {
@@ -24,7 +25,8 @@ export const bomb = {
     };
 
     const blow = (b, evo) => {
-      explosion(b.x1, b.y1, b.z1, b.radius, b.child ? COLORS.gold : COLORS.orange);
+      explosion(b.x1, b.y1, b.z1, b.radius, b.child ? COLORS.gold : FIRE);
+      if (b.child) bombCluster(b.x1, b.y1, b.z1, b.radius);
       eachInRadius(enemies, b.x1, b.z1, b.radius, k => hitEnemy(enemies, k, b.dmg, { src: 'bomb', fx: COLORS.orange, knock: 2.5, fromX: b.x1, fromZ: b.z1 }));
       if (boss.on && Math.hypot(boss.x - b.x1, boss.z - b.z1) < b.radius + 1) hitBoss(boss, b.dmg, 'bomb', COLORS.orange);
       if (evo && !b.child) for (let i = 0; i < 3; i++) {

@@ -6,6 +6,7 @@ import { InstancedModel } from '../instancing.js';
 import { lv, nearestTarget } from './targeting.js';
 
 const PMAX = 600, SPEED = 24, LIFE = 1.1;
+const TRAIL = [1, 0.95, 0.8], TRAIL_EVO = [1.3, 0.85, 0.2];
 const DMG = [10, 12, 14, 17, 20], COUNT = [1, 1, 2, 2, 3], PIERCE = [0, 1, 1, 2, 2];
 
 export const bone = {
@@ -19,13 +20,13 @@ export const bone = {
     const mesh = new InstancedModel(model('bone'), PMAX, scene);
     let count = 0, fireT = 0;
 
-    const launch = (a, P) => {
+    const launch = (a, P, evo) => {
       if (count >= PMAX) return;
       const k = count++;
       px[k] = S.x; pz[k] = S.z; py[k] = S.y + 1.5;
       vx[k] = Math.sin(a) * SPEED; vz[k] = Math.cos(a) * SPEED;
       life[k] = LIFE; pierce[k] = P; lastHit[k] = -1;
-      trail[k] = fx.ribbons.trail([1.1, 1.05, 0.95], 0.16);
+      trail[k] = fx.ribbons.trail(evo ? TRAIL_EVO : TRAIL, evo ? 0.2 : 0.16);
     };
 
     const remove = k => {
@@ -65,10 +66,10 @@ export const bone = {
           const target = nearestTarget(enemies, boss, S, 22);
           if (target) {
             thrown = Math.atan2(target[0] - S.x, target[1] - S.z);
-            boneLaunch(S.x + Math.sin(thrown) * 0.8, S.y + 1.5, S.z + Math.cos(thrown) * 0.8, thrown);
+            boneLaunch(S.x + Math.sin(thrown) * 0.8, S.y + 1.5, S.z + Math.cos(thrown) * 0.8, thrown, w.evo);
             const n = lv(COUNT, w.lv) + U.amount, P = lv(PIERCE, w.lv) + U.pierce;
-            for (let i = 0; i < n; i++) launch(thrown + (i - (n - 1) / 2) * 0.16, P);
-            if (w.evo) for (let i = 1; i < 8; i++) launch(thrown + i / 8 * Math.PI * 2, P);
+            for (let i = 0; i < n; i++) launch(thrown + (i - (n - 1) / 2) * 0.16, P, w.evo);
+            if (w.evo) for (let i = 1; i < 8; i++) launch(thrown + i / 8 * Math.PI * 2, P, true);
           }
         }
         step(dt, w.lv, groundAt);

@@ -1,11 +1,11 @@
 import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
-import { lanceEnd, lanceLaunch } from '../fx/shotfx.js';
+import { lanceBlade, lanceEnd, lanceLaunch } from '../fx/shotfx.js';
 import { eachInRadius, lv } from './targeting.js';
 
 const SPEED = 30, RANGE = 22, COOLDOWN = 1.8;
 const COUNT = [1, 1, 2, 2, 3], DMG = [18, 22, 27, 33, 40];
-const SPIRIT = [0.8, 1.6, 2.4], CORE = [2, 2.3, 2.6];
+const SPIRIT = [0.45, 0.95, 1.6], CORE = [1.2, 1.35, 1.6];
 
 export const lance = {
   id: 'lance', icon: 'lance',
@@ -43,9 +43,8 @@ export const lance = {
           if (l.d > RANGE) { fx.ribbons.end(l.trail); fx.ribbons.end(l.core); lanceEnd(l.x, l.y, l.z, SPIRIT); list.splice(i, 1); }
         }
       },
-      sync() {
-        if (S.paused) return;
-        for (const l of list) fx.glow.emit(l.x, l.y, l.z, 0, 0, 0, 0.06, 1.1 * U.area, 0.6, CORE);
+      sync(dt, time) {
+        for (const l of list) lanceBlade(l.x, l.y, l.z, l.a, time, U.area);
       },
     };
   },

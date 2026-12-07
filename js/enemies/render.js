@@ -5,6 +5,7 @@ import { toonMaterial } from '../fx/toon.js';
 import { uploadFirst, writeTRS } from '../instancing.js';
 import { createShadows } from './shadows.js';
 import { ELITE, TYPES } from './types.js';
+import { settings } from '../settings.js';
 
 const WHITE = [1, 1, 1], ICE = [0.55, 0.9, 1.7], DEATH = [4, 4, 4];
 const BREATHE = `vec3 transformed = vatPosition();
@@ -42,7 +43,7 @@ export function createEnemyRender(vats, scene, max) {
       if (E.elite[k]) c = ELITE.tint;
       if (E.freeze[k] > 0) c = ICE;
       if (E.dying[k]) c = DEATH;
-      else if (E.flash[k] > 0) f = 3;
+      else if (E.flash[k] > 0) f = settings.calm ? 1.3 : 2.2;
       else if ((T.behavior === 'phase' || T.behavior === 'haunt')) f = 0.75 + 0.35 * Math.sin(time * 9 + E.phase[k] * 5);
       const o = i * 3;
       g.ic[o] = c[0] * f; g.ic[o + 1] = c[1] * f; g.ic[o + 2] = c[2] * f;

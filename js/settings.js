@@ -12,9 +12,11 @@ function load() {
 }
 
 const saved = load();
+const prefersCalm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 export const settings = {
   shake: saved.shake ?? 1,
+  calm: saved.calm ?? prefersCalm(),
   quality: saved.quality ?? null,
   lang: saved.lang ?? null,
   seenTutorial: saved.seenTutorial ?? false,

@@ -64,7 +64,7 @@ view.scene.add(A.map.scene);
 const tickWater = applyWater(A.map.scene);
 if (!quality.cover) hideGroundCover(A.map.scene);
 
-initFx(view.scene, view.camera, groundAt, quality.fx);
+initFx(view.scene, view.camera, groundAt, quality.fx, A.effects);
 initFireworkBurst();
 view.post = createPost(view.renderer, view.scene, view.camera, quality.bloom, view.antialias ? 4 : 0);
 fx.post = view.post;

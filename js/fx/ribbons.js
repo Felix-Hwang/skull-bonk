@@ -1,7 +1,19 @@
 import * as THREE from 'three';
 import { uploadFirst } from '../instancing.js';
+import { glowMaterial } from './glow.js';
 
 const MAXR = 192, PTS = 12, MIN_SEG = 0.18;
+
+const VERT = `
+attribute vec4 color;
+varying vec4 vColor;
+void main() {
+  vColor = color;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+const FRAG = `
+varying vec4 vColor;
+void main() { gl_FragColor = glow(vColor.rgb, vColor.a * 0.85); }`;
 
 // Camera-facing ribbons: projectile trails (follow a moving head) and lightning bolts (fixed points).
 export class Ribbons {
@@ -28,9 +40,7 @@ export class Ribbons {
       idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
     geo.setIndex(idx);
-    this.mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
-      vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-    }));
+    this.mesh = new THREE.Mesh(geo, glowMaterial(VERT, FRAG, {}, { side: THREE.DoubleSide }));
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 3;
     scene.add(this.mesh);
@@ -54,9 +64,9 @@ export class Ribbons {
   push(r, x, y, z) {
     if (r < 0) return;
     const p = this.pts, o = r * PTS * 3;
-    if (this.n[r] > 0) {
-      const dx = x - p[o], dy = y - p[o + 1], dz = z - p[o + 2];
-      if (dx * dx + dy * dy + dz * dz < MIN_SEG * MIN_SEG && this.n[r] > 1) { p[o] = x; p[o + 1] = y; p[o + 2] = z; return; }
+    if (this.n[r] > 1) {
+      const dx = x - p[o + 3], dy = y - p[o + 4], dz = z - p[o + 5];
+      if (dx * dx + dy * dy + dz * dz < MIN_SEG * MIN_SEG) { p[o] = x; p[o + 1] = y; p[o + 2] = z; return; }
     }
     p.copyWithin(o + 3, o, o + (PTS - 1) * 3);
     p[o] = x; p[o + 1] = y; p[o + 2] = z;

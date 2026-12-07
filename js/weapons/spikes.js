@@ -10,8 +10,7 @@ const MAX = 48, RANGE = 10, COOLDOWN = 2, WARN = 0.25, LIFE = 0.7;
 const COUNT = [2, 3, 4, 5, 6], DMG = [20, 26, 32, 40, 50];
 
 function spikeMesh(scene) {
-  const geo = new THREE.ConeGeometry(0.28, 1.8, 5).translate(0, 0.9, 0);
-  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xf1e7cf, flatShading: true }), MAX * 3);
+  const mesh = new THREE.InstancedMesh(fx.shapes.fangs, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), MAX);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   mesh.frustumCulled = false;
   mesh.count = 0;
@@ -49,7 +48,7 @@ export const spikes = {
             const k = targets.splice(Math.floor(Math.random() * targets.length), 1)[0];
             const x = enemies.x[k], z = enemies.z[k], y = map.groundAt(x, z);
             list.push({ x, z, y, t: 0, done: false, rot: Math.random() * 6 });
-            fx.decals.add('crack', x, y, z, 1.2, [0.12, 0.09, 0.07], 2, 0.7);
+            fx.decals.add('crack', x, y, z, 1.3, [0.12, 0.09, 0.07], 2, 0.7);
             spikeWarn(x, y, z, WARN);
           }
         }
@@ -66,10 +65,7 @@ export const spikes = {
         for (const s of list) {
           if (s.t < WARN) continue;
           const p = (s.t - WARN) / LIFE, h = p > 0.7 ? (1 - p) / 0.3 : spikeRise(p / 0.2);
-          for (let j = 0; j < 3; j++) {
-            const a = s.rot + j * 2.1, off = j ? 0.35 : 0;
-            writeTRS(m, c++, s.x + Math.cos(a) * off, s.y - 0.1, s.z + Math.sin(a) * off, a, U.area * (j ? 0.7 : 1), Math.max(0.01, h * U.area * (j ? 0.7 : 1.1)));
-          }
+          writeTRS(m, c++, s.x, s.y - 0.1, s.z, s.rot, 1.15 * U.area, Math.max(0.01, 1.35 * h * U.area));
         }
         mesh.count = c;
         uploadFirst(mesh.instanceMatrix, c);
