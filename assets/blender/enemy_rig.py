@@ -4,17 +4,14 @@ Every monster ends up as enemy_<id>_vat.{glb,bin,json} with a looping 'Run' (12 
 and a one-shot 'Attack' (20 frames), the clips the game's VAT crowd expects.
 Front is Blender -Y. Leg and arm bones point down: negative X rotation swings them forward.
 """
-import math
 import os
 
-import builders
 import lib
-from anatomy import limbs  # noqa: F401  (re-exported for the monster modules)
-from lib import animate, mirror
+import sculpt
+from lib import animate, mirror, raised
 
 RUN_FRAMES, ATTACK_FRAMES = 12, 20
-FACE = {"eye": 0xfff4d8, "pupil": 0x2a1a33, "shine": 0xffffff, "blush": 0xff8aa6, "brow": 0x2a1e30}
-EYE_SCALE = 0.7
+FACE = {"eye": 0xfff4d8, "pupil": 0x2a1a33, "shine": 0xffffff, "brow": 0x2a1e30}
 SQUASH, STRETCH = {'s': (1.08, 0.9, 1.08)}, {'s': (0.95, 1.07, 0.95)}
 
 
@@ -61,37 +58,32 @@ def run_cycle(arm, name, stride=0.7, bounce=0.04, lean=0.15, swing=0.5, arms=Non
     return animate(arm, name, keys)
 
 
-def swing_attack(arm, name, both=False, lean=0.15):
+def halfway(a, b):
+    out = {}
+    for bone in set(a) | set(b):
+        pa, pb = a.get(bone, {}), b.get(bone, {})
+        out[bone] = {k: tuple((x + y) / 2 for x, y in zip(pa.get(k, (0, 0, 0)), pb.get(k, (0, 0, 0)))) for k in ('r', 'l')}
+    return out
+
+
+def swing_attack(arm, name, both=False, lean=0.15, flare=0.55, cock=-2.1, bend=0.0):
     """Overhead strike with the right arm (or both arms for a slam)."""
     rest = {"spine": r(lean), "upperarm.R": r(-0.3, 0, 0.1), "forearm.R": r(-0.5),
             "upperarm.L": r(0.2, 0, -0.1), "forearm.L": r(-0.4)}
     wind = {"spine": r(-0.35, 0.15), "head": r(0.2), "hips": {'l': (0, 0.05, 0)},
-            "upperarm.R": r(-2.8, 0, 0.2), "forearm.R": r(-0.7), "thigh.L": r(-0.35), "shin.L": r(0.3),
-            "upperarm.L": r(-2.6 if both else 0.4, 0, -0.2), "forearm.L": r(-0.6)}
+            "upperarm.R": raised(cock, flare), "forearm.R": r(bend), "thigh.L": r(-0.35), "shin.L": r(0.3),
+            "upperarm.L": raised(cock + 0.2, -flare) if both else r(0.4, 0, -0.2), "forearm.L": r(-0.6)}
     hit = {"spine": r(0.55, -0.1), "head": r(-0.1), "hips": {'l': (0, -0.08, 0)},
            "upperarm.R": r(-0.5, 0, 0.1), "forearm.R": r(-0.1), "thigh.L": r(-0.6), "shin.L": r(0.5),
            "thigh.R": r(0.3), "shin.R": r(0.3),
            "upperarm.L": r(-0.5 if both else 0.3, 0, -0.1), "forearm.L": r(-0.1 if both else -0.4)}
-    return animate(arm, name, {0: rest, 8: wind, 12: hit, 15: hit, ATTACK_FRAMES: rest}, loop=False)
-
-
-def on_ball(center, radius, x, dz, lift=0.09):
-    """Point on the front (-Y) of a ball at sideways offset x and height dz from its centre."""
-    cx, cy, cz = center
-    depth = math.sqrt(max(radius ** 2 - x ** 2 - dz ** 2, 0.0))
-    return (x, cy - depth - radius * lift, cz + dz)
-
-
-def face(B, M, center, radius, bone, eye=0.3, gap=0.42, height=0.05, blush=False, look=(0.0, -0.12), brow=True):
-    """Small angry eyes under a heavy brow on the front of a round head. Sizes are fractions of the head radius."""
-    size, x = eye * radius * EYE_SCALE, gap * radius
-    builders.eyes(B, on_ball(center, radius, x, height * radius), x, size, (M['eye'], M['pupil'], M['shine']), bone,
-             center=center, look=look, segs=8)
-    if not brow:
-        return
-    for s in (1, -1):
-        p = on_ball(center, radius, s * x, height * radius + size * 1.35, lift=0.1)
-        B.box((size * 2.2, size * 0.4, size * 0.5), (s * x, p[1], p[2]), M['brow'], bone, rot=(0, -s * 0.42, 0))
+    rise, fall = halfway(rest, wind), halfway(wind, hit)
+    for pose, flex in ((rise, (cock - 0.3) / 2), (fall, (cock - 0.5) / 2)):
+        pose["upperarm.R"] = raised(flex, flare)
+        if both:
+            pose["upperarm.L"] = raised(flex, -flare)
+    keys = {0: rest, 4: rise, 8: wind, 10: fall, 12: hit, 15: hit, ATTACK_FRAMES: rest}
+    return animate(arm, name, keys, loop=False)
 
 
 def materials(uid, colors):
@@ -104,13 +96,13 @@ def materials(uid, colors):
 
 
 def make_rig(uid, spec, parts, colors):
-    """parts(builder, materials) adds geometry; returns (armature, mesh)."""
+    """parts(sculptor, materials) adds geometry; returns (armature, mesh)."""
     coll = lib.get_coll(f"Enemy_{uid}", clear=True)
     arm = lib.make_armature(f"EN_{uid}", spec, coll)
     M = materials(uid, {**FACE, **colors})
-    B = builders.Builder([b[0] for b in spec], list(M.values()))
-    parts(B, M)
-    mesh = B.to_object(f"EN_{uid}_Mesh", coll)
+    S = sculpt.Sculptor([b[0] for b in spec], list(M.values()))
+    parts(S, M)
+    mesh = S.to_object(f"EN_{uid}_Mesh", coll)
     lib.bind(mesh, arm)
     return arm, mesh
 

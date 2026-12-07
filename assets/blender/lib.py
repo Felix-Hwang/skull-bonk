@@ -1,5 +1,6 @@
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 
 def srgb_to_linear(c):
@@ -147,6 +148,12 @@ def animate(arm, name, keys, loop=True, loc_bones=("hips", "root")):
     arm.animation_data.action = None
     reset_pose(arm)
     return act
+
+
+def raised(flex, out):
+    """Upper arm lifted sideways by 'out' first, then swung by 'flex', so it circles wide of a big head."""
+    turn = Matrix.Rotation(flex, 3, 'X') @ Matrix.Rotation(out, 3, 'Z')
+    return {'r': tuple(turn.to_euler('XYZ'))}
 
 
 def mirror(d):
