@@ -57,6 +57,7 @@ body {
   color: var(--text);
   background: var(--ink);
   -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
 }
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
@@ -66,6 +67,8 @@ h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
 
 .cap { font: 13px/18px var(--ff-sm); color: var(--text-3); }
 .num { font-family: var(--ff-num); font-variant-numeric: tabular-nums; }
+/* Do Hyeon has proportional digits, so changing numbers get one fixed-width cell per digit. */
+.digit { display: inline-block; width: .56em; text-align: center; font-style: normal; }
 
 svg.i { display: inline-block; flex: none; vertical-align: middle; width: 20px; height: 20px; }
 svg.i2 { width: 32px; height: 32px; }

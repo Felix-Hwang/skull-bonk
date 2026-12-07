@@ -3,7 +3,7 @@ import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
 import { spikeErupt, spikeRise, spikeWarn } from '../fx/areafx.js';
 import { COLORS } from '../fx/presets.js';
-import { writeTRS } from '../instancing.js';
+import { uploadFirst, writeTRS } from '../instancing.js';
 import { eachInRadius, lv } from './targeting.js';
 
 const MAX = 48, RANGE = 10, COOLDOWN = 2, WARN = 0.25, LIFE = 0.7;
@@ -72,7 +72,7 @@ export const spikes = {
           }
         }
         mesh.count = c;
-        mesh.instanceMatrix.needsUpdate = true;
+        uploadFirst(mesh.instanceMatrix, c);
       },
     };
   },

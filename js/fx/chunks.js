@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { uploadFirst } from '../instancing.js';
 
 // Tumbling lit cubes for debris (bone chips, slime blobs, rocks, dust clods).
 export class ChunkLayer {
@@ -54,8 +55,8 @@ export class ChunkLayer {
       writeRot(m, k, this.px[k], this.py[k], this.pz[k], this.rx[k], this.ry[k], s);
     }
     this.mesh.count = this.count;
-    this.mesh.instanceMatrix.needsUpdate = true;
-    this.mesh.instanceColor.needsUpdate = true;
+    uploadFirst(this.mesh.instanceMatrix, this.count);
+    uploadFirst(this.mesh.instanceColor, this.count);
   }
 
   clear() { this.count = 0; this.mesh.count = 0; }

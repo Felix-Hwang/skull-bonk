@@ -31,7 +31,7 @@ import { createPlayer } from './player.js';
 import { resetRunlog, logSample } from './runlog.js';
 import { showResults } from './results.js';
 import { createView, followCamera, prewarm, snapCamera } from './scene.js';
-import { anyOpen, armBack, closeAll, closeScreen, initScreens, onStackChange, registerScreen } from './screens.js';
+import { anyOpen, armBack, closeAll, closeScreen, initScreens, isOpen, onStackChange, registerScreen } from './screens.js';
 import { initSettingsUi } from './settingsui.js';
 import { DEBUG, qualityPreset } from './settings.js';
 import { hideTitle, initTitle, showTitle } from './title.js';
@@ -165,7 +165,7 @@ function update(dt) {
   const thrown = w.weapons.update(dt, groundAt);
   if (thrown !== null) {
     w.player.playOverlay('Throw', Math.min(0.4, 0.9 / U.rate));
-    if (!w.player.moving) w.player.turnTo(S, thrown, 0.6);
+    w.player.aim(S, thrown, Math.min(0.3, 0.45 / U.rate));
   }
   w.enemies.reap(flow.onEnemyDeath, flow.onRevive);
   w.pickups.update(dt, S, U, groundAt);
@@ -176,9 +176,9 @@ function update(dt) {
   tickCombat(dt);
 }
 
-function sync(gameDt, realDt, now) {
-  const animDt = S.paused ? 0 : gameDt, time = now * 0.001;
-  w.player.sync(animDt, S, now, groundAt);
+function sync(gameDt, realDt) {
+  const animDt = S.paused ? 0 : gameDt, time = worldTime;
+  w.player.sync(animDt, S, time * 1000, groundAt);
   w.enemies.sync(S.t, S);
   w.boss.sync(animDt, S);
   w.shots.sync(time);
@@ -191,6 +191,9 @@ function sync(gameDt, realDt, now) {
 }
 
 let last = performance.now();
+// Drives idle motion (water, bobbing, effects) and stops with the game; the chest screen keeps its fireworks.
+let worldTime = 0;
+const worldFrozen = () => isOpen('levelup') || isOpen('pause');
 
 function loop(now) {
   requestAnimationFrame(loop);
@@ -206,12 +209,14 @@ function frame(now) {
   countdown.tick(realDt);
   autoQuality.update(realDt, phase === 'play' && !S.paused);
   if (!S.paused) { update(T.game); updateHud(S); }
-  if (!S.dead && !anyOpen()) flow.checkLevel(realDt);
+  if (!S.dead && !S.paused && !anyOpen()) flow.checkLevel(realDt);
   updateCombo(S, S.paused ? 0 : realDt);
   tickBanner(realDt);
-  sync(T.game, realDt, now);
+  const frozen = worldFrozen();
+  if (!frozen) worldTime += realDt;
+  sync(T.game, realDt);
   ambient.update(realDt, S);
-  updateFx(T.fx, view.camera, view.height);
+  updateFx(frozen ? 0 : T.fx, view.camera, view.height);
   view.post.update(realDt, now * 0.001);
   view.post.render();
   updateDmgNums(S.paused ? 0 : realDt, view.camera, view.cssW, view.cssH);

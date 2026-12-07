@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { createVatInstances, createVatMaterial } from '../vat.js';
 import { elasticOut } from '../fx/ease.js';
 import { toonMaterial } from '../fx/toon.js';
-import { writeTRS } from '../instancing.js';
+import { uploadFirst, writeTRS } from '../instancing.js';
 import { createShadows } from './shadows.js';
 import { ELITE, TYPES } from './types.js';
 
@@ -53,9 +53,9 @@ export function createEnemyRender(vats, scene, max) {
     }
     for (const g of Object.values(groups)) {
       g.mesh.count = g.n;
-      g.mesh.instanceMatrix.needsUpdate = true;
-      g.mesh.instanceColor.needsUpdate = true;
-      g.mesh.geometry.attributes.vatAnim.needsUpdate = true;
+      uploadFirst(g.mesh.instanceMatrix, g.n);
+      uploadFirst(g.mesh.instanceColor, g.n);
+      uploadFirst(g.mesh.geometry.attributes.vatAnim, g.n);
       g.material.userData.vat.vatTime.value = time;
     }
     shadows.sync(E);

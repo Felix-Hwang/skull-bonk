@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { uploadFirst } from '../instancing.js';
 
 export const F_TRAIL = 1, F_BURST = 2, F_TWINKLE = 4, F_SMOKE_TRAIL = 8;
 
@@ -107,7 +108,7 @@ export class SpriteLayer {
       s[k] = this.s0[k] + (this.s1[k] - this.s0[k]) * t;
     }
     this.points.geometry.setDrawRange(0, this.count);
-    this.pos.needsUpdate = this.col.needsUpdate = this.size.needsUpdate = true;
+    for (const attr of [this.pos, this.col, this.size]) uploadFirst(attr, this.count);
   }
 
   setScale(camera, viewHeight) {

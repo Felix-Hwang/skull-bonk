@@ -38,14 +38,11 @@ export function createArsenal(ctx) {
   const { S } = ctx;
   return {
     clear() { for (const w of Object.values(inst)) w.clear(); },
-    // Returns the bone-throw angle when a volley went out this frame, else null.
+    // Returns the angle of an aimed throw that went out this frame (bone before boomerang), else null.
     update(dt, groundAt) {
-      let thrown = null;
-      for (const w of S.weapons) {
-        const r = inst[w.id].update(dt, w, groundAt);
-        if (w.id === 'bone') thrown = r;
-      }
-      return thrown;
+      const thrown = {};
+      for (const w of S.weapons) thrown[w.id] = inst[w.id].update(dt, w, groundAt);
+      return thrown.bone ?? thrown.boomerang ?? null;
     },
     sync(dt, time) {
       for (const w of S.weapons) inst[w.id].sync(dt, time, w);
