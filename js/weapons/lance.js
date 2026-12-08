@@ -2,6 +2,7 @@ import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
 import { lanceBlade, lanceEnd, lanceLaunch } from '../fx/shotfx.js';
 import { eachInRadius, lv } from './targeting.js';
+import { sfx } from '../audio/sfx.js';
 
 const SPEED = 30, RANGE = 22, COOLDOWN = 1.8;
 const COUNT = [1, 1, 2, 2, 3], DMG = [18, 22, 27, 33, 40];
@@ -20,6 +21,7 @@ export const lance = {
         if ((timer -= dt) <= 0) {
           timer = COOLDOWN / U.rate;
           const n = lv(COUNT, w.lv) + U.amount;
+          sfx('lance');
           for (let i = 0; i < n; i++) {
             const a = S.face + (i - (n - 1) / 2) * 0.14;
             lanceLaunch(S.x + Math.sin(a), S.y + 1.3, S.z + Math.cos(a), a, SPIRIT);

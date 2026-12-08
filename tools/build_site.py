@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor" / "three"
 MODELS = ROOT / "assets" / "models"
 DEV_ONLY_MODELS = {"goblin.glb", "props.glb"}
-PUBLISH = ["404.html", "manifest.webmanifest", "fonts", "icons", "img", "js"]
+PUBLISH = ["404.html", "manifest.webmanifest", "audio", "fonts", "icons", "img", "js"]
 
 STATIC_IMPORT = re.compile(r"""(?:import|export)\s[^'";]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]""")
 STYLESHEETS = re.compile(r'(?:<link rel="stylesheet" href="css/(?!debug)[^"]+">\n)+')

@@ -3,8 +3,10 @@ import { hitstop } from './fx/time.js';
 import { dmgNum } from './dmgnums.js';
 import { logHit } from './runlog.js';
 import { S, U } from './state.js';
+import { sfx } from './audio/sfx.js';
 
 const KNOCK = 7;
+const HIT_SOUNDS = { lightning: 'hit_zap', lance: 'hit_spirit', orbs: 'hit_soft', aura: 'hit_soft', thorns: 'hit_soft' };
 let stopCooldown = 0;
 
 // Damage dealt per weapon id this run, for the results screen.
@@ -40,7 +42,8 @@ export function hitEnemy(enemies, k, base, opts) {
   const dx = x - ox, dz = z - oz, d = Math.hypot(dx, dz) || 1;
   const kb = KNOCK * (opts.knock ?? 1) * U.knock;
   const dead = enemies.hit(k, dmg, dx / d * kb, dz / d * kb);
-  if (Math.random() < U.freezeChance) { enemies.freeze[k] = 1; frostBurst(x, enemies.y[k], z); }
+  if (Math.random() < U.freezeChance) { enemies.freeze[k] = 1; frostBurst(x, enemies.y[k], z); sfx('freeze', { x, z }); }
+  sfx(crit ? 'crit' : HIT_SOUNDS[opts.src] ?? 'hit', { x, z });
   if (!opts.noNumber || crit) dmgNum(x, y + 0.5, z, dmg, crit ? 'crit' : 'n');
   hitSpark(x, y, z, opts.fx, crit, dx / d, dz / d);
   if (crit) critFeedback(x, y, z);
@@ -52,6 +55,7 @@ export function hitBoss(boss, base, src, color) {
   if (!boss.on) return;
   const { dmg, crit } = roll(base);
   boss.damage(dmg);
+  sfx(crit ? 'crit' : 'hit_boss', { x: boss.x, z: boss.z });
   const y = boss.y + 3.2;
   dmgNum(boss.x, y + 0.6, boss.z, dmg, crit ? 'crit' : 'boss', true);
   hitSpark(boss.x, y, boss.z, color, true);

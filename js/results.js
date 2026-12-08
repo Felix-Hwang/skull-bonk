@@ -4,10 +4,13 @@ import { icon } from './icons.js';
 import { t } from './i18n/index.js';
 import { itemSlots } from './inventory.js';
 import { renderDetail } from './resultsdetail.js';
-import { openScreen } from './screens.js';
+import { isOpen, openScreen } from './screens.js';
 import { WEAPON_BY_ID } from './weapons/index.js';
+import { playJingle } from './audio/music.js';
+import { sfx } from './audio/sfx.js';
 
 const BEST_KEY = 'skullbonk.best';
+const RECORD_DELAY = 2600;
 
 function loadBest() {
   try { return JSON.parse(localStorage.getItem(BEST_KEY) || 'null') ?? { t: 0, kills: 0 }; } catch { return { t: 0, kills: 0 }; }
@@ -51,6 +54,8 @@ export function showResults(S, outcome, souls) {
   $('continueBtn').classList.toggle('hidden', outcome !== 'win');
   $('overAltarBtn').classList.toggle('hidden', outcome === 'win');
   openScreen('over');
+  playJingle(outcome === 'win' ? 'win' : 'lose');
+  if (record) setTimeout(() => isOpen('over') && sfx('record'), RECORD_DELAY);
 }
 
 export function bestRecord() { return loadBest(); }

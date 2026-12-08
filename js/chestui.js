@@ -3,8 +3,9 @@ import { startChestCelebration, stopChestCelebration } from './chestfx.js';
 import { $ } from './hud.js';
 import { icon } from './icons.js';
 import { t } from './i18n/index.js';
-import { ITEMS } from './items.js';
+import { ITEMS, RARITY } from './items.js';
 import { closeScreen, openScreen } from './screens.js';
+import { sfx } from './audio/sfx.js';
 
 const TICK = [{ translate: '0 -8px' }, { translate: '0 0' }];
 
@@ -21,6 +22,7 @@ export function showChestReward(reward, onDone) {
   const spin = () => {
     slot.innerHTML = icon(ITEMS[Math.floor(Math.random() * ITEMS.length)].icon, 4);
     slot.animate(TICK, 80);
+    sfx('tick');
     elapsed += delay;
     delay *= 1.13;
     if (elapsed < 1150) setTimeout(spin, delay); else reveal();
@@ -38,6 +40,7 @@ export function showChestReward(reward, onDone) {
     btn.classList.remove('hidden');
     btn.focus();
     startChestCelebration(reward.rarity, slot);
+    sfx(reward.kind === 'evo' ? 'evolve' : `reward_${RARITY[reward.rarity].id}`);
   };
 
   // One claim per chest: a double click or Enter repeat must not apply the reward twice.

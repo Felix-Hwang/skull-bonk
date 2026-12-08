@@ -1,6 +1,7 @@
 import { fx } from '../fx/index.js';
 import { COLORS, dustColumn } from '../fx/presets.js';
 import { addShake } from '../fx/shake.js';
+import { sfx } from '../audio/sfx.js';
 
 // Each behavior sets the desired velocity in `m` (m.x, m.z) and may set E.yoff[k].
 // c = { dt, S, d, dx, dz, speed, hurtPlayer, shots }.
@@ -38,6 +39,7 @@ function slam(E, k, T, c, m) {
     if (c.d < R && E.st[k] <= 0) {
       E.mode[k] = 1; E.st[k] = 0.9; E.atk[k] = c.S.t;
       fx.rings.telegraph(E.x[k], E.y[k], E.z[k], R, [1, 0.25, 0.2], 0.9);
+      sfx('warn', { x: E.x[k], z: E.z[k] });
     }
     return;
   }
@@ -48,6 +50,7 @@ function slam(E, k, T, c, m) {
     fx.rings.ring(E.x[k], E.y[k], E.z[k], R * 1.2, COLORS.orange, 0.4);
     fx.decals.add('crack', E.x[k], E.y[k], E.z[k], R * 0.7, [0.1, 0.08, 0.06], 5, 0.7);
     addShake(0.25);
+    sfx('golem_slam', { x: E.x[k], z: E.z[k] });
     if (c.d < R && Math.abs(E.y[k] - c.S.y) < 2) c.hurtPlayer(T.dmg * 1.5, k);
   }
 }
@@ -66,12 +69,13 @@ function knight(E, k, T, c, m) {
       E.mode[k] = 1; E.st[k] = 0.5;
       E.sv[k] = Math.atan2(c.dx, c.dz);
       fx.rings.ring(E.x[k], E.y[k], E.z[k], 2.2, COLORS.purple, 0.5);
+      sfx('warn', { x: E.x[k], z: E.z[k] });
     }
     return;
   }
   if (E.mode[k] === 1) {
     m.x = 0; m.z = 0;
-    if ((E.st[k] -= c.dt) <= 0) { E.mode[k] = 2; E.st[k] = 0.6; E.atk[k] = c.S.t; }
+    if ((E.st[k] -= c.dt) <= 0) { E.mode[k] = 2; E.st[k] = 0.6; E.atk[k] = c.S.t; sfx('dash', { x: E.x[k], z: E.z[k] }); }
     return;
   }
   m.x = Math.sin(E.sv[k]) * 14; m.z = Math.cos(E.sv[k]) * 14;
@@ -90,12 +94,13 @@ function charge(E, k, T, c, m) {
       E.mode[k] = 1; E.st[k] = WINDUP;
       E.sv[k] = Math.atan2(c.dx, c.dz);
       fx.rings.telegraph(E.x[k], E.y[k], E.z[k], 2.4 * E.scale[k], [1, 0.35, 0.15], WINDUP);
+      sfx('warn', { x: E.x[k], z: E.z[k] });
     }
     return;
   }
   if (E.mode[k] === 1) {
     m.x = 0; m.z = 0;
-    if ((E.st[k] -= c.dt) <= 0) { E.mode[k] = 2; E.st[k] = RUSH_TIME; E.atk[k] = c.S.t; }
+    if ((E.st[k] -= c.dt) <= 0) { E.mode[k] = 2; E.st[k] = RUSH_TIME; E.atk[k] = c.S.t; sfx('dash', { x: E.x[k], z: E.z[k] }); }
     return;
   }
   m.x = Math.sin(E.sv[k]) * RUSH_SPEED; m.z = Math.cos(E.sv[k]) * RUSH_SPEED;

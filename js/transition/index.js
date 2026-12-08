@@ -1,4 +1,5 @@
 import { STYLES } from './styles.js';
+import { sfx } from '../audio/sfx.js';
 
 // Full-screen cover between screens: the style covers, `mid` swaps the screen underneath, then it reveals.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,6 +25,7 @@ export async function transit(kind, mid, options = {}) {
   from?.blur();
   const layer = document.getElementById('wipe');
   layer.className = 'on';
+  sfx(`wipe_${kind}`);
   try {
     const style = STYLES[reduced.matches ? 'fade' : kind](layer, options);
     await style.cover();

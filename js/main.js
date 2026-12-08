@@ -1,3 +1,5 @@
+import { initAudio } from './audio/index.js';
+import { sfx } from './audio/sfx.js';
 import { loadAssets } from './assets.js';
 import { bootDone, bootFail, bootProgress, hasWebGL } from './boot.js';
 import { createAutoQuality } from './autoquality.js';
@@ -86,7 +88,7 @@ w.chests = createChests(view.scene, model('chest'), map, c => flow.openChest(c))
 w.events = createEvents(view.scene, map, w.enemies, {
   heal: amount => flow.heal(amount),
   bless: s => flow.openChest({ x: s.x, y: s.y, z: s.z }),
-  challengeDone: s => { w.chests.drop(s.x + 1.5, s.z); w.chests.drop(s.x - 1.5, s.z); },
+  challengeDone: s => { sfx('challenge_done'); w.chests.drop(s.x + 1.5, s.z); w.chests.drop(s.x - 1.5, s.z); },
 });
 w.waves = createWaves(w.enemies);
 input.onJump = () => w.player.jump(S, U);
@@ -155,7 +157,7 @@ function trackRegion() {
   const id = region?.id ?? null;
   if (id === S.region) return;
   S.region = id;
-  if (region) showBanner(t(`region.${region.id}`));
+  if (region) { showBanner(t(`region.${region.id}`)); sfx('region'); }
 }
 
 function update(dt) {
@@ -196,6 +198,7 @@ function sync(gameDt, realDt) {
 }
 
 let last = performance.now();
+let direct = () => {};
 // Drives idle motion (water, bobbing, effects) and stops with the game; the chest screen keeps its fireworks.
 let worldTime = 0;
 const worldFrozen = () => isOpen('levelup') || isOpen('pause');
@@ -227,6 +230,7 @@ function frame(now) {
   updateDmgNums(S.paused ? 0 : realDt, view.camera, view.cssW, view.cssH);
   updateChestArrows(w.chests.list, view.camera, view.cssW, view.cssH);
   minimap.update(realDt, S, w);
+  direct(realDt, phase, S, w.boss, input.camYaw);
   debug?.stats(realDt, performance.now() - t0);
 }
 
@@ -268,3 +272,4 @@ warmFx(view.renderer);
 await prewarm(view);
 requestAnimationFrame(loop);
 bootDone();
+direct = initAudio();

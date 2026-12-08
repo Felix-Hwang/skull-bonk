@@ -5,6 +5,7 @@ import { airJump, footstep, jumpPuff } from './fx/movefx.js';
 import { landing, speedGhost, splash } from './fx/presets.js';
 import { POSE_NAMES, poseSparkle, rollPose } from './poses.js';
 import { settings } from './settings.js';
+import { sfx } from './audio/sfx.js';
 
 // glTF bone names lose their dots in three.js ("upperarm.L" -> "upperarmL").
 const UPPER = new Set(['spine', 'chest', 'head', 'jaw', 'upperarmL', 'upperarmR', 'forearmL', 'forearmR', 'handL', 'handR']);
@@ -115,6 +116,7 @@ export function createPlayer(gltf, scene) {
       S.vy = JUMP_VY[Math.min(2, S.jumps++)];
       S.grounded = false;
       if (air) airJump(S.x, S.y, S.z); else jumpPuff(S.x, S.y, S.z);
+      sfx(air ? 'jump_air' : 'jump');
       anim.restart('Jump');
       jumpT = 0;
       if (S.jumps >= 2) this.tryPose(S, rollPose());
@@ -124,6 +126,7 @@ export function createPlayer(gltf, scene) {
       if (index < 0) return;
       anim.startPose(index);
       poseSparkle(S.x, S.y, S.z);
+      sfx('pose');
     },
 
     move(dt, S, U, [ix, iy], yaw, map) {
@@ -141,14 +144,15 @@ export function createPlayer(gltf, scene) {
       S.vy -= 30 * dt; S.y += S.vy * dt;
       if (S.y <= g) {
         if (!S.grounded) anim.endPose();
-        if (!S.grounded && S.vy < -7) { landing(S.x, g, S.z, Math.min(1, -S.vy / 25)); squash = 1; }
+        if (!S.grounded && S.vy < -7) { landing(S.x, g, S.z, Math.min(1, -S.vy / 25)); squash = 1; sfx('land'); }
         S.y = g; S.vy = 0; S.grounded = true; S.jumps = 0;
       } else if (S.y - g > 0.05) S.grounded = false;
       moving = Math.hypot(vx, vz) > 0.1;
       if (wade < 1 && moving && Math.random() < dt * 12) splash(S.x, map.waterAt(S.x, S.z) ?? S.y, S.z);
       if (moving) this.turnTo(S, Math.atan2(vx, vz), Math.min(1, dt * 12));
       stepT -= dt;
-      if (moving && S.grounded && wade === 1 && stepT <= 0) { stepT = 0.2; footstep(S.x, S.y, S.z); }
+      if (wade < 1 && moving && stepT <= 0) { stepT = 0.3; sfx('splash'); }
+      if (moving && S.grounded && wade === 1 && stepT <= 0) { stepT = 0.2; footstep(S.x, S.y, S.z); sfx('step'); }
       const fast = (U.speed - FAST_FROM) / FAST_FROM;
       if (moving && fast > 0 && Math.random() < dt * 25) speedGhost(S.x, S.y, S.z, Math.min(1, 0.4 + fast * 2));
       S.inv = Math.max(0, S.inv - dt);

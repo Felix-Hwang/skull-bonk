@@ -3,6 +3,7 @@ import { shockwave as waveFx } from '../fx/areafx.js';
 import { COLORS } from '../fx/presets.js';
 import { addShake } from '../fx/shake.js';
 import { eachInRadius, lv } from './targeting.js';
+import { sfx } from '../audio/sfx.js';
 
 const RADIUS = [4, 5, 6, 7, 8], DMG = [14, 20, 26, 32, 40], COOLDOWN = [3, 2.8, 2.6, 2.4, 2.2];
 
@@ -24,6 +25,7 @@ export const shockwave = {
         });
         if (boss.on && Math.hypot(boss.x - S.x, boss.z - S.z) < r) hitBoss(boss, dmg, 'shockwave', COLORS.white);
         waveFx(S.x, map.groundAt(S.x, S.z), S.z, r, w.evo);
+        sfx('shockwave', { rate: w.evo ? 0.82 : 1 });
         if (w.evo) addShake(0.3);
       },
       sync() {},

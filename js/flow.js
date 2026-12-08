@@ -22,6 +22,7 @@ import { S, U } from './state.js';
 import { showLevelUp } from './upgrades.js';
 import { eachInRadius } from './weapons/targeting.js';
 import { WEAPON_BY_ID } from './weapons/index.js';
+import { gemSfx, sfx } from './audio/sfx.js';
 
 const MEAT_CHANCE = 0.004, MAGNET_CHANCE = 0.003, CHEST_CHANCE = 0.002, LEVEL_DELAY = 0.4, FINAL_AT = 600, CHEST_UI_DELAY = 0.8, WIN_DELAY = 3;
 const COMBO_STEP = 25;
@@ -38,6 +39,7 @@ export function createFlow(w, onRunEnd) {
     if (S.shield > 0) {
       S.shield = 0; S.inv = 0.5;
       shieldBreak(S.x, S.y, S.z);
+      sfx('shield_break');
       return;
     }
     dmg *= 1 - U.armor;
@@ -49,6 +51,7 @@ export function createFlow(w, onRunEnd) {
     const dx = S.x - sx, dz = S.z - sz, d = Math.hypot(dx, dz) || 1;
     S.kbx = dx / d * 9; S.kbz = dz / d * 9;
     hurtBurst(S.x, S.y, S.z);
+    sfx('hurt');
     hurtHud();
     hitstop(0.08);
     dmgNum(S.x, S.y + 2.4, S.z, dmg, 'hurt', true);
@@ -64,6 +67,7 @@ export function createFlow(w, onRunEnd) {
     dmgNum(S.x, S.y + 2.4, S.z, amount, 'heal', true);
     healBurst(S.x, S.y, S.z);
     healHud();
+    sfx('heal');
   }
 
   function dropGems(x, z, xp, pop = 1) {
@@ -79,14 +83,15 @@ export function createFlow(w, onRunEnd) {
     if (S.combo % COMBO_STEP === 0) comboMilestone();
     discover('m', T.id);
     deathBurst(x, y, z, T.debris, enemies.scale[k], T.death, elite ? COLORS.gold : T.glow);
-    if (enemies.tag[k] === TAG_TREASURE) { dropGems(x, z, 30, 2); chests.drop(x, z); showBanner(t('banner.treasureGot')); }
+    sfx(elite ? 'die_elite' : `die_${T.death}`, { x, z });
+    if (enemies.tag[k] === TAG_TREASURE) { dropGems(x, z, 30, 2); chests.drop(x, z); showBanner(t('banner.treasureGot')); sfx('challenge_done'); }
     else if (elite) {
       eliteDeath(x, y, z); dropGems(x, z, T.xp * 5, 1.6);
       if (enemies.tag[k] !== TAG_CHALLENGE) chests.drop(x, z);
     }
     else dropGems(x, z, T.xp);
     w.events.onTaggedDeath(enemies.tag[k], enemies.grp[k]);
-    if (T.deathCloud) enemies.addCloud(x, z);
+    if (T.deathCloud) { enemies.addCloud(x, z); sfx('spores', { x, z }); }
     const luck = 1 + U.luck * 0.5;
     if (Math.random() < MEAT_CHANCE) pickups.dropMeat(x, z, groundAt);
     if (Math.random() < MAGNET_CHANCE * luck) pickups.dropMagnet(x, z, groundAt);
@@ -94,12 +99,14 @@ export function createFlow(w, onRunEnd) {
     if (Math.random() < U.lifesteal) heal(3);
     if (Math.random() < U.explodeChance) {
       explosion(x, y, z, 2.5, COLORS.red);
+      sfx('explosion', { x, z });
       eachInRadius(enemies, x, z, 2.5, j => hitEnemy(enemies, j, 25, { src: 'boomskull', fx: COLORS.red, knock: 2, fromX: x, fromZ: z }));
     }
-    if (MILESTONES.includes(S.kills)) { showBanner(t('banner.kills', { n: S.kills }), true); addShake(0.2); fx.post?.flash([1, 0.9, 0.6], 0.25); }
+    if (MILESTONES.includes(S.kills)) { showBanner(t('banner.kills', { n: S.kills }), true); sfx('milestone'); addShake(0.2); fx.post?.flash([1, 0.9, 0.6], 0.25); }
   }
 
   function comboMilestone() {
+    sfx('combo');
     if (!bigBannerShowing()) showBanner(`×${S.combo} ${t('hud.combo')}!`, true);
     fx.post?.flash([1, 0.9, 0.6], 0.2);
     fx.post?.punch(0.025);
@@ -110,6 +117,7 @@ export function createFlow(w, onRunEnd) {
   function onRevive(k) {
     const T = TYPES[enemies.type[k]];
     deathBurst(enemies.x[k], enemies.y[k], enemies.z[k], T.debris, enemies.scale[k], 'smoke', T.glow);
+    sfx('zombie_revive', { x: enemies.x[k], z: enemies.z[k] });
   }
 
   function bossName() {
@@ -139,6 +147,7 @@ export function createFlow(w, onRunEnd) {
   function killBoss() {
     const final = boss.final;
     boss.kill();
+    sfx('boss_death');
     S.kills++; S.bossKills++;
     discover('m', BOSS.id);
     hideBossBar();
@@ -176,6 +185,7 @@ export function createFlow(w, onRunEnd) {
     logMark('level', S.t);
     slowmo(0.3, LEVEL_DELAY);
     levelUp(S.x, S.y, S.z);
+    sfx('levelup');
     levelHud();
     eachInRadius(enemies, S.x, S.z, 7, k => {
       const dx = enemies.x[k] - S.x, dz = enemies.z[k] - S.z, d = Math.hypot(dx, dz) || 1;
@@ -203,6 +213,7 @@ export function createFlow(w, onRunEnd) {
   function openChest(c) {
     S.paused = true;
     logChest();
+    sfx('chest_open');
     const reward = chestReward();
     chestBurst(c.x, c.y, c.z, reward.rarity, RARITY[reward.rarity].fx, c.landed);
     after(CHEST_UI_DELAY, () => {
@@ -222,10 +233,12 @@ export function createFlow(w, onRunEnd) {
       S.revives--; S.hp = S.maxHp * 0.5; S.inv = 2;
       levelUp(S.x, S.y, S.z);
       showBanner(t('banner.revive'), true);
+      sfx('revive');
       eachInRadius(enemies, S.x, S.z, 10, k => { enemies.kx[k] += (enemies.x[k] - S.x) * 3; enemies.kz[k] += (enemies.z[k] - S.z) * 3; });
       return;
     }
     S.dead = true;
+    sfx('death');
     slowmo(0.25, 1.2);
     after(1.2, () => onRunEnd(false));
   }
@@ -240,10 +253,11 @@ export function createFlow(w, onRunEnd) {
   }
 
   addEventListener('langchange', () => { if (boss.on) showBossBar(bossName()); });
-  pickups.onGem = () => flashXp(0.016);
-  pickups.onHeal = amount => { dmgNum(S.x, S.y + 2.4, S.z, amount, 'heal', true); healBurst(S.x, S.y, S.z); healHud(); };
-  pickups.onMagnet = () => { showBanner(t('banner.vortex')); magnetVortex(S.x, S.y, S.z); fx.post?.punch(0.03); kickFov(4); addShake(0.2); };
+  pickups.onGem = () => { gemSfx(); flashXp(0.016); };
+  pickups.onHeal = amount => { sfx('meat'); dmgNum(S.x, S.y + 2.4, S.z, amount, 'heal', true); healBurst(S.x, S.y, S.z); healHud(); };
+  pickups.onMagnet = () => { sfx('magnet'); showBanner(t('banner.vortex')); magnetVortex(S.x, S.y, S.z); fx.post?.punch(0.03); kickFov(4); addShake(0.2); };
   boss.onSummon = (x, z) => {
+    sfx('boss_summon', { x, z });
     for (let i = 0; i < 8; i++) enemies.spawn(S, x + (Math.random() - 0.5) * 8, z + (Math.random() - 0.5) * 8, 2 + Math.floor(Math.random() * 3));
   };
 

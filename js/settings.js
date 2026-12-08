@@ -20,6 +20,8 @@ export const settings = {
   quality: saved.quality ?? null,
   lang: saved.lang ?? null,
   seenTutorial: saved.seenTutorial ?? false,
+  music: saved.music ?? 1,
+  sfx: saved.sfx ?? 1,
 };
 
 export const DEBUG = new URLSearchParams(location.search).has('debug');

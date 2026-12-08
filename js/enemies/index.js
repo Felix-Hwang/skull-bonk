@@ -3,6 +3,7 @@ import { shockSpark, spawnPuff } from '../fx/presets.js';
 import { BEHAVIORS } from './behaviors.js';
 import { createEnemyRender } from './render.js';
 import { ELITE, ELITE_CHANCE, pickType, SPEED_GROWTH, SPEED_RAMP, TYPES } from './types.js';
+import { sfx } from '../audio/sfx.js';
 
 export const EMAX = 3000;
 const CELL = 2, DIE_TIME = 0.12, RISE_TIME = 0.3;
@@ -168,7 +169,7 @@ export function createEnemies(vats, scene, map) {
   function flee(k, c) {
     move.x = -c.dx / c.d * E.spd[k]; move.z = -c.dz / c.d * E.spd[k];
     if (Math.random() < 0.5) fx.glow.emit(E.x[k], E.y[k] + 1, E.z[k], 0, 1, 0, 0.6, 0.4, 0, [2.2, 1.6, 0.4]);
-    if ((E.sv[k] += c.dt) > TREASURE_LIFE) { E.dying[k] = 1; E.dieT[k] = DIE_TIME; spawnPuff(E.x[k], E.y[k], E.z[k], true); }
+    if ((E.sv[k] += c.dt) > TREASURE_LIFE) { E.dying[k] = 1; E.dieT[k] = DIE_TIME; spawnPuff(E.x[k], E.y[k], E.z[k], true); sfx('treasure_flee', { x: E.x[k], z: E.z[k] }); }
   }
 
   E.spawnTreasure = S => {

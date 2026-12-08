@@ -6,6 +6,7 @@ import { addShake } from './fx/shake.js';
 import { hitstop, slowmo } from './fx/time.js';
 import { InstancedModel } from './instancing.js';
 import { kickFov } from './fx/punch.js';
+import { sfx } from './audio/sfx.js';
 
 const MAX = 12, MAP_MAX = 3, FALL_H = 26, FALL_TIME = 0.9, PICK_R = 1.5;
 const FOV_KICK = [4, 5, 6.5, 8];
@@ -38,7 +39,10 @@ export function createChests(scene, model, map, onOpen) {
     if (list.length >= MAX) return;
     const y = map.groundAt(x, z);
     list.push({ x, z, y, h, vy: 0, t: 0, landT: 0, landed: false, natural, open: false, trail: h > 3 ? fx.ribbons.trail(COLORS.orange, 0.6) : -1 });
-    if (h > 3) fx.rings.telegraph(x, y, z, 1.6, [1, 0.8, 0.3], FALL_TIME);
+    if (h > 3) {
+      fx.rings.telegraph(x, y, z, 1.6, [1, 0.8, 0.3], FALL_TIME);
+      sfx('chest_fall', { x, z });
+    }
   };
 
   const land = c => {
@@ -47,6 +51,7 @@ export function createChests(scene, model, map, onOpen) {
     dust(c.x, c.y, c.z, 12, 1.4);
     fx.rings.ring(c.x, c.y, c.z, 4, COLORS.gold, 0.45);
     addShake(c.natural ? 0.3 : 0.12);
+    sfx('chest_land', { x: c.x, z: c.z });
   };
 
   return {

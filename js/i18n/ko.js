@@ -38,6 +38,7 @@ export default {
   settings: {
     title: '설정', lang: '언어', quality: '그래픽', low: '낮음', mid: '중간', high: '높음', auto: '자동',
     shake: '화면 흔들림', off: '끔',
+    music: '배경음', effects: '효과음',
     flash: '반짝임', flashNormal: '보통', flashLow: '약하게',
     resetTitle: '진행 데이터를 지울까요?', resetDesc: '영혼 조각, 제단 강화, 도감, 최고 기록이 모두 사라져요. 되돌릴 수 없어요.',
   },

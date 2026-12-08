@@ -3,6 +3,7 @@ import { findClip } from './anim.js';
 import { fx } from './fx/index.js';
 import { settings } from './settings.js';
 import { bossArrive, bossSlam } from './fx/eventfx.js';
+import { sfx } from './audio/sfx.js';
 
 const SCALE = 0.8, FINAL_SCALE = 1.12;
 const ROAR_TIME = 1.6, ATTACK_TIME = 1.15, SLAM_AT = 0.58, DEATH_LINGER = 2.6, SLAM_R = 3.8, SUMMON_EVERY = 8;
@@ -72,6 +73,7 @@ export function createBoss(gltf, scene) {
     enter('roar');
     play('Roar');
     bossArrive(B.x, fx.groundAt(B.x, B.z), B.z);
+    sfx('boss_arrive');
   };
 
   B.damage = dmg => {
@@ -85,6 +87,7 @@ export function createBoss(gltf, scene) {
 
   const startAttack = () => {
     enter('attack'); B.slammed = false; play('Attack');
+    sfx('boss_windup', { x: B.x, z: B.z });
     fx.rings.telegraph(B.x, B.y, B.z, SLAM_R * scale() / SCALE, [1, 0.2, 0.15], SLAM_AT);
   };
 
@@ -107,6 +110,7 @@ export function createBoss(gltf, scene) {
       if (!B.slammed && B.t > SLAM_AT) {
         B.slammed = true;
         bossSlam(B.x, B.y, B.z);
+        sfx('boss_slam', { x: B.x, z: B.z });
         if (d < SLAM_R * reach && Math.abs(B.y - S.y) < 3) hurtPlayer(B.final ? 28 : 22, B.x, B.z);
       }
       if (B.t > ATTACK_TIME) {

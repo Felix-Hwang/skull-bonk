@@ -4,6 +4,7 @@ import { COLORS } from '../fx/presets.js';
 import { boneChips, boneLaunch } from '../fx/shotfx.js';
 import { InstancedModel } from '../instancing.js';
 import { lv, nearestTarget } from './targeting.js';
+import { sfx } from '../audio/sfx.js';
 
 const PMAX = 600, SPEED = 24, LIFE = 1.1;
 const TRAIL = [1, 0.95, 0.8], TRAIL_EVO = [1.3, 0.85, 0.2];
@@ -67,6 +68,7 @@ export const bone = {
           if (target) {
             thrown = Math.atan2(target[0] - S.x, target[1] - S.z);
             boneLaunch(S.x + Math.sin(thrown) * 0.8, S.y + 1.5, S.z + Math.cos(thrown) * 0.8, thrown, w.evo);
+            sfx('bone_throw', { rate: w.evo ? 0.82 : 1 });
             const n = lv(COUNT, w.lv) + U.amount, P = lv(PIERCE, w.lv) + U.pierce;
             for (let i = 0; i < n; i++) launch(thrown + (i - (n - 1) / 2) * 0.16, P, w.evo);
             if (w.evo) for (let i = 1; i < 8; i++) launch(thrown + i / 8 * Math.PI * 2, P, true);
