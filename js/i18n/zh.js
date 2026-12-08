@@ -38,6 +38,7 @@ export default {
   settings: {
     title: '设置', lang: '语言', quality: '画质', low: '低', mid: '中', high: '高', auto: '自动',
     shake: '画面震动', off: '关',
+    music: '音乐', effects: '音效',
     flash: '闪烁', flashNormal: '正常', flashLow: '减弱',
     resetTitle: '要重置所有进度吗？', resetDesc: '灵魂碎片、祭坛强化、图鉴和最佳纪录都会被清除，且无法恢复。',
   },

@@ -5,6 +5,7 @@ import { spikeErupt, spikeRise, spikeWarn } from '../fx/areafx.js';
 import { COLORS } from '../fx/presets.js';
 import { uploadFirst, writeTRS } from '../instancing.js';
 import { eachInRadius, lv } from './targeting.js';
+import { sfx } from '../audio/sfx.js';
 
 const MAX = 48, RANGE = 10, COOLDOWN = 2, WARN = 0.25, LIFE = 0.7;
 const COUNT = [2, 3, 4, 5, 6], DMG = [20, 26, 32, 40, 50];
@@ -34,6 +35,7 @@ export const spikes = {
       });
       if (boss.on && Math.hypot(boss.x - s.x, boss.z - s.z) < r + 1.2) hitBoss(boss, lv(DMG, w.lv), 'spikes', COLORS.bone);
       spikeErupt(s.x, s.y, s.z);
+      sfx('spikes', { x: s.x, z: s.z });
     };
 
     return {

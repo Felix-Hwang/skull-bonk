@@ -1,6 +1,7 @@
 import { InstancedModel } from '../instancing.js';
 import { fx } from '../fx/index.js';
 import { COLORS } from '../fx/presets.js';
+import { sfx } from '../audio/sfx.js';
 
 const MAX = 24, SPEED = 9, LIFE = 3.5, GAP = 0.15;
 
@@ -16,6 +17,7 @@ export function createShots(scene, model) {
     fire(x, y, z, S, dmg, { speed = SPEED, color = COLORS.purple, scale = 1, src = 'shot' } = {}) {
       if (list.length >= MAX || S.t - lastFire < GAP) return false;
       lastFire = S.t;
+      sfx(src === 'ghost' ? 'shot_wisp' : 'shot_head', { x, z });
       const dx = S.x - x, dz = S.z - z, d = Math.hypot(dx, dz) || 1;
       list.push({ x, y, z, vx: dx / d * speed, vz: dz / d * speed, vy: (S.y + 1 - y) / (d / speed), life: LIFE, dmg, color, scale, src,
         trail: fx.ribbons.trail(color, 0.22 * scale) });

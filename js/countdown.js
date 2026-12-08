@@ -1,3 +1,5 @@
+import { sfx } from './audio/sfx.js';
+
 const STEP = 0.6, FROM = 3;
 // Each number eases in, holds, then fades out just before the next one.
 const POP = [
@@ -15,6 +17,7 @@ export function createCountdown(el, onDone) {
     if (n === shown) return;
     shown = n;
     el.textContent = n;
+    sfx('count');
     el.animate(POP, { duration: STEP * 1000, fill: 'forwards' });
   };
 
@@ -35,6 +38,7 @@ export function createCountdown(el, onDone) {
       left -= dt;
       if (left > 0) { show(Math.ceil(left / STEP)); return; }
       this.cancel();
+      sfx('go');
       onDone();
     },
   };

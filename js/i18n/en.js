@@ -38,6 +38,7 @@ export default {
   settings: {
     title: 'Settings', lang: 'Language', quality: 'Graphics', low: 'Low', mid: 'Medium', high: 'High', auto: 'Auto',
     shake: 'Screen shake', off: 'Off',
+    music: 'Music', effects: 'Sound effects',
     flash: 'Flashing', flashNormal: 'Normal', flashLow: 'Reduced',
     resetTitle: 'Reset all progress?', resetDesc: 'Soul shards, altar upgrades, codex and best records will be erased. This cannot be undone.',
   },

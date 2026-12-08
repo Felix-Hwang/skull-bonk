@@ -7,6 +7,7 @@ import { COLORS } from './fx/presets.js';
 import { fxTexture } from './fx/textures.js';
 import { showBanner } from './hud.js';
 import { t } from './i18n/index.js';
+import { sfx } from './audio/sfx.js';
 
 const TREASURE_EVERY = 90, CHARGE_TIME = 5, SHRINE_R = 3, CHALLENGE_ELITES = 6;
 const KINDS = {
@@ -41,6 +42,7 @@ export function createEvents(scene, map, enemies, hooks) {
   const use = (s, S) => {
     s.used = true;
     shrineUse(s.x, s.y, s.z, KINDS[s.kind].color);
+    sfx(`shrine_${s.kind}`);
     showBanner(t('banner.shrine', { name: t(`shrine.${s.kind}`) }));
     if (s.kind === 'spring') hooks.heal(S.maxHp * 0.5);
     if (s.kind === 'bless') hooks.bless(s);
@@ -70,12 +72,14 @@ export function createEvents(scene, map, enemies, hooks) {
       if (s && s.left > 0 && --s.left === 0) hooks.challengeDone(s);
     },
     update(dt, S) {
-      if ((treasureT -= dt) <= 0) { treasureT = TREASURE_EVERY; enemies.spawnTreasure(S); showBanner(t('banner.treasureGoblin')); }
+      if ((treasureT -= dt) <= 0) { treasureT = TREASURE_EVERY; enemies.spawnTreasure(S); showBanner(t('banner.treasureGoblin')); sfx('treasure'); }
       for (const s of shrines) {
         if (s.used) continue;
         const inside = Math.hypot(S.x - s.x, S.z - s.z) < SHRINE_R;
         if (s.kind === 'bless') {
+          const before = Math.floor(s.charge);
           s.charge = inside ? s.charge + dt : Math.max(0, s.charge - dt * 2);
+          if (inside && Math.floor(s.charge) > before) sfx('shrine_charge', { rate: 2 ** (Math.floor(s.charge) * 2 / 12) });
           if (inside && Math.random() < dt * 30) {
             const a = Math.random() * Math.PI * 2;
             fx.glow.emit(s.x + Math.cos(a) * SHRINE_R, s.y + 0.2, s.z + Math.sin(a) * SHRINE_R, -Math.cos(a) * 2, 2, -Math.sin(a) * 2, 0.8, 0.4, 0, COLORS.gold);

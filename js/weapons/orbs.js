@@ -4,6 +4,7 @@ import { COLORS } from '../fx/presets.js';
 import { orbHalo, orbSpark, shieldHalo } from '../fx/shotfx.js';
 import { InstancedModel } from '../instancing.js';
 import { eachInRadius, lv } from './targeting.js';
+import { sfx } from '../audio/sfx.js';
 
 const MAX = 24, COUNT = [2, 3, 4, 5, 6], DMG = [9, 11, 13, 15, 18], SHIELD_TIME = 10;
 const GREEN = [0.15, 1.3, 0.55];
@@ -38,7 +39,7 @@ export const orbs = {
     return {
       clear() { tick = 0; shieldT = 0; trails.length = 0; mesh.commit(0); },
       update(dt, w) {
-        if (w.evo && S.shield < 1 && (shieldT += dt) > SHIELD_TIME) { S.shield = 1; shieldT = 0; }
+        if (w.evo && S.shield < 1 && (shieldT += dt) > SHIELD_TIME) { S.shield = 1; shieldT = 0; sfx('shield_up'); }
         if ((tick -= dt) > 0) return;
         tick = 0.3 / U.rate;
         const dmg = lv(DMG, w.lv);
@@ -47,6 +48,7 @@ export const orbs = {
           eachInRadius(enemies, ox, oz, 1.1 * U.area, k => {
             hitEnemy(enemies, k, dmg, { src: 'orbs', fx: GREEN, fromX: S.x, fromZ: S.z, noNumber: true });
             orbSpark(enemies.x[k], enemies.y[k] + 1, enemies.z[k], GREEN);
+            sfx('orbs', { rate: w.evo ? 0.82 : 1 });
           });
           if (boss.on && Math.hypot(boss.x - ox, boss.z - oz) < 1.8) hitBoss(boss, dmg, 'orbs', GREEN);
         }

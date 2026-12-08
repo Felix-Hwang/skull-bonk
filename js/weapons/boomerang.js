@@ -3,6 +3,7 @@ import { fx } from '../fx/index.js';
 import { boomerangCatch, boomerangGlint, boomerangWind } from '../fx/shotfx.js';
 import { InstancedModel } from '../instancing.js';
 import { eachInRadius, lv, nearestTarget } from './targeting.js';
+import { sfx } from '../audio/sfx.js';
 
 const MAX = 16, RANGE = 10, OUT_TIME = 0.55, COOLDOWN = 1.7;
 const COUNT = [1, 1, 2, 2, 3], DMG = [12, 15, 18, 22, 26], SIZE = [1, 1.1, 1.2, 1.35, 1.5];
@@ -34,6 +35,7 @@ export const boomerang = {
           const base = aimed ?? S.face;
           const n = lv(COUNT, w.lv) + U.amount, size = lv(SIZE, w.lv) * U.area;
           for (let i = 0; i < n; i++) throwOne(base + (i - (n - 1) / 2) * 0.5, size);
+          sfx('boomerang', { rate: w.evo ? 0.82 : 1 });
         }
         const dmg = lv(DMG, w.lv);
         for (let i = list.length - 1; i >= 0; i--) {
@@ -46,7 +48,7 @@ export const boomerang = {
           } else {
             const dx = S.x - b.x, dz = S.z - b.z, d = Math.hypot(dx, dz) || 1, v = Math.min(26, 8 + (b.t - OUT_TIME) * 40);
             b.x += dx / d * v * dt; b.z += dz / d * v * dt;
-            if (d < 1) { fx.ribbons.end(b.trail); boomerangCatch(b.x, b.y, b.z, WIND); list.splice(i, 1); continue; }
+            if (d < 1) { fx.ribbons.end(b.trail); boomerangCatch(b.x, b.y, b.z, WIND); sfx('catch'); list.splice(i, 1); continue; }
           }
           b.y = map.groundAt(b.x, b.z) + 1.1;
           fx.ribbons.push(b.trail, b.x, b.y, b.z);
